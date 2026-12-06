@@ -1,0 +1,1 @@
+import{t as e}from"./motion.DMobZO1J.js";var t=()=>void e();document.readyState===`complete`?t():window.addEventListener(`load`,t,{once:!0});
