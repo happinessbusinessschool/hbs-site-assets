@@ -1,0 +1,1 @@
+import{t as e}from"./tabs.BKnORJ5o.js";function t(){document.querySelectorAll(`[data-solucoes]`).forEach(t=>{let n=t.querySelector(`[data-solucoes-cartao]`);e(t,{aoAtivar:e=>{n&&e.dataset.tom&&(n.dataset.tom=e.dataset.tom)}})})}t();
