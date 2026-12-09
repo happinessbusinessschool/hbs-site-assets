@@ -1,0 +1,126 @@
+<style>
+/* HBS · Bloco Form nativo da brochura: o bloco do Kajabi fica fora do .hbs-lp, por isso usa-se o id da secção e do bloco (ganha ao tema Encore) */
+#section-hbs_bro_s1 #block-hbs_bro_form .block{background:#FFFCE0!important;border-radius:clamp(20px,1rem + 1.6vw,34px)!important;box-shadow:none!important;padding:clamp(24px,2vw + 16px,48px)!important;text-align:left!important}
+#section-hbs_bro_s1 #block-hbs_bro_form,#section-hbs_bro_s1 #block-hbs_bro_form *{font-family:"BDO Grotesk HBS","BDO Grotesk",ui-sans-serif,system-ui,sans-serif!important}
+#section-hbs_bro_s1 #block-hbs_bro_form :is(h1,h2,h3,h4){font-size:clamp(1.625rem,1.4rem + .8vw,2.125rem)!important;font-weight:500!important;line-height:1.2!important;letter-spacing:-.01em!important;color:#010101!important;margin:0 0 8px!important;text-align:left!important}
+#section-hbs_bro_s1 #block-hbs_bro_form .form > div:first-child p{font-size:1rem!important;line-height:1.5!important;color:#676767!important;margin:0!important}
+#section-hbs_bro_s1 #block-hbs_bro_form .hbs-kjb-label{font-size:.9375rem!important;font-weight:500!important;color:#010101!important;margin:0 0 6px!important}
+#section-hbs_bro_s1 #block-hbs_bro_form .hbs-kjb-nota{margin:20px 0 0!important;font-size:.875rem!important;line-height:1.5!important;color:#676767!important}
+#section-hbs_bro_s1 #block-hbs_bro_form .hbs-kjb-nota a{color:#010101!important;text-decoration:underline!important;text-underline-offset:3px}
+@media (min-width:768px){#section-hbs_bro_s1 #block-hbs_bro_b2{padding-left:clamp(32px,4vw,80px)!important}}
+@media (max-width:767px){#section-hbs_bro_s1 #block-hbs_bro_b2{padding-top:48px!important}}
+</style>
+<!-- ⚠ CONFIRMAR: o PDF em inglês é o antigo (Organisational_Happiness_Certification_Online.pdf, o da página ohc-online-brochure). Confirmar que tem estes conteúdos (módulos, metodologia, saídas profissionais e financiamento) ou trocar pelo PDF EN novo. -->
+<div lang="en-GB" class="hbs-lp hbs-bloco" id="hbs-bro-2"
+  data-hbs-privacidade="https://www.happinessbusinessschool.com/en/privacy">
+  <section class="hbs-bro-conteudo" aria-labelledby="hbs-bro-t">
+    <h2 id="hbs-bro-t">What’s in the brochure</h2>
+    <ul class="hbs-bro-lista">
+      <li>
+        <svg class="hbs-ico" aria-hidden="true"><use href="#hbs-i-graduation"/></svg>
+        <div>
+          <h3>The four modules and the topics in each</h3>
+          <ul class="hbs-bro-mods">
+            <li><b>01</b>Happiness Fundamentals</li>
+            <li><b>02</b>Leading for Happiness</li>
+            <li><b>03</b>Sustainable Happiness</li>
+            <li><b>04</b>Building the Best Experience at Work</li>
+          </ul>
+        </div>
+      </li>
+      <li>
+        <svg class="hbs-ico" aria-hidden="true"><use href="#hbs-i-clock"/></svg>
+        <div><h3>Methodology and format</h3><p>28 practical sessions, 100% online and at your own pace, with access for 12 weeks.</p></div>
+      </li>
+      <li>
+        <svg class="hbs-ico" aria-hidden="true"><use href="#hbs-i-users"/></svg>
+        <div><h3>Career paths</h3><p>The roles the certification prepares you for, from Happiness Manager to HR Business Partner.</p></div>
+      </li>
+      <li>
+        <svg class="hbs-ico" aria-hidden="true"><use href="#hbs-i-handshake"/></svg>
+        <div><h3>Investment and funding</h3><p>Price, instalments, IEFP Cheque-Formação, FCT balance and corporate package.</p></div>
+      </li>
+    </ul>
+    <div class="hbs-bro-selos">
+      <div class="hbs-bro-selos__img">
+        <img src="https://cdn.jsdelivr.net/gh/happinessbusinessschool/hbs-lp-certificacao-assets@v2/img/selo-dgert.webp" width="140" height="64" alt="DGERT-certified training provider" loading="lazy" decoding="async">
+        <img src="https://cdn.jsdelivr.net/gh/happinessbusinessschool/hbs-lp-certificacao-assets@v2/img/selo-cpd.webp" width="64" height="64" alt="CPD seal, training accredited for Continuing Professional Development" loading="lazy" decoding="async">
+      </div>
+      <p>DGERT and CPD certification. VAT-exempt training, eligible as an education expense.</p>
+    </div>
+  </section>
+</div>
+<script>
+/* HBS · Página da brochura: links, ano e ajustes ao formulário nativo do Kajabi (sem globais) */
+(function () {
+  'use strict';
+  var b1 = document.getElementById('hbs-bro-1');
+  var b2 = document.getElementById('hbs-bro-2');
+  var lp = b1 && b1.getAttribute('data-hbs-lp');
+  if (lp) {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-hbs-href="lp"]'), function (a) { a.setAttribute('href', lp); });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-hbs-ano]'), function (el) { el.textContent = String(new Date().getFullYear()); });
+
+  /* Formulário nativo do Kajabi (id 2149415512). Se o id mudar, trocar aqui e no CSS. */
+  var form = document.querySelector('form[action*="/forms/2149415512/"]');
+  if (!form) return;
+  var campos = {
+    'form_submission[name]': { label: 'Name*', auto: 'name', req: 'Please enter your name.' },
+    'form_submission[email]': { label: 'Email*', auto: 'email', req: 'Please enter your email.', tipo: 'Please enter a valid email, for example name@company.com.' },
+    'form_submission[custom_29]': { label: 'Mobile (with country code)*', auto: 'tel', req: 'Please enter your mobile number.', erro: 'Enter the number with the country code, starting with + and with no spaces (for example +447700900123).', ph: '+447700900123' },
+    'form_submission[phone_number]': { label: 'Mobile (with country code)', auto: 'tel', req: 'Please enter your mobile number.', erro: 'Enter the number with the country code, starting with + and with no spaces (for example +447700900123).', ph: '+447700900123' }
+  };
+  Object.keys(campos).forEach(function (nome) {
+    var c = campos[nome];
+    var input = form.querySelector('[name="' + nome + '"]');
+    if (!input) return;
+    if (!input.id) input.id = 'hbs-kjb-' + nome.replace(/\W+/g, '-');
+    if (!form.querySelector('label[for="' + input.id + '"]')) {
+      var label = document.createElement('label');
+      label.className = 'hbs-kjb-label';
+      label.setAttribute('for', input.id);
+      label.textContent = c.label;
+      input.parentNode.insertBefore(label, input);
+    }
+    input.setAttribute('placeholder', c.ph || '');
+    input.setAttribute('autocomplete', c.auto);
+    if (c.auto === 'tel') input.setAttribute('inputmode', 'tel');
+    input.setAttribute('data-parsley-required-message', c.req);
+    if (c.tipo) input.setAttribute('data-parsley-type-message', c.tipo);
+    if (c.erro) input.setAttribute('data-parsley-error-message', c.erro);
+  });
+  try { if (window.jQuery && window.jQuery(form).parsley) window.jQuery(form).parsley().refresh(); } catch (e) {}
+
+  /* Erros acessíveis: o Parsley só muda classes; aqui ligam-se aria-invalid e aria-describedby à mensagem */
+  var sincronizarErros = function () {
+    Object.keys(campos).forEach(function (nome) {
+      var input = form.querySelector('[name="' + nome + '"]');
+      if (!input) return;
+      var erro = input.classList.contains('parsley-error');
+      if (erro) { if (input.getAttribute('aria-invalid') !== 'true') input.setAttribute('aria-invalid', 'true'); }
+      else if (input.hasAttribute('aria-invalid')) input.removeAttribute('aria-invalid');
+      var lista = input.parentNode.querySelector('.parsley-errors-list');
+      if (erro && lista && lista.textContent.trim()) {
+        if (!lista.id) lista.id = input.id + '-erro';
+        if (input.getAttribute('aria-describedby') !== lista.id) input.setAttribute('aria-describedby', lista.id);
+      } else if (!erro && input.hasAttribute('aria-describedby')) {
+        input.removeAttribute('aria-describedby');
+      }
+    });
+  };
+  if ('MutationObserver' in window) new MutationObserver(sincronizarErros).observe(form, { subtree: true, childList: true, attributes: true, attributeFilter: ['class'] });
+
+  var btn = form.querySelector('button[type="submit"], .form-btn');
+  if (btn && /download brochure|submit|subscribe/i.test(btn.textContent)) btn.textContent = 'Get the brochure';
+
+  /* Nota de privacidade por baixo do botão */
+  if (!form.parentNode.querySelector('.hbs-kjb-nota')) {
+    var url = (b2 && b2.getAttribute('data-hbs-privacidade')) || '#';
+    var nota = document.createElement('p');
+    nota.className = 'hbs-kjb-nota';
+    nota.innerHTML = 'We use your details to send you the brochure and information about the certification. Read our <a href="' + url + '">Privacy Policy</a>.';
+    form.appendChild(nota);
+  }
+})();
+</script>
