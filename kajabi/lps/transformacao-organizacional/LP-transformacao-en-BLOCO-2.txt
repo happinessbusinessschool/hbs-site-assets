@@ -1,0 +1,8 @@
+<div class="hbs-lp hbs-bloco" id="cotacao" lang="en-GB">
+  <div class="hbs-fecho" aria-labelledby="hbs-t-fecho">
+    <p class="hbs-eyebrow">Organisational Transformation Programme</p>
+    <h2 id="hbs-t-fecho">Start by understanding what is holding performance back.</h2>
+    <p>In a 30-minute call, the HBS team listens to your organisation’s context and explains how the diagnostic works.</p>
+    <a class="hbs-btn hbs-btn--escuro" href="https://calendly.com/happinessbusinessschool?utm_source=site&amp;utm_medium=lp&amp;utm_campaign=transformacao_organizacional&amp;utm_content=final-en" data-hbs-href="calendly" data-hbs-utm-content="final-en" target="_blank" rel="noopener">Book a call about the diagnostic<span class="hbs-sr"> (opens in a new window)</span><span class="hbs-btn__seta" aria-hidden="true"><svg class="hbs-ico"><use href="#hbs-i-arrow"/></svg></span></a>
+  </div>
+</div>
