@@ -1,0 +1,8 @@
+<div class="hbs-lp hbs-bloco" id="cotacao" lang="en-GB">
+  <div class="hbs-fecho" aria-labelledby="hbs-t-fecho">
+    <p class="hbs-eyebrow">Leadership Development Programme</p>
+    <h2 id="hbs-t-fecho">Start with a conversation about your managers.</h2>
+    <p>In 30 minutes, the HBS team listens to your organisation’s context and explains how the diagnostic and the two tracks adapt to it.</p>
+    <a class="hbs-btn hbs-btn--escuro" href="https://calendly.com/happinessbusinessschool?utm_source=site&amp;utm_medium=lp&amp;utm_campaign=programa_lideranca&amp;utm_content=final-en" data-hbs-href="calendly" data-hbs-utm-content="final-en" target="_blank" rel="noopener">Book a 30-minute call<span class="hbs-sr"> (opens in a new window)</span><span class="hbs-btn__seta" aria-hidden="true"><svg class="hbs-ico"><use href="#hbs-i-arrow"/></svg></span></a>
+  </div>
+</div>
