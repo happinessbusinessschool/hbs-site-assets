@@ -1139,7 +1139,7 @@
   <div class="hbs-wrap">
     <div class="hbs-form-grid">
       <div class="hbs-form-foto">
-        <img src="https://cdn.jsdelivr.net/gh/happinessbusinessschool/hbs-lp-certificacao-assets@v2/img/formadora-madalena.webp" width="562" height="704" alt="Portrait of Madalena Carey, smiling, seated with her chin resting on her hand" loading="lazy" decoding="async">
+        <img src="https://cdn.jsdelivr.net/gh/happinessbusinessschool/hbs-site-assets@v16/lps/certificacao/formadora-madalena-cintura.webp" width="562" height="704" alt="Portrait of Madalena Carey, smiling, with her arms crossed" loading="lazy" decoding="async">
       </div>
       <div class="hbs-form-txt">
         <div>
