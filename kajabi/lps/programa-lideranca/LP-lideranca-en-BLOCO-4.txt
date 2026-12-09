@@ -71,7 +71,7 @@
   /* 2. "Pedir cotação": leva ao formulário (no telemóvel o formulário fica por baixo do texto) */
   $$('[data-hbs-cotacao]').forEach(function (a) {
     a.addEventListener('click', function (e) {
-      var form = document.querySelector('form[action*="/forms/2149013734/"]');
+      var form = document.querySelector('.block-type--form form[action*="/form_submissions"]');
       var alvo = (form && (form.closest('.block') || form)) || document.getElementById('cotacao');
       if (!alvo) return;
       e.preventDefault();

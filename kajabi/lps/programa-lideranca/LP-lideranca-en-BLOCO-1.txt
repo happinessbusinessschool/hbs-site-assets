@@ -405,8 +405,8 @@
 }
 @media (min-width:1024px) and (max-width:1279px){
   /* no Kajabi o formulário fica numa coluna de 5/12: campos numa só coluna */
-  form[action*="/forms/2149013734/"] > div{grid-template-columns:minmax(0,1fr)}
-  form[action*="/forms/2149013734/"] > div > .form-group{grid-column:1 / -1!important}
+  .block-type--form form[action*="/form_submissions"] > div{grid-template-columns:minmax(0,1fr)}
+  .block-type--form form[action*="/form_submissions"] > div > .form-group{grid-column:1 / -1!important}
 }
 @media (max-width:1180px){
   .hbs-lp.hbs-lp.hbs-lp .hbs-entreg{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:40px}
@@ -522,85 +522,85 @@
    Seletor pela action do formulário: não toca em mais nenhum formulário do site.
    Se o Kajabi mudar o id do formulário, trocar 2149013734 em todo este bloco e no BLOCO 3.
    ===================================================================== */
-.block-type--form .block:has(form[action*="/forms/2149013734/"]),
+.block-type--form .block:has(form[action*="/form_submissions"]),
 .hbs-kjb-cartao{
   background:#FFFFFF!important;border-radius:20px!important;box-shadow:none!important;border:0!important;
   padding:32px!important;text-align:left!important;box-sizing:border-box!important;
 }
-.block-type--form:has(form[action*="/forms/2149013734/"]){text-align:left!important}
-form[action*="/forms/2149013734/"],form[action*="/forms/2149013734/"] *,form[action*="/forms/2149013734/"] *::before,form[action*="/forms/2149013734/"] *::after{box-sizing:border-box!important}
+.block-type--form:has(form[action*="/form_submissions"]){text-align:left!important}
+.block-type--form form[action*="/form_submissions"],.block-type--form form[action*="/form_submissions"] *,.block-type--form form[action*="/form_submissions"] *::before,.block-type--form form[action*="/form_submissions"] *::after{box-sizing:border-box!important}
 /* título e texto do próprio bloco Form (campo de texto do bloco no Kajabi) */
-.form:has(> form[action*="/forms/2149013734/"]) > div:first-child :is(h1,h2,h3,h4,p){
+.block-type--form .form:has(> form[action*="/form_submissions"]) > div:first-child :is(h1,h2,h3,h4,p){
   font-family:"BDO Grotesk HBS","BDO Grotesk",ui-sans-serif,system-ui,sans-serif!important;color:#010101!important;background:none!important;text-align:left!important;margin:0 0 7px!important;
 }
-.form:has(> form[action*="/forms/2149013734/"]) > div:first-child :is(h1,h2,h3,h4){font-size:clamp(1.375rem,1.2rem + .4vw,1.75rem)!important;font-weight:500!important;line-height:1.13!important;letter-spacing:-.02em!important}
-.form:has(> form[action*="/forms/2149013734/"]) > div:first-child p{font-size:.9375rem!important;line-height:1.4!important;color:#676767!important}
-.form:has(> form[action*="/forms/2149013734/"]) > div:first-child span{background:none!important}
-form[action*="/forms/2149013734/"]{
+.block-type--form .form:has(> form[action*="/form_submissions"]) > div:first-child :is(h1,h2,h3,h4){font-size:clamp(1.375rem,1.2rem + .4vw,1.75rem)!important;font-weight:500!important;line-height:1.13!important;letter-spacing:-.02em!important}
+.block-type--form .form:has(> form[action*="/form_submissions"]) > div:first-child p{font-size:.9375rem!important;line-height:1.4!important;color:#676767!important}
+.block-type--form .form:has(> form[action*="/form_submissions"]) > div:first-child span{background:none!important}
+.block-type--form form[action*="/form_submissions"]{
   font-family:"BDO Grotesk HBS","BDO Grotesk",ui-sans-serif,system-ui,sans-serif!important;
   text-align:left!important;color:#010101;margin:22px 0 0!important;
 }
 /* grelha de 2 colunas (Figma); o desafio, o botão e o resto ocupam a linha toda */
-form[action*="/forms/2149013734/"] > div{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}
-form[action*="/forms/2149013734/"] > div > *{grid-column:1 / -1;min-width:0}
-form[action*="/forms/2149013734/"] > div > .form-group:has(input[name="form_submission[name]"]),
-form[action*="/forms/2149013734/"] > div > .form-group:has(input[name="form_submission[email]"]),
-form[action*="/forms/2149013734/"] > div > .form-group:has(input[name="form_submission[phone_number]"]),
-form[action*="/forms/2149013734/"] > div > .form-group:has(input[name="form_submission[custom_6]"]){grid-column:auto}
-form[action*="/forms/2149013734/"] .form-group{margin:0!important;padding:0!important;position:relative}
-form[action*="/forms/2149013734/"] .hbs-kjb-label{display:block;margin:0 0 6px;font-size:.875rem;font-weight:500;line-height:1.38;color:#010101}
-form[action*="/forms/2149013734/"] .form-control{
+.block-type--form form[action*="/form_submissions"] > div{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}
+.block-type--form form[action*="/form_submissions"] > div > *{grid-column:1 / -1;min-width:0}
+.block-type--form form[action*="/form_submissions"] > div > .form-group:has(:is(input[name="form_submission[name]"],input[name="form_submission[custom_57]"])),
+.block-type--form form[action*="/form_submissions"] > div > .form-group:has(input[name="form_submission[email]"]),
+.block-type--form form[action*="/form_submissions"] > div > .form-group:has(:is(input[name="form_submission[phone_number]"],input[name="form_submission[custom_29]"],input[name="form_submission[custom_44]"])),
+.block-type--form form[action*="/form_submissions"] > div > .form-group:has(:is(input[name="form_submission[custom_6]"],input[name="form_submission[custom_45]"])){grid-column:auto}
+.block-type--form form[action*="/form_submissions"] .form-group{margin:0!important;padding:0!important;position:relative}
+.block-type--form form[action*="/form_submissions"] .hbs-kjb-label{display:block;margin:0 0 6px;font-size:.875rem;font-weight:500;line-height:1.38;color:#010101}
+.block-type--form form[action*="/form_submissions"] .form-control{
   display:block!important;width:100%!important;height:auto!important;min-height:48px!important;margin:0!important;
   padding:11px 13px!important;border:1px solid #999999!important;border-radius:8px!important;background-color:#FFFFFF!important;
   font:400 1rem/1.38 "BDO Grotesk HBS","BDO Grotesk",ui-sans-serif,system-ui,sans-serif!important;color:#010101!important;
   box-shadow:none!important;transition:border-color .15s,box-shadow .15s;-webkit-appearance:none;appearance:none;
 }
-form[action*="/forms/2149013734/"] textarea.form-control{min-height:96px!important;resize:vertical}
-form[action*="/forms/2149013734/"] select.form-control{
+.block-type--form form[action*="/form_submissions"] textarea.form-control{min-height:96px!important;resize:vertical}
+.block-type--form form[action*="/form_submissions"] select.form-control{
   padding-right:38px!important;cursor:pointer;text-overflow:ellipsis;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 6L8 10L12 6' fill='none' stroke='%23010101' stroke-width='1.07' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")!important;
   background-repeat:no-repeat!important;background-position:right 13px center!important;background-size:16px 16px!important;
 }
-form[action*="/forms/2149013734/"] select.form-control.hbs-vazio{color:#676767!important}
-form[action*="/forms/2149013734/"] .form-control::placeholder{color:#676767!important;opacity:1}
-form[action*="/forms/2149013734/"] .form-control:hover{border-color:#676767!important}
-form[action*="/forms/2149013734/"] .form-control:focus{outline:none!important;border-color:#010101!important;box-shadow:0 0 0 3px #FFE600,0 0 0 4.5px #010101!important}
-form[action*="/forms/2149013734/"] .form-control.parsley-error{border-color:#B3261E!important;background-color:#FFF8F7!important}
-form[action*="/forms/2149013734/"] .form-control.parsley-success{border-color:#010101!important}
-form[action*="/forms/2149013734/"] .parsley-errors-list{list-style:none!important;margin:6px 0 0!important;padding:0!important}
-form[action*="/forms/2149013734/"] .parsley-errors-list li{font-size:.8125rem!important;line-height:1.4!important;color:#B3261E!important;font-weight:500}
-form[action*="/forms/2149013734/"] .parsley-errors-list li::before{content:"! ";font-weight:500}
-form[action*="/forms/2149013734/"] .iti{display:block!important;width:100%!important}
+.block-type--form form[action*="/form_submissions"] select.form-control.hbs-vazio{color:#676767!important}
+.block-type--form form[action*="/form_submissions"] .form-control::placeholder{color:#676767!important;opacity:1}
+.block-type--form form[action*="/form_submissions"] .form-control:hover{border-color:#676767!important}
+.block-type--form form[action*="/form_submissions"] .form-control:focus{outline:none!important;border-color:#010101!important;box-shadow:0 0 0 3px #FFE600,0 0 0 4.5px #010101!important}
+.block-type--form form[action*="/form_submissions"] .form-control.parsley-error{border-color:#B3261E!important;background-color:#FFF8F7!important}
+.block-type--form form[action*="/form_submissions"] .form-control.parsley-success{border-color:#010101!important}
+.block-type--form form[action*="/form_submissions"] .parsley-errors-list{list-style:none!important;margin:6px 0 0!important;padding:0!important}
+.block-type--form form[action*="/form_submissions"] .parsley-errors-list li{font-size:.8125rem!important;line-height:1.4!important;color:#B3261E!important;font-weight:500}
+.block-type--form form[action*="/form_submissions"] .parsley-errors-list li::before{content:"! ";font-weight:500}
+.block-type--form form[action*="/form_submissions"] .iti{display:block!important;width:100%!important}
 /* campos de tracking (UTM e landing_page): ficam no formulário, mas escondidos */
-form[action*="/forms/2149013734/"] .form-group:has(> input[name="form_submission[custom_21]"]),
-form[action*="/forms/2149013734/"] .form-group:has(> input[name="form_submission[custom_52]"]),
-form[action*="/forms/2149013734/"] .form-group:has(> input[name="form_submission[custom_53]"]),
-form[action*="/forms/2149013734/"] .form-group:has(> input[name="form_submission[custom_54]"]),
-form[action*="/forms/2149013734/"] .form-group:has(> input[name="form_submission[custom_55]"]),
-form[action*="/forms/2149013734/"] .form-group:has(> input[name="form_submission[custom_56]"]){display:none!important}
+.block-type--form form[action*="/form_submissions"] .form-group:has(> input[name="form_submission[custom_21]"]),
+.block-type--form form[action*="/form_submissions"] .form-group:has(> input[name="form_submission[custom_52]"]),
+.block-type--form form[action*="/form_submissions"] .form-group:has(> input[name="form_submission[custom_53]"]),
+.block-type--form form[action*="/form_submissions"] .form-group:has(> input[name="form_submission[custom_54]"]),
+.block-type--form form[action*="/form_submissions"] .form-group:has(> input[name="form_submission[custom_55]"]),
+.block-type--form form[action*="/form_submissions"] .form-group:has(> input[name="form_submission[custom_56]"]){display:none!important}
 /* botão de envio: preto com a seta em quadrado amarelo (o Kajabi põe cor por #id: daí os !important) */
-form[action*="/forms/2149013734/"] .form-btn,
-form[action*="/forms/2149013734/"] button[type="submit"]{
+.block-type--form form[action*="/form_submissions"] .form-btn,
+.block-type--form form[action*="/form_submissions"] button[type="submit"]{
   display:flex!important;align-items:center!important;justify-content:space-between!important;gap:16px;width:100%!important;min-height:60px!important;margin:8px 0 0!important;
   padding:4px 4px 4px 21px!important;border:0!important;border-radius:10px!important;background:#010101!important;color:#FFFFFF!important;
   font:500 1rem/1.2 "BDO Grotesk HBS","BDO Grotesk",ui-sans-serif,system-ui,sans-serif!important;letter-spacing:.01em!important;text-transform:none!important;text-align:left!important;
   box-shadow:none!important;cursor:pointer;transition:background-color .2s,transform .12s;
 }
-form[action*="/forms/2149013734/"] .form-btn::after,
-form[action*="/forms/2149013734/"] button[type="submit"]::after{
+.block-type--form form[action*="/form_submissions"] .form-btn::after,
+.block-type--form form[action*="/form_submissions"] button[type="submit"]::after{
   content:"";flex:none;width:54px;height:52px;border-radius:8px;
   background:#FFE600 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 9.48'%3E%3Cpath fill='%23010101' d='M17.34%206.3L14.46%209.24C14.3%209.4%2014.12%209.48%2013.92%209.48C13.72%209.48%2013.54%209.4%2013.38%209.24C13.22%209.08%2013.14%208.9%2013.14%208.7C13.14%208.5%2013.22%208.32%2013.38%208.16L16.02%205.52H0.78C0.54%205.48%200.35%205.39%200.21%205.25C0.07%205.11%200%204.94%200%204.74C0%204.54%200.07%204.36%200.21%204.2C0.35%204.04%200.52%203.96%200.72%203.96H16.08L13.38%201.26C13.22%201.14%2013.14%200.97%2013.14%200.75C13.14%200.53%2013.22%200.36%2013.38%200.24C13.54%200.08%2013.72%200%2013.92%200C14.12%200%2014.3%200.08%2014.46%200.24L17.34%203.12C17.78%203.56%2018%204.09%2018%204.71C18%205.33%2017.78%205.86%2017.34%206.3Z'/%3E%3C/svg%3E") center/18px auto no-repeat;
 }
-form[action*="/forms/2149013734/"] .form-btn:hover{background:#343434!important}
-form[action*="/forms/2149013734/"] .form-btn:active{background:#010101!important;transform:translateY(1px)}
-form[action*="/forms/2149013734/"] .form-btn:active::after{background-color:#ECB900}
-form[action*="/forms/2149013734/"] .form-btn:focus-visible{outline:2px solid #010101!important;outline-offset:3px!important}
-form[action*="/forms/2149013734/"] .form-btn[disabled]{opacity:.6;cursor:progress}
+.block-type--form form[action*="/form_submissions"] .form-btn:hover{background:#343434!important}
+.block-type--form form[action*="/form_submissions"] .form-btn:active{background:#010101!important;transform:translateY(1px)}
+.block-type--form form[action*="/form_submissions"] .form-btn:active::after{background-color:#ECB900}
+.block-type--form form[action*="/form_submissions"] .form-btn:focus-visible{outline:2px solid #010101!important;outline-offset:3px!important}
+.block-type--form form[action*="/form_submissions"] .form-btn[disabled]{opacity:.6;cursor:progress}
 .hbs-kjb-nota{margin:14px 0 0;font-family:"BDO Grotesk HBS","BDO Grotesk",ui-sans-serif,system-ui,sans-serif;font-size:.8125rem;line-height:1.5;color:#676767}
 .hbs-kjb-nota a{color:#010101;text-decoration:underline;text-underline-offset:3px}
 @media (max-width:767px){
-  .block-type--form .block:has(form[action*="/forms/2149013734/"]),.hbs-kjb-cartao{padding:24px 20px!important}
-  form[action*="/forms/2149013734/"] > div{grid-template-columns:minmax(0,1fr)}
+  .block-type--form .block:has(form[action*="/form_submissions"]),.hbs-kjb-cartao{padding:24px 20px!important}
+  .block-type--form form[action*="/form_submissions"] > div{grid-template-columns:minmax(0,1fr)}
 }
 
 /* 30/11 · Hyérica: FAQ em degradê branco → amarelo, a ligar à secção final (#FFE600 no Kajabi) */
