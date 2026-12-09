@@ -1,0 +1,339 @@
+<div class="hbs-lp hbs-bloco" id="hbs-lp-rodape">
+<!-- ===================== 13 · RODAPÉ ===================== -->
+<footer class="hbs-escuro hbs-rodape">
+  <div class="hbs-wrap">
+    <div class="hbs-rodape__topo">
+      <div class="hbs-rodape__marca">
+        <svg class="hbs-logo" viewBox="0 0 208.513 45.479" width="209" height="46" role="img" aria-label="Happiness Business School"><use href="#hbs-logo"/></svg>
+        <p>Sistema de transformação que alinha operação, cultura e pessoas.</p>
+        <div class="hbs-social">
+          <a href="https://www.linkedin.com/company/happinessbusinessschool/" target="_blank" rel="noopener" aria-label="LinkedIn da Happiness Business School (abre numa nova janela)"><svg class="hbs-ico" aria-hidden="true"><use href="#hbs-i-linkedin"/></svg></a>
+          <a href="https://www.instagram.com/happinessbusinessschool/" target="_blank" rel="noopener" aria-label="Instagram da Happiness Business School (abre numa nova janela)"><svg class="hbs-ico" aria-hidden="true"><use href="#hbs-i-instagram"/></svg></a>
+        </div>
+      </div>
+      <div class="hbs-rodape__col">
+        <h2>Contactos e legal</h2>
+        <ul>
+          <li><a href="mailto:hi@happinessbusinessschool.com">hi@happinessbusinessschool.com</a></li>
+          <li><a href="https://wa.me/351931351164" data-hbs-href="whatsapp" target="_blank" rel="noopener">WhatsApp<span class="hbs-sr"> (abre numa nova janela)</span></a></li>
+          <li><a href="https://www.happinessbusinessschool.com/privacypolicy">Política de privacidade</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="hbs-rodape__base">© <span data-hbs-ano>2026</span> Happiness Business School. Entidade formadora certificada pela DGERT.</p>
+  </div>
+</footer>
+
+<!-- Modal do vídeo (só abre quando o URL do vídeo estiver preenchido no topo da página) -->
+<div class="hbs-modal" data-hbs-modal role="dialog" aria-modal="true" aria-label="Vídeo" hidden>
+  <div class="hbs-modal__caixa">
+    <button class="hbs-modal__fechar" type="button" data-hbs-fechar>Fechar<span aria-hidden="true"> ✕</span></button>
+    <div class="hbs-modal__video" data-hbs-video-alvo></div>
+  </div>
+</div>
+
+<!-- Barra fixa no telemóvel: aparece a partir de "O que trava o desempenho" e some quando o fecho com o formulário entra no ecrã -->
+<div class="hbs-fixo" data-hbs-fixo aria-hidden="true">
+  <a class="hbs-btn hbs-btn--primario" href="https://calendly.com/happinessbusinessschool?utm_source=site&amp;utm_medium=lp&amp;utm_campaign=transformacao_organizacional&amp;utm_content=barra-movel" data-hbs-href="calendly" data-hbs-utm-content="barra-movel" target="_blank" rel="noopener" tabindex="-1">Marcar conversa<span class="hbs-sr"> (abre numa nova janela)</span><span class="hbs-btn__seta" aria-hidden="true"><svg class="hbs-ico"><use href="#hbs-i-arrow"/></svg></span></a>
+</div>
+</div>
+
+<script>
+/* HBS · LP Programa de Transformação Organizacional · comportamento (JS sem dependências, sem globais).
+   A página no Kajabi tem vários blocos .hbs-lp; a configuração está no #hbs-lp (BLOCO 1). */
+(function () {
+  'use strict';
+  var root = document.getElementById('hbs-lp');
+  if (!root) return;
+  var blocos = Array.prototype.slice.call(document.querySelectorAll('.hbs-lp'));
+  var reduz = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var cfg = root.dataset;
+  var $$ = function (sel, ctx) {
+    if (ctx) return Array.prototype.slice.call(ctx.querySelectorAll(sel));
+    var r = []; blocos.forEach(function (b) { r = r.concat(Array.prototype.slice.call(b.querySelectorAll(sel))); }); return r;
+  };
+  var definido = function (v) { return !!v && v.charAt(0) !== '#'; };
+  var EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
+
+  /* 1. Links num só sítio (atributos data-hbs-* do #hbs-lp). Calendly abre numa nova janela,
+        com as UTMs da campanha + o utm_content de cada botão (data-hbs-utm-content). */
+  var mapa = { calendly: cfg.hbsCalendly, whatsapp: cfg.hbsWhatsapp };
+  $$('[data-hbs-href]').forEach(function (a) {
+    var v = mapa[a.getAttribute('data-hbs-href')];
+    var uc = a.getAttribute('data-hbs-utm-content');
+    if (definido(v) && a.getAttribute('data-hbs-href') === 'calendly' && cfg.hbsUtm) {
+      v += (v.indexOf('?') < 0 ? '?' : '&') + cfg.hbsUtm + (uc ? '&utm_content=' + encodeURIComponent(uc) : '');
+    }
+    if (definido(v)) { a.setAttribute('href', v); a.setAttribute('target', '_blank'); a.setAttribute('rel', 'noopener'); }
+    else if (v) a.addEventListener('click', function (e) { e.preventDefault(); }); /* sem URL: não faz nada */
+  });
+
+  /* 2. "Pedir cotação": leva ao formulário (no telemóvel o formulário fica por baixo do texto) */
+  $$('[data-hbs-cotacao]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var form = document.querySelector('form[action*="/forms/2149800197/"]');
+      var alvo = (form && (form.closest('.block') || form)) || document.getElementById('cotacao');
+      if (!alvo) return;
+      e.preventDefault();
+      alvo.scrollIntoView({ behavior: reduz ? 'auto' : 'smooth', block: 'start' });
+      var primeiro = form && form.querySelector('input:not([type="hidden"]), select, textarea');
+      if (primeiro) setTimeout(function () { primeiro.focus({ preventScroll: true }); }, reduz ? 0 : 500);
+    });
+  });
+
+  /* 3. Ano do rodapé */
+  $$('[data-hbs-ano]').forEach(function (el) { el.textContent = String(new Date().getFullYear()); });
+
+  /* 4. Acordeões ("O que muda" 180 ms; FAQ 300/240 ms): altura animada com Web Animations */
+  var animarPainel = function (painel, abrir, dur) {
+    if (painel.hbsAnim) { painel.hbsAnim.cancel(); painel.hbsAnim = null; }
+    if (reduz || !painel.animate) { painel.hidden = !abrir; return; }
+    painel.hidden = false;
+    var cs = window.getComputedStyle(painel);
+    var cheio = { height: painel.offsetHeight + 'px', paddingBottom: cs.paddingBottom, marginTop: cs.marginTop, opacity: 1 };
+    var vazio = { height: '0px', paddingBottom: '0px', marginTop: '0px', opacity: 0 };
+    painel.style.overflow = 'hidden';
+    var a = painel.animate(abrir ? [vazio, cheio] : [cheio, vazio], { duration: dur ? dur : (abrir ? 300 : 240), easing: EASE });
+    painel.hbsAnim = a;
+    var limpar = function () { painel.style.overflow = ''; if (painel.hbsAnim === a) painel.hbsAnim = null; };
+    a.onfinish = function () { limpar(); if (!abrir) painel.hidden = true; };
+    a.oncancel = limpar;
+  };
+  $$('[data-hbs-acordeao]').forEach(function (grupo) {
+    var dur = +grupo.getAttribute('data-hbs-dur') || 0;
+    $$('button[aria-controls]', grupo).forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var aberto = btn.getAttribute('aria-expanded') === 'true';
+        var painel = document.getElementById(btn.getAttribute('aria-controls'));
+        btn.setAttribute('aria-expanded', String(!aberto));
+        if (painel) animarPainel(painel, !aberto, dur);
+      });
+    });
+  });
+
+  /* 5. Abas dos percursos: role=tablist/tab/tabpanel, setas, Home/End; dissolução de 220 ms */
+  $$('[data-hbs-abas]').forEach(function (caixa) {
+    var abas = $$('[role="tab"]', caixa);
+    var ativar = function (aba, focar) {
+      abas.forEach(function (t) {
+        var sel = t === aba;
+        t.setAttribute('aria-selected', String(sel));
+        t.setAttribute('tabindex', sel ? '0' : '-1');
+        var p = document.getElementById(t.getAttribute('aria-controls'));
+        if (!p) return;
+        if (sel) {
+          var mudou = p.hidden; p.hidden = false;
+          if (mudou && !reduz) { p.classList.remove('is-entra'); void p.offsetWidth; p.classList.add('is-entra'); }
+        } else p.hidden = true;
+      });
+      if (focar) aba.focus();
+    };
+    abas.forEach(function (aba, i) {
+      aba.addEventListener('click', function () { ativar(aba, false); });
+      aba.addEventListener('keydown', function (e) {
+        var n = null;
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') n = (i + 1) % abas.length;
+        else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') n = (i - 1 + abas.length) % abas.length;
+        else if (e.key === 'Home') n = 0;
+        else if (e.key === 'End') n = abas.length - 1;
+        if (n === null) return;
+        e.preventDefault(); ativar(abas[n], true);
+      });
+    });
+  });
+
+  /* 6. Vídeos (abertura e testemunho): modal com o embed. Sem URL, o botão não faz nada. */
+  var modal = document.querySelector('[data-hbs-modal]');
+  var alvoV = modal && modal.querySelector('[data-hbs-video-alvo]');
+  var fechar = modal && modal.querySelector('[data-hbs-fechar]');
+  var anterior = null;
+  var urls = { hero: cfg.hbsVideoHero };
+  var titulos = { hero: 'Vídeo de apresentação do Programa de Transformação Organizacional' };
+  var teclas = function (e) {
+    if (e.key === 'Escape') { e.preventDefault(); fecharModal(); return; }
+    if (e.key !== 'Tab') return;
+    var f = $$('button, [href], iframe', modal); if (!f.length) return;
+    var a = f[0], z = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); }
+    else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
+  };
+  var fecharModal = function () {
+    modal.hidden = true; alvoV.innerHTML = '';
+    document.documentElement.style.overflow = '';
+    document.removeEventListener('keydown', teclas);
+    if (anterior && anterior.focus) anterior.focus();
+  };
+  $$('[data-hbs-video]').forEach(function (btn) {
+    var chave = btn.getAttribute('data-hbs-video');
+    var url = urls[chave];
+    if (!definido(url) || !modal) { btn.setAttribute('aria-disabled', 'true'); btn.setAttribute('title', 'Vídeo em breve'); return; }
+    btn.addEventListener('click', function () {
+      anterior = document.activeElement;
+      var f = document.createElement('iframe');
+      f.src = url; f.title = titulos[chave] || 'Vídeo';
+      f.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture; fullscreen'); f.setAttribute('allowfullscreen', '');
+      alvoV.innerHTML = ''; alvoV.appendChild(f);
+      modal.hidden = false;
+      document.documentElement.style.overflow = 'hidden';
+      document.addEventListener('keydown', teclas);
+      fechar.focus();
+    });
+  });
+  if (modal) {
+    fechar.addEventListener('click', fecharModal);
+    modal.addEventListener('click', function (e) { if (e.target === modal) fecharModal(); });
+  }
+
+  /* 6a. Vídeo de fundo da abertura: com "reduzir movimento" fica parado no primeiro frame (capa);
+         clicar em qualquer ponto do vídeo faz o mesmo que o botão de play. */
+  var fundo = root.querySelector('[data-hbs-video-fundo]');
+  if (fundo) {
+    if (reduz) { fundo.removeAttribute('autoplay'); try { fundo.pause(); } catch (e) {} }
+    var playH = root.querySelector('[data-hbs-video="hero"]');
+    var fig = fundo.parentNode;
+    if (playH && fig) { fig.style.cursor = 'pointer'; fig.addEventListener('click', function (e) { if (e.target !== playH && !playH.contains(e.target)) playH.click(); }); }
+    /* pausa o fundo enquanto o modal do vídeo está aberto */
+    var mdl = document.querySelector('[data-hbs-modal]');
+    if (mdl && 'MutationObserver' in window) new MutationObserver(function () {
+      if (!mdl.hidden) { try { fundo.pause(); } catch (e) {} } else if (!reduz) { var p = fundo.play(); if (p && p.catch) p.catch(function () {}); }
+    }).observe(mdl, { attributes: true, attributeFilter: ['hidden'] });
+  }
+
+  /* 6b. Manifesto: palavras acendem com o scroll, linha a linha (igual à frase da LP da certificação).
+         Sem JS ou com "reduzir movimento": frase toda acesa. Só acende (uma vez), nunca apaga. */
+  var manif = root.querySelector('[data-hbs-manifesto]');
+  if (manif && !reduz && 'requestAnimationFrame' in window) {
+    var escM = function (t) { return t.replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
+    var textoM = manif.textContent.replace(/\s+/g, ' ').trim();
+    Array.prototype.forEach.call(manif.children, function (linha) {
+      linha.setAttribute('aria-hidden', 'true');
+      linha.innerHTML = linha.textContent.trim().split(/\s+/).map(function (w) { return '<span class="hbs-palavra">' + escM(w) + '</span>'; }).join(' ');
+    });
+    manif.insertAdjacentHTML('afterbegin', '<span class="hbs-sr">' + escM(textoM) + '</span>');
+    manif.classList.add('hbs-manifesto--anim');
+    var palavrasM = $$('.hbs-palavra', manif);
+    var linhasM = [];
+    var medirM = function () {
+      linhasM = []; var topo = null;
+      palavrasM.forEach(function (p) {
+        var t = p.getBoundingClientRect().top + window.pageYOffset;
+        if (topo === null || Math.abs(t - topo) > 4) { linhasM.push([]); topo = t; }
+        linhasM[linhasM.length - 1].push(p);
+      });
+      linhasM.forEach(function (l) { l.forEach(function (p, k) { p.style.setProperty('--hbs-d', (k * 35) + 'ms'); }); });
+    };
+    var pendenteM = false, acesasM = 0;
+    var acenderM = function () {
+      pendenteM = false;
+      var r = manif.getBoundingClientRect();
+      var vh = window.innerHeight || 800;
+      var ini = vh * 0.85, fimY = vh * 0.35;
+      var prog = Math.max(0, Math.min(1, (ini - r.top) / (ini - fimY + r.height * 0.4)));
+      var n = Math.ceil(prog * linhasM.length - 0.15);
+      for (var i = acesasM; i < Math.min(n, linhasM.length); i++) linhasM[i].forEach(function (p) { p.classList.add('is-acesa'); });
+      acesasM = Math.max(acesasM, n);
+      if (acesasM >= linhasM.length) window.removeEventListener('scroll', pedirM);
+    };
+    var pedirM = function () { if (!pendenteM) { pendenteM = true; requestAnimationFrame(acenderM); } };
+    medirM();
+    window.addEventListener('scroll', pedirM, { passive: true });
+    window.addEventListener('resize', function () { medirM(); pedirM(); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { medirM(); pedirM(); });
+    acenderM();
+  }
+
+  /* 6c. Barra fixa no telemóvel (como na certificação): a partir de "O que trava o desempenho", some quando o fecho aparece */
+  var fixo = document.querySelector('[data-hbs-fixo]');
+  var inicioF = document.getElementById('hbs-t-trava');
+  var fimF = document.getElementById('cotacao');
+  var mqF = window.matchMedia('(max-width: 767px)');
+  if (fixo && inicioF && fimF) {
+    var linkF = fixo.querySelector('a');
+    var atualizarF = function () {
+      var vh = window.innerHeight;
+      var mostrar = mqF.matches && inicioF.getBoundingClientRect().top < vh * 0.6 && fimF.getBoundingClientRect().top > vh;
+      fixo.classList.toggle('is-visivel', mostrar);
+      fixo.setAttribute('aria-hidden', String(!mostrar));
+      linkF.setAttribute('tabindex', mostrar ? '0' : '-1');
+      blocos.forEach(function (b) { b.classList.toggle('tem-fixo', mqF.matches); });
+    };
+    window.addEventListener('scroll', atualizarF, { passive: true });
+    window.addEventListener('resize', atualizarF);
+    atualizarF();
+  }
+
+  /* 6c. Modalidades: os dois cartões fixos saem juntos do ecrã.
+        O cartão preto fixa-se a 96 px e o claro a 174 px; para largarem ao mesmo tempo, o limite inferior do preto
+        tem de coincidir com o do claro: margem m = 78 + altura(claro) − altura(preto), compensada no claro (o layout não muda). */
+  var pilha = root.querySelector('.hbs-pilha');
+  if (pilha) {
+    var c1 = pilha.querySelector('.hbs-modo--completo'), c2 = pilha.querySelector('.hbs-modo--fases');
+    var acertar = function () {
+      if (!c1 || !c2) return;
+      if (getComputedStyle(c2).position !== 'sticky') { c1.style.marginBottom = ''; c2.style.marginTop = ''; c2.style.minHeight = ''; return; }
+      var t1 = parseFloat(getComputedStyle(c1).top) || 0, t2 = parseFloat(getComputedStyle(c2).top) || 0;
+      /* o cartão claro tem de ser, no mínimo, tão alto como a parte do preto que fica por baixo dele (senão o preto espreita em baixo) */
+      c2.style.minHeight = Math.max(0, Math.ceil(c1.offsetHeight - (t2 - t1))) + 'px';
+      var m = Math.round((t2 - t1) + c2.offsetHeight - c1.offsetHeight);
+      c1.style.marginBottom = m + 'px'; c2.style.marginTop = (-m) + 'px';
+    };
+    acertar();
+    if ('ResizeObserver' in window) new ResizeObserver(acertar).observe(pilha); else window.addEventListener('resize', acertar);
+  }
+
+  /* 7. Motion de entrada (sistema da certificação): fade-up uma vez por carregamento.
+        Sem IntersectionObserver ou com "reduzir movimento": não se esconde nada. */
+  if (!reduz && 'IntersectionObserver' in window) {
+    var lista = [
+      ['.hbs-sec .hbs-cab > *', ''],
+      ['.hbs-sinal', ''], ['.hbs-trava__virada', 'suave'],
+      ['.hbs-bento__foto', 'mascara'], ['.hbs-etapa', ''], ['.hbs-cadencia', ''],
+      ['.hbs-abas', 'suave'], ['.hbs-painel:not([hidden])', 'suave'],
+      ['.hbs-princ2__item', ''], ['.hbs-factos > div', ''], ['.hbs-modo', ''],
+      ['.hbs-metodo__col', ''], ['.hbs-faixa', 'forte'],
+      ['.hbs-muda__item', 'suave'],
+      ['.hbs-entreg__intro', 'suave'], ['.hbs-ent', ''], ['.hbs-ficha', 'suave'],
+      ['.hbs-video-carla', 'suave'], ['.hbs-dest', 'suave'], ['.hbs-test', 'suave'],
+      ['.hbs-faq-cab > p', 'suave'], ['.hbs-faq__item', 'suave'],
+      ['.hbs-fecho > *', 'forte']
+    ];
+    var alvos = [];
+    lista.forEach(function (b) {
+      $$(b[0]).forEach(function (el) {
+        if (el.hasAttribute('data-hbs-rev')) return;
+        el.setAttribute('data-hbs-rev', b[1]); alvos.push(el);
+      });
+    });
+    var revelar = new IntersectionObserver(function (ents) {
+      var k = 0;
+      ents.filter(function (e) { return e.isIntersecting; })
+        .sort(function (a, b) { return a.target.compareDocumentPosition(b.target) & 4 ? -1 : 1; })
+        .forEach(function (e) {
+          var el = e.target;
+          revelar.unobserve(el);
+          el.style.setProperty('--hbs-i', String(Math.min(k++, 6)));
+          el.classList.add('is-rev');
+          setTimeout(function () { el.removeAttribute('data-hbs-rev'); el.classList.remove('is-rev'); el.style.removeProperty('--hbs-i'); }, 1700 + k * 160);
+        });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0 });
+    alvos.forEach(function (el) { revelar.observe(el); });
+    /* trajetórias da secção 03: convergem quando o gráfico entra no ecrã */
+    var graf = root.querySelector('[data-hbs-graf]');
+    if (graf) {
+      var og = new IntersectionObserver(function (ents) {
+        if (ents[0].isIntersecting) { graf.classList.add('is-visto'); og.disconnect(); }
+      }, { rootMargin: '0px 0px -10% 0px' });
+      og.observe(graf);
+    }
+    /* método ALIGN: o símbolo do cartão colorido só se constrói quando as abas entram no ecrã */
+    var abasM = root.querySelector('[data-hbs-abas]');
+    if (abasM) {
+      var om = new IntersectionObserver(function (ents) {
+        if (ents[0].isIntersecting) { abasM.classList.add('is-visto'); om.disconnect(); }
+      }, { rootMargin: '0px 0px -15% 0px' });
+      om.observe(abasM);
+    }
+    blocos.forEach(function (b) { b.classList.add('hbs-motion'); });
+  }
+})();
+</script>

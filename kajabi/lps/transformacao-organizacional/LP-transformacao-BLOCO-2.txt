@@ -1,0 +1,8 @@
+<div class="hbs-lp hbs-bloco" id="cotacao">
+  <div class="hbs-fecho" aria-labelledby="hbs-t-fecho">
+    <p class="hbs-eyebrow">Programa de Transformação Organizacional</p>
+    <h2 id="hbs-t-fecho">Comece por perceber o que está a travar o desempenho.</h2>
+    <p>Numa conversa de 30 minutos, a equipa HBS ouve o contexto da sua organização e explica como funciona o diagnóstico.</p>
+    <a class="hbs-btn hbs-btn--escuro" href="https://calendly.com/happinessbusinessschool?utm_source=site&amp;utm_medium=lp&amp;utm_campaign=transformacao_organizacional&amp;utm_content=final" data-hbs-href="calendly" data-hbs-utm-content="final" target="_blank" rel="noopener">Marcar conversa sobre o diagnóstico<span class="hbs-sr"> (abre numa nova janela)</span><span class="hbs-btn__seta" aria-hidden="true"><svg class="hbs-ico"><use href="#hbs-i-arrow"/></svg></span></a>
+  </div>
+</div>
