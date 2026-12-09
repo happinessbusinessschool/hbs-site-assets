@@ -1,0 +1,25 @@
+<div class="hbs-lp hbs-bloco" id="hbs-bro-3">
+<footer class="hbs-escuro hbs-rodape">
+  <div class="hbs-wrap">
+    <div class="hbs-rodape__topo">
+      <div class="hbs-rodape__marca">
+        <svg class="hbs-logo" viewBox="0 0 208.513 45.479" width="209" height="46" role="img" aria-label="Happiness Business School"><use href="#hbs-logo"/></svg>
+        <p>Sistema de transformação que alinha operação, cultura e pessoas.</p>
+        <div class="hbs-social">
+          <a href="https://www.linkedin.com/company/happinessbusinessschool/" target="_blank" rel="noopener" aria-label="LinkedIn da Happiness Business School (abre numa nova janela)"><svg class="hbs-ico" aria-hidden="true"><use href="#hbs-i-linkedin"/></svg></a>
+          <a href="https://www.instagram.com/happinessbusinessschool/" target="_blank" rel="noopener" aria-label="Instagram da Happiness Business School (abre numa nova janela)"><svg class="hbs-ico" aria-hidden="true"><use href="#hbs-i-instagram"/></svg></a>
+        </div>
+      </div>
+      <div class="hbs-rodape__col">
+        <h2>Contactos e legal</h2>
+        <ul>
+          <li><a href="mailto:hi@happinessbusinessschool.com">hi@happinessbusinessschool.com</a></li>
+          <li><a href="https://wa.me/351931351164" target="_blank" rel="noopener">WhatsApp<span class="hbs-sr"> (abre numa nova janela)</span></a></li>
+          <li><a href="https://www.happinessbusinessschool.com/privacypolicy">Política de privacidade</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="hbs-rodape__base">© <span data-hbs-ano>2026</span> Happiness Business School. Entidade formadora certificada pela DGERT.</p>
+  </div>
+</footer>
+</div>
