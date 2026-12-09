@@ -5,7 +5,7 @@
    Os "value" das opções ficam em inglês (alimentam o CRM). Os campos UTM não são tocados. */
 (function () {
   'use strict';
-  var form = document.querySelector('form[action*="/forms/2149800197/"]');
+  var form = document.querySelector('.block-type--form form[action*="/form_submissions"]');
   if (!form) return;
   var campos = {
     'form_submission[name]': { label: 'Name *', ph: 'Your name', auto: 'name', req: 'Please enter your name.' },
@@ -14,7 +14,7 @@
     'form_submission[custom_6]': { label: 'Company *', ph: 'Company name', auto: 'organization', req: 'Please enter the company name.' },
     'form_submission[custom_26]': { label: 'Number of employees *', vazio: 'Select a range', req: 'Please select the number of employees.' },
     'form_submission[custom_27]': { label: 'Programme of interest *', vazio: 'Select a programme', req: 'Please select the programme you are interested in.', pre: 'Workplace Transformation', oculto: true } /* ⚠ confirmar: é a opção do Kajabi que corresponde a este programa */,
-    'form_submission[custom_28]': { label: 'Current challenge', ph: 'Briefly describe your organisation’s challenge' }
+    'form_submission[custom_28]': { label: 'Current challenge', req: 'Please describe your organisation’s challenge.', ph: 'Briefly describe your organisation’s challenge' }
   };
   /* nomes dos programas em inglês britânico (glossario-en.md); o "value" fica igual (alimenta o CRM) */
   var NOMES = {
@@ -27,6 +27,7 @@
     'Implementation of Portuguese Standard 4590': 'NP 4590 implementation',
     "Don't know yet": 'Not sure yet'
   };
+  /*hbs-alias*/[['form_submission[name]','form_submission[custom_57]'],['form_submission[phone_number]','form_submission[custom_29]'],['form_submission[phone_number]','form_submission[custom_44]'],['form_submission[custom_6]','form_submission[custom_45]'],['form_submission[custom_26]','form_submission[custom_46]'],['form_submission[custom_28]','form_submission[custom_48]']].forEach(function (p) { if (campos[p[0]]) campos[p[1]] = campos[p[0]]; });
   Object.keys(campos).forEach(function (nome) {
     var c = campos[nome];
     var el = form.querySelector('[name="' + nome + '"]');
@@ -36,7 +37,7 @@
       var label = document.createElement('label');
       label.className = 'hbs-kjb-label';
       label.setAttribute('for', el.id);
-      label.textContent = c.label;
+      label.textContent = c.label.replace(/ \*$/, '') + (el.required ? ' *' : '');
       var antes = (el.closest && el.closest('.iti')) || el;
       antes.parentNode.insertBefore(label, antes);
     }
