@@ -1,0 +1,1453 @@
+<style>
+/* =====================================================================
+   HBS · LP Programa de Desenvolvimento de Liderança (V1)
+   Bloco autocontido para Kajabi. Tudo escopado em .hbs-lp, prefixo hbs-.
+   Mesma base da LP da Certificação FO (tokens, fontes, botões, eyebrows, motion).
+   Tipografia: BDO Grotesk, de Lokal Container (LCTipografi)
+   https://github.com/LCTipografi/BDO-Grotesk
+   Licença: SIL Open Font License 1.1 (ver fonts/OFL.txt). Copyright 2020
+   The BDO Grotesk Project Authors.
+   ===================================================================== */
+@font-face{font-family:"BDO Grotesk HBS";src:url("https://cdn.jsdelivr.net/gh/happinessbusinessschool/hbs-lp-lideranca-assets@v6/fonts/BDOGrotesk-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"BDO Grotesk HBS";src:url("https://cdn.jsdelivr.net/gh/happinessbusinessschool/hbs-lp-lideranca-assets@v6/fonts/BDOGrotesk-Medium.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
+
+/* ---------- Tokens (iguais à certificação) ---------- */
+.hbs-lp.hbs-lp.hbs-lp{
+  --hbs-amarelo:#FFE600;
+  --hbs-amarelo-700:#ECB900;
+  --hbs-amarelo-600:#FFC800;
+  --hbs-amarelo-400:#FFF200;
+  --hbs-amarelo-200:#FFF6A6;
+  --hbs-creme:#FFFCE0;
+  --hbs-preto:#010101;
+  --hbs-cinza-900:#343434;
+  --hbs-cinza-700:#676767;
+  --hbs-cinza-500:#999999;
+  --hbs-cinza-300:#CCCCCC;
+  --hbs-branco:#FFFFFF;
+  --hbs-linha:rgba(1,1,1,.15);
+  /* ⚠ PENDENTE (validar com a Hyérica): cinzas do Figma da LP de liderança, fora do guia v1.0 */
+  --hbs-cinza-50:#F3F3F1;   /* fundo das secções 05 e 11, cartões 02/03, chips, marcações de foto */
+  --hbs-cinza-100:#E8E8E4;  /* barra das abas */
+
+  --hbs-fonte:"BDO Grotesk HBS","BDO Grotesk",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+
+  /* escala tipográfica fluida (375 → 1440) */
+  --hbs-t-display:clamp(2.5rem,1.6rem + 3.9vw,4.5rem);    /* H1 40 → 72 */
+  --hbs-t-display2:clamp(2.5rem,1.5rem + 3.4vw,4.75rem);  /* 40 → 76 */
+  --hbs-t-h2:clamp(2.125rem,1.5rem + 2.6vw,3.75rem);      /* 34 → 60 */
+  --hbs-t-h3:clamp(1.5rem,1.25rem + .9vw,2rem);           /* 24 → 32 */
+  --hbs-t-h3s:clamp(1.375rem,1.2rem + .7vw,1.875rem);     /* 22 → 30 */
+  --hbs-t-lead:clamp(1.25rem,1.05rem + .8vw,1.75rem);     /* 20 → 28 */
+  --hbs-t-corpo-l:clamp(1.0625rem,1rem + .25vw,1.25rem);  /* 17 → 20 */
+  --hbs-t-corpo:1.0625rem;                                /* 17 */
+  --hbs-t-corpo-s:1rem;
+  --hbs-t-legenda:.875rem;
+
+  /* grelha desta LP: 1248 px de conteúdo com 96 px de margem (Figma) */
+  --hbs-gutter:clamp(20px,7.2vw - 8px,96px);
+  --hbs-max:1248px;
+  --hbs-sec:clamp(4rem,1.9rem + 4.5vw,6rem);              /* 64 → 96 (Figma) */
+  --hbs-r-l:clamp(18px,1rem + .6vw,24px);
+  --hbs-r-xl:clamp(24px,1rem + 1.6vw,34px);
+  --hbs-r-m:14px;
+  --hbs-focus:var(--hbs-preto);
+  --hbs-ease:cubic-bezier(.2,.7,.2,1);
+  --hbs-ease-saida:cubic-bezier(.22,1,.36,1);
+  --hbs-stag:80ms;
+}
+
+/* ---------- Reset local ---------- */
+.hbs-lp.hbs-lp.hbs-lp,.hbs-lp.hbs-lp.hbs-lp *,.hbs-lp.hbs-lp.hbs-lp *::before,.hbs-lp.hbs-lp.hbs-lp *::after{box-sizing:border-box}
+.hbs-lp.hbs-lp.hbs-lp :where(h1,h2,h3,h4,p,ul,ol,li,figure,blockquote,dl,dt,dd){margin:0;padding:0}
+.hbs-lp.hbs-lp.hbs-lp :where(ul,ol){list-style:none}
+.hbs-lp.hbs-lp.hbs-lp :where(img,svg,video,iframe){display:block;max-width:100%}
+.hbs-lp.hbs-lp.hbs-lp :where(img){height:auto}
+.hbs-lp.hbs-lp.hbs-lp :where(button){font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;text-align:inherit;border-radius:0;text-transform:none;letter-spacing:inherit;box-shadow:none}
+.hbs-lp.hbs-lp.hbs-lp :where(a){color:inherit;text-decoration:none}
+.hbs-lp.hbs-lp.hbs-lp [hidden]{display:none!important}
+.hbs-lp.hbs-lp.hbs-lp{
+  font-family:var(--hbs-fonte);font-weight:400;font-size:var(--hbs-t-corpo);line-height:1.5;
+  color:var(--hbs-preto);background:var(--hbs-branco);
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;
+  overflow-x:clip;width:100%;
+}
+.hbs-lp.hbs-lp.hbs-lp.hbs-bloco{background:transparent}
+.hbs-lp.hbs-lp.hbs-lp :where(h1,h2,h3){font-family:var(--hbs-fonte);font-weight:500;color:inherit;text-transform:none}
+.hbs-lp.hbs-lp.hbs-lp :where(p,li){text-wrap:pretty}
+.hbs-lp.hbs-lp.hbs-lp :focus{outline:none}
+.hbs-lp.hbs-lp.hbs-lp :focus-visible{outline:2px solid var(--hbs-focus);outline-offset:2px;border-radius:6px}
+.hbs-lp.hbs-lp.hbs-lp .hbs-sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* ---------- Layout ---------- */
+.hbs-lp.hbs-lp.hbs-lp .hbs-sec{padding-block:var(--hbs-sec);position:relative}
+.hbs-lp.hbs-lp.hbs-lp .hbs-wrap{width:100%;max-width:calc(var(--hbs-max) + 2*var(--hbs-gutter));margin-inline:auto;padding-inline:var(--hbs-gutter)}
+.hbs-lp.hbs-lp.hbs-lp .hbs-escuro{background:var(--hbs-preto);color:var(--hbs-branco);--hbs-focus:var(--hbs-amarelo)}
+.hbs-lp.hbs-lp.hbs-lp .hbs-cinza{background:var(--hbs-cinza-50)}
+.hbs-lp.hbs-lp.hbs-lp .hbs-cab{display:flex;flex-direction:column;gap:18px;margin-bottom:clamp(36px,2vw + 24px,48px);max-width:900px}
+.hbs-lp.hbs-lp.hbs-lp .hbs-cab__lead{font-size:var(--hbs-t-corpo-l);line-height:1.5;color:var(--hbs-cinza-700);max-width:850px}
+.hbs-lp.hbs-lp.hbs-lp .hbs-escuro .hbs-cab__lead{color:var(--hbs-cinza-300)}
+
+/* ---------- Tipografia ---------- */
+.hbs-lp.hbs-lp.hbs-lp .hbs-eyebrow{font-size:1rem;font-weight:500;line-height:1.52;letter-spacing:.04em;text-transform:uppercase;color:var(--hbs-cinza-900)}
+.hbs-lp.hbs-lp.hbs-lp .hbs-escuro .hbs-eyebrow{color:var(--hbs-amarelo)}
+.hbs-lp.hbs-lp.hbs-lp .hbs-h1{font-size:var(--hbs-t-display);line-height:1.04;letter-spacing:-.025em}
+.hbs-lp.hbs-lp.hbs-lp .hbs-h2{font-size:var(--hbs-t-h2);line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
+.hbs-lp.hbs-lp.hbs-lp .hbs-h3{font-size:var(--hbs-t-h3);line-height:1.15;letter-spacing:-.01em}
+.hbs-lp.hbs-lp.hbs-lp .hbs-h3s{font-size:var(--hbs-t-h3s);line-height:1.2;letter-spacing:-.01em}
+
+/* ---------- Botões (iguais à certificação) ---------- */
+.hbs-lp.hbs-lp.hbs-lp .hbs-btn{
+  display:inline-flex;align-items:center;justify-content:space-between;gap:24px;
+  min-height:60px;padding:4px 4px 4px 21px;border-radius:10px;
+  font-size:1rem;font-weight:500;line-height:1.2;letter-spacing:.01em;white-space:nowrap;
+  transition:background-color .25s var(--hbs-ease-saida),color .25s var(--hbs-ease-saida),transform .12s var(--hbs-ease);
+  -webkit-tap-highlight-color:transparent;
+}
+.hbs-lp.hbs-lp.hbs-lp .hbs-btn__seta{flex:none;display:grid;place-items:center;width:54px;height:52px;border-radius:8px;transition:background-color .2s var(--hbs-ease)}
+.hbs-lp.hbs-lp.hbs-lp .hbs-btn__seta svg{width:18px;height:18px;transition:transform .25s var(--hbs-ease-saida)}
+.hbs-lp.hbs-lp.hbs-lp .hbs-btn--primario{background:var(--hbs-amarelo);color:var(--hbs-preto)}
+.hbs-lp.hbs-lp.hbs-lp .hbs-btn--primario .hbs-btn__seta{background:var(--hbs-preto);color:var(--hbs-branco)}
+.hbs-lp.hbs-lp.hbs-lp .hbs-btn--escuro{background:var(--hbs-preto);color:var(--hbs-branco)}
+.hbs-lp.hbs-lp.hbs-lp .hbs-btn--escuro .hbs-btn__seta{background:var(--hbs-amarelo);color:var(--hbs-preto)}
+@media (hover:hover){
+  .hbs-lp.hbs-lp.hbs-lp .hbs-btn--primario:hover{background:var(--hbs-amarelo-600)}
+  .hbs-lp.hbs-lp.hbs-lp .hbs-btn--escuro:hover{background:var(--hbs-cinza-900)}
+  .hbs-lp.hbs-lp.hbs-lp .hbs-btn:hover .hbs-btn__seta svg{transform:translateX(3px)}
+}
+.hbs-lp.hbs-lp.hbs-lp .hbs-btn--primario:active{background:var(--hbs-amarelo-700);transform:translateY(1px)}
+.hbs-lp.hbs-lp.hbs-lp .hbs-btn--escuro:active{background:var(--hbs-preto);transform:translateY(1px)}
+.hbs-lp.hbs-lp.hbs-lp .hbs-btn--escuro:active .hbs-btn__seta{background:var(--hbs-amarelo-700)}
+.hbs-lp.hbs-lp.hbs-lp .hbs-btn:focus-visible{outline:2px solid var(--hbs-focus);outline-offset:3px;border-radius:12px}
+/* Anti-piscar no Kajabi (tema Encore: "a:hover{filter:brightness(115%)}" e "a{transition:all .1s}") */
+.hbs-lp.hbs-lp.hbs-lp a,.hbs-lp.hbs-lp.hbs-lp a:link,.hbs-lp.hbs-lp.hbs-lp a:visited,.hbs-lp.hbs-lp.hbs-lp a:hover,.hbs-lp.hbs-lp.hbs-lp a:focus,.hbs-lp.hbs-lp.hbs-lp a:focus-visible,.hbs-lp.hbs-lp.hbs-lp a:active{-webkit-filter:none;filter:none}
+.hbs-lp.hbs-lp.hbs-lp :where(a){transition-property:color,background-color,border-color;transition-duration:.2s;transition-timing-function:var(--hbs-ease-saida)}
+.hbs-lp.hbs-lp.hbs-lp .hbs-btn--primario:is(:link,:visited,:hover,:focus,:focus-visible,:active){color:var(--hbs-preto);text-decoration:none}
+.hbs-lp.hbs-lp.hbs-lp .hbs-btn--escuro:is(:link,:visited,:hover,:focus,:focus-visible,:active){color:var(--hbs-branco);text-decoration:none}
+.hbs-lp.hbs-lp.hbs-lp .hbs-link{font-weight:500;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.hbs-lp.hbs-lp.hbs-lp .hbs-link:hover{text-decoration-thickness:2px}
+.hbs-lp.hbs-lp.hbs-lp .hbs-ico{width:1em;height:1em;flex:none;fill:currentColor}
+
+/* ---------- Marcação de fotografia (fotos ainda não definidas) ---------- */
+.hbs-lp.hbs-lp.hbs-lp .hbs-foto{position:relative;display:flex;align-items:flex-end;overflow:hidden;background:var(--hbs-cinza-50);border-radius:var(--hbs-r-l);border:1px dashed var(--hbs-cinza-300)}
+.hbs-lp.hbs-lp.hbs-lp .hbs-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hbs-lp.hbs-lp.hbs-lp .hbs-foto__leg{position:relative;display:inline-flex;align-items:center;gap:8px;margin:14px;padding:6px 10px;border-radius:8px;background:rgba(255,255,255,.85);font-size:var(--hbs-t-legenda);line-height:1.35;color:var(--hbs-cinza-700)}
+.hbs-lp.hbs-lp.hbs-lp .hbs-foto__leg svg{width:16px;height:16px;flex:none}
+.hbs-lp.hbs-lp.hbs-lp .hbs-cinza .hbs-foto{background:var(--hbs-cinza-100)}
+
+/* Botão de vídeo */
+.hbs-lp.hbs-lp.hbs-lp .hbs-play{position:absolute;display:grid;place-items:center;border-radius:50%;transition:transform .25s var(--hbs-ease-saida),background-color .2s}
+.hbs-lp.hbs-lp.hbs-lp .hbs-play svg{display:block}
+.hbs-lp.hbs-lp.hbs-lp .hbs-play--amarelo{right:28px;bottom:28px;width:64px;height:64px;background:var(--hbs-amarelo)}
+.hbs-lp.hbs-lp.hbs-lp .hbs-play--amarelo svg{width:24px;height:24px}
+.hbs-lp.hbs-lp.hbs-lp .hbs-play--vidro{left:50%;top:50%;width:97px;height:97px;margin:-48.5px 0 0 -48.5px;background:rgba(81,81,81,.5)}
+.hbs-lp.hbs-lp.hbs-lp .hbs-play--vidro svg{width:36px;height:36px}
+@media (hover:hover){.hbs-lp.hbs-lp.hbs-lp .hbs-play:hover{transform:scale(1.06)}}
+.hbs-lp.hbs-lp.hbs-lp .hbs-play[aria-disabled="true"]{cursor:default}
+.hbs-lp.hbs-lp.hbs-lp .hbs-play:focus-visible{outline:2px solid var(--hbs-preto);outline-offset:4px;border-radius:50%}
+.hbs-lp.hbs-lp.hbs-lp .hbs-foto .hbs-foto__leg{max-width:calc(100% - 120px)}
+
+/* Modal do vídeo (igual à certificação) */
+.hbs-lp.hbs-lp.hbs-lp .hbs-modal{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;padding:20px;background:rgba(1,1,1,.86)}
+.hbs-lp.hbs-lp.hbs-lp .hbs-modal__caixa{position:relative;width:min(960px,100%);--hbs-focus:var(--hbs-amarelo)}
+.hbs-lp.hbs-lp.hbs-lp .hbs-modal__fechar{position:absolute;right:0;top:-56px;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border-radius:10px;background:var(--hbs-branco);color:var(--hbs-preto);font-weight:500;font-size:.9375rem}
+.hbs-lp.hbs-lp.hbs-lp .hbs-modal__fechar:hover{background:var(--hbs-amarelo)}
+.hbs-lp.hbs-lp.hbs-lp .hbs-modal__video{aspect-ratio:16/9;width:100%;border-radius:16px;overflow:hidden;background:var(--hbs-cinza-900)}
+.hbs-lp.hbs-lp.hbs-lp .hbs-modal__video iframe{width:100%;height:100%;border:0}
+
+/* =====================================================================
+   00 · CABEÇALHO + 01 · ABERTURA
+   ===================================================================== */
+.hbs-lp.hbs-lp.hbs-lp .hbs-topo{padding-top:25px}
+.hbs-lp.hbs-lp.hbs-lp .hbs-logo{display:block;width:clamp(160px,10vw + 120px,188px);height:auto;color:var(--hbs-preto)}
+.hbs-lp.hbs-lp.hbs-lp .hbs-escuro .hbs-logo{color:var(--hbs-branco)}
+.hbs-lp.hbs-lp.hbs-lp .hbs-abertura{padding-top:clamp(56px,3vw + 36px,80px);padding-bottom:28px}
+.hbs-lp.hbs-lp.hbs-lp .hbs-abertura__grid{display:grid;grid-template-columns:minmax(0,700px) minmax(0,500px);justify-content:space-between;gap:40px;align-items:center}
+.hbs-lp.hbs-lp.hbs-lp .hbs-abertura__texto{display:flex;flex-direction:column;align-items:flex-start;gap:23px}
+.hbs-lp.hbs-lp.hbs-lp .hbs-abertura .hbs-h1{max-width:700px;margin-top:-4px}
+.hbs-lp.hbs-lp.hbs-lp .hbs-abertura__lead{font-size:var(--hbs-t-corpo-l);line-height:1.5;color:var(--hbs-cinza-700);max-width:533px}
+.hbs-lp.hbs-lp.hbs-lp .hbs-abertura__capa{aspect-ratio:602/566;width:100%;border-radius:var(--hbs-r-l)}
+.hbs-lp.hbs-lp.hbs-lp .hbs-destaques{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:24px}
+.hbs-lp.hbs-lp.hbs-lp .hbs-destaques li{display:flex;align-items:flex-start;gap:8px;max-width:150px;font-size:var(--hbs-t-legenda);font-weight:500;line-height:1.25;letter-spacing:.02em;color:var(--hbs-preto)}
+.hbs-lp.hbs-lp.hbs-lp .hbs-destaques .hbs-ico{width:20px;height:20px;margin-top:-1px}
+
+/* =====================================================================
+   02 · ORGANIZAÇÕES (duas linhas de carrossel em sentidos opostos)
+   ===================================================================== */
+.hbs-lp.hbs-lp.hbs-lp .hbs-orgs{padding-top:clamp(24px,2vw + 12px,55px);padding-bottom:clamp(48px,3vw + 32px,72px)}
+.hbs-lp.hbs-lp.hbs-lp .hbs-orgs__linha{height:1px;background:var(--hbs-cinza-300);margin-bottom:32px}
+.hbs-lp.hbs-lp.hbs-lp .hbs-logos__leg{font-size:.9375rem;color:var(--hbs-cinza-900);margin-bottom:20px}
+.hbs-lp.hbs-lp.hbs-lp .hbs-marquee{position:relative;border-radius:6px}
+.hbs-lp.hbs-lp.hbs-lp .hbs-marquee + .hbs-marquee{margin-top:12px}
+.hbs-lp.hbs-lp.hbs-lp .hbs-marquee__janela{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%)}
+.hbs-lp.hbs-lp.hbs-lp .hbs-marquee__pista{display:flex;width:max-content;animation:hbs-marquee 28s linear infinite}
+.hbs-lp.hbs-lp.hbs-lp .hbs-marquee--inv .hbs-marquee__pista{animation-direction:reverse;animation-duration:30s}
+.hbs-lp.hbs-lp.hbs-lp .hbs-marquee:hover .hbs-marquee__pista,.hbs-lp.hbs-lp.hbs-lp .hbs-marquee:focus-within .hbs-marquee__pista{animation-play-state:paused}
+.hbs-lp.hbs-lp.hbs-lp .hbs-logos__lista{display:flex;flex:none;align-items:center;gap:64px;padding-right:64px;min-height:80px}
+.hbs-lp.hbs-lp.hbs-lp .hbs-logos__lista img{display:block;max-width:none}
+@keyframes hbs-marquee{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+
+/* =====================================================================
+   03 · O QUE TRAVA AS EQUIPAS
+   ===================================================================== */
+.hbs-lp.hbs-lp.hbs-lp .hbs-trava__grid{display:grid;grid-template-columns:minmax(0,504px) minmax(0,680px);justify-content:space-between;gap:64px;align-items:start}
+.hbs-lp.hbs-lp.hbs-lp .hbs-trava__cab{display:flex;flex-direction:column;gap:25px}
+.hbs-lp.hbs-lp.hbs-lp .hbs-trava__graf{width:100%;max-width:468px;height:auto;overflow:visible}
+.hbs-lp.hbs-lp.hbs-lp .hbs-desafios{display:flex;flex-direction:column;gap:27px}
+.hbs-lp.hbs-lp.hbs-lp .hbs-desafio{display:grid;grid-template-columns:minmax(0,285px) minmax(0,371px);justify-content:space-between;gap:24px;padding-top:18px;border-top:1px solid var(--hbs-cinza-900)}
+.hbs-lp.hbs-lp.hbs-lp .hbs-desafio p{font-size:var(--hbs-t-corpo-l);line-height:1.55;color:var(--hbs-cinza-300)}
+.hbs-lp.hbs-lp.hbs-lp .hbs-trava__virada{margin-top:38px;padding-top:38px;border-top:1px solid var(--hbs-cinza-900);max-width:950px;font-size:var(--hbs-t-corpo-l);line-height:1.5}
+/* trajetórias que convergem (só com motion) */
+.hbs-lp.hbs-lp.hbs-lp.hbs-motion .hbs-trava__graf .hbs-traj-linha{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.1s var(--hbs-ease-saida)}
+.hbs-lp.hbs-lp.hbs-lp.hbs-motion .hbs-trava__graf .hbs-traj-linha:nth-of-type(2){transition-delay:.12s}
+.hbs-lp.hbs-lp.hbs-lp.hbs-motion .hbs-trava__graf .hbs-traj-linha:nth-of-type(3){transition-delay:.24s}
+.hbs-lp.hbs-lp.hbs-lp.hbs-motion .hbs-trava__graf .hbs-traj-foco{opacity:0;transform:scale(.4);transform-box:fill-box;transform-origin:center;transition:opacity .5s var(--hbs-ease-saida) 1s,transform .5s var(--hbs-ease-saida) 1s}
+.hbs-lp.hbs-lp.hbs-lp.hbs-motion .hbs-trava__graf.is-visto .hbs-traj-linha{stroke-dashoffset:0}
+.hbs-lp.hbs-lp.hbs-lp.hbs-motion .hbs-trava__graf.is-visto .hbs-traj-foco{opacity:1;transform:none}
+
+/* =====================================================================
+   04 · COMO FUNCIONA (bento)
+   ===================================================================== */
+.hbs-lp.hbs-lp.hbs-lp .hbs-bento{display:grid;grid-template-columns:minmax(0,369fr) minmax(0,369fr) minmax(0,474fr);grid-template-areas:"foto foto e1" "e2 e3 cad";gap:18px}
+.hbs-lp.hbs-lp.hbs-lp .hbs-bento__foto{grid-area:foto;min-height:328px}
+.hbs-lp.hbs-lp.hbs-lp .hbs-etapa{display:flex;flex-direction:column;gap:13px;min-height:328px;padding:27px 32px 32px;border-radius:var(--hbs-r-l);background:var(--hbs-cinza-50)}
+.hbs-lp.hbs-lp.hbs-lp .hbs-etapa--1{grid-area:e1;background:var(--hbs-amarelo)}
+.hbs-lp.hbs-lp.hbs-lp .hbs-etapa--2{grid-area:e2;min-height:380px;background:var(--hbs-amarelo-200)}
+.hbs-lp.hbs-lp.hbs-lp .hbs-etapa--3{grid-area:e3;min-height:380px;background:var(--hbs-creme)}
+.hbs-lp.hbs-lp.hbs-lp .hbs-etapa .hbs-etapa__n{font-size:var(--hbs-t-h2);font-weight:500;line-height:1.05;letter-spacing:-.03em}
+.hbs-lp.hbs-lp.hbs-lp .hbs-etapa p{font-size:1.125rem;line-height:1.49}
+.hbs-lp.hbs-lp.hbs-lp .hbs-cadencia{grid-area:cad;display:flex;flex-direction:column;justify-content:center;gap:27px;padding:32px;border-radius:var(--hbs-r-l);background:var(--hbs-preto);color:var(--hbs-branco);--hbs-focus:var(--hbs-amarelo)}
+.hbs-lp.hbs-lp.hbs-lp .hbs-cadencia__nums{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;padding-block:22px;border-block:1px solid var(--hbs-cinza-900)}
+.hbs-lp.hbs-lp.hbs-lp .hbs-cadencia__nums div{display:flex;flex-direction:column;gap:9px}
+.hbs-lp.hbs-lp.hbs-lp .hbs-cadencia__nums dt{order:2;font-size:var(--hbs-t-legenda);line-height:1.38;color:var(--hbs-cinza-300)}
+.hbs-lp.hbs-lp.hbs-lp .hbs-cadencia__nums dd{order:1;font-size:var(--hbs-t-h3);font-weight:500;line-height:1.12;letter-spacing:-.03em;color:var(--hbs-amarelo);white-space:nowrap}
+.hbs-lp.hbs-lp.hbs-lp .hbs-cadencia__nota{font-size:1.125rem;line-height:1.42;max-width:380px;margin-top:-5px}
+
+/* =====================================================================
+   05 · DOIS PERCURSOS (abas)
+   ===================================================================== */
+.hbs-lp.hbs-lp.hbs-lp .hbs-abas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:10px;border-radius:var(--hbs-r-l);background:var(--hbs-cinza-100)}
+.hbs-lp.hbs-lp.hbs-lp .hbs-aba{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;padding:21px 24px;border-radius:var(--hbs-r-m);color:var(--hbs-cinza-700);text-align:left;transition:background-color .22s var(--hbs-ease-saida),color .22s var(--hbs-ease-saida)}
+.hbs-lp.hbs-lp.hbs-lp .hbs-aba__txt{display:flex;flex-direction:column;gap:12px}
+.hbs-lp.hbs-lp.hbs-lp .hbs-aba__n{font-size:var(--hbs-t-legenda);font-weight:500;line-height:1.32;letter-spacing:.06em;text-transform:uppercase}
+.hbs-lp.hbs-lp.hbs-lp .hbs-aba__titulo{font-size:var(--hbs-t-h3s);font-weight:500;line-height:1.2;letter-spacing:-.02em}
+.hbs-lp.hbs-lp.hbs-lp .hbs-aba svg{width:23px;height:23px;flex:none;transition:transform .22s var(--hbs-ease-saida)}
+.hbs-lp.hbs-lp.hbs-lp .hbs-aba[aria-selected="true"]{background:var(--hbs-amarelo);color:var(--hbs-preto)}
+.hbs-lp.hbs-lp.hbs-lp .hbs-aba[aria-selected="true"] svg{transform:rotate(90deg)}
+@media (hover:hover){.hbs-lp.hbs-lp.hbs-lp .hbs-aba[aria-selected="false"]:hover{background:rgba(255,255,255,.55);color:var(--hbs-preto)}}
+.hbs-lp.hbs-lp.hbs-lp .hbs-painel{margin-top:22px;padding:40px 44px;border-radius:var(--hbs-r-l);background:var(--hbs-branco)}
+.hbs-lp.hbs-lp.hbs-lp .hbs-painel.is-entra{animation:hbs-dissolve .22s ease-out both}
+@keyframes hbs-dissolve{from{opacity:0}to{opacity:1}}
+.hbs-lp.hbs-lp.hbs-lp .hbs-painel__topo{display:grid;grid-template-columns:minmax(0,832px) minmax(0,306px);justify-content:space-between;gap:22px;align-items:center}
+.hbs-lp.hbs-lp.hbs-lp .hbs-painel__intro{display:flex;flex-direction:column;gap:15px}
+.hbs-lp.hbs-lp.hbs-lp .hbs-painel__rot,.hbs-lp.hbs-lp.hbs-lp .hbs-painel__sub{font-size:var(--hbs-t-legenda);font-weight:500;line-height:1.32;letter-spacing:.06em;color:var(--hbs-cinza-700)}
+.hbs-lp.hbs-lp.hbs-lp .hbs-painel__sub{text-transform:uppercase}
+.hbs-lp.hbs-lp.hbs-lp .hbs-painel__desc{font-size:var(--hbs-t-corpo-l);line-height:1.49;color:var(--hbs-cinza-700);max-width:775px}
+.hbs-lp.hbs-lp.hbs-lp .hbs-painel__foto{aspect-ratio:306/173;width:100%;border-radius:12px}
+.hbs-lp.hbs-lp.hbs-lp .hbs-chips{display:flex;flex-wrap:wrap;gap:10px}
+.hbs-lp.hbs-lp.hbs-lp .hbs-chips li{padding:8px 14px;border-radius:999px;background:var(--hbs-cinza-50);font-size:var(--hbs-t-corpo-s);line-height:1.32}
+.hbs-lp.hbs-lp.hbs-lp .hbs-painel__mods{margin-top:29px}
+.hbs-lp.hbs-lp.hbs-lp .hbs-mods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:17px;counter-reset:hbs-mod}
+.hbs-lp.hbs-lp.hbs-lp .hbs-mod{display:grid;grid-template-columns:26px minmax(0,1fr);gap:12px;min-height:175px;padding-top:15px;border-top:1px solid var(--hbs-cinza-300);counter-increment:hbs-mod}
+.hbs-lp.hbs-lp.hbs-lp .hbs-mod::before{content:counter(hbs-mod,decimal-leading-zero);font-size:var(--hbs-t-legenda);font-weight:500;line-height:1.6;letter-spacing:.06em;color:var(--hbs-cinza-700)}
+.hbs-lp.hbs-lp.hbs-lp .hbs-mod h4{font-size:var(--hbs-t-corpo-l);font-weight:500;line-height:1.32;letter-spacing:-.01em;margin-bottom:11px}
+.hbs-lp.hbs-lp.hbs-lp .hbs-mod p{font-size:var(--hbs-t-corpo);line-height:1.49;color:var(--hbs-cinza-700)}
+.hbs-lp.hbs-lp.hbs-lp .hbs-painel__cta{margin-top:29px;}
+
+/* =====================================================================
+   06 · MANIFESTO
+   ===================================================================== */
+.hbs-lp.hbs-lp.hbs-lp .hbs-manifesto{background:var(--hbs-amarelo);padding-block:clamp(48px,2rem + 2.6vw,66px)}
+.hbs-lp.hbs-lp.hbs-lp .hbs-manifesto p{display:flex;flex-direction:column;gap:8px;font-size:clamp(1.75rem,1.2rem + 2.2vw,3rem);font-weight:500;line-height:1.14;letter-spacing:-.025em}
+.hbs-lp.hbs-lp.hbs-lp .hbs-manifesto p > span{display:block;text-wrap:pretty}
+.hbs-lp.hbs-lp.hbs-lp .hbs-manifesto strong{display:block;font-size:var(--hbs-t-display);font-weight:500;line-height:1.08;letter-spacing:-.035em}
+
+/* =====================================================================
+   07 · METODOLOGIA
+   ===================================================================== */
+.hbs-lp.hbs-lp.hbs-lp .hbs-metodo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:start}
+.hbs-lp.hbs-lp.hbs-lp .hbs-metodo__col{display:flex;flex-direction:column;gap:23px}
+.hbs-lp.hbs-lp.hbs-lp .hbs-metodo__foto{aspect-ratio:400/184;width:100%;border-radius:12px}
+.hbs-lp.hbs-lp.hbs-lp .hbs-metodo__col ul{display:flex;flex-direction:column;gap:23px}
+.hbs-lp.hbs-lp.hbs-lp .hbs-metodo__col li{display:flex;flex-direction:column;gap:9px;padding-top:10px;border-top:1px solid var(--hbs-cinza-300)}
+.hbs-lp.hbs-lp.hbs-lp .hbs-metodo__col h4{font-size:var(--hbs-t-corpo-l);font-weight:500;line-height:1.32;letter-spacing:-.01em}
+.hbs-lp.hbs-lp.hbs-lp .hbs-metodo__col p{font-size:var(--hbs-t-corpo);line-height:1.49;color:var(--hbs-cinza-700)}
+.hbs-lp.hbs-lp.hbs-lp .hbs-faixa{display:flex;align-items:center;justify-content:space-between;gap:24px 30px;flex-wrap:wrap;margin-top:42px;padding:33px 40px;border-radius:var(--hbs-r-l);background:var(--hbs-preto);color:var(--hbs-branco);--hbs-focus:var(--hbs-amarelo)}
+.hbs-lp.hbs-lp.hbs-lp .hbs-faixa > div{flex:1 1 420px;max-width:780px}
+.hbs-lp.hbs-lp.hbs-lp .hbs-faixa .hbs-faixa__titulo{font-size:var(--hbs-t-h3);line-height:1.22;letter-spacing:-.02em;color:var(--hbs-branco)}
+.hbs-lp.hbs-lp.hbs-lp .hbs-faixa p{margin-top:10px;font-size:var(--hbs-t-corpo-l);line-height:1.55;color:var(--hbs-cinza-300)}
+
+/* =====================================================================
+   08 · O QUE MUDA (linhas expansíveis)
+   ===================================================================== */
+.hbs-lp.hbs-lp.hbs-lp .hbs-muda{border-bottom:1px solid var(--hbs-cinza-900)}
+.hbs-lp.hbs-lp.hbs-lp .hbs-muda__item{border-top:1px solid var(--hbs-cinza-900)}
+.hbs-lp.hbs-lp.hbs-lp .hbs-muda__item h3{font-size:inherit}
+.hbs-lp.hbs-lp.hbs-lp .hbs-muda__btn{display:grid;grid-template-columns:255px minmax(0,1fr) 48px;align-items:center;gap:28px;width:100%;padding:20px 0;text-align:left;min-height:44px}
+.hbs-lp.hbs-lp.hbs-lp .hbs-muda__para{font-size:var(--hbs-t-legenda);font-weight:500;line-height:1.32;letter-spacing:.06em;color:var(--hbs-amarelo)}
+.hbs-lp.hbs-lp.hbs-lp .hbs-muda__titulo{font-size:var(--hbs-t-h3);font-weight:500;line-height:1.1;letter-spacing:-.03em;color:var(--hbs-branco);transition:color .2s}
+.hbs-lp.hbs-lp.hbs-lp .hbs-muda__btn .hbs-pm{justify-self:end;color:var(--hbs-branco)}
+@media (hover:hover){.hbs-lp.hbs-lp.hbs-lp .hbs-muda__btn:hover .hbs-muda__titulo{color:var(--hbs-amarelo)}}
+.hbs-lp.hbs-lp.hbs-lp .hbs-muda__painel{padding:0 76px 26px 283px}
+.hbs-lp.hbs-lp.hbs-lp .hbs-muda__painel p{max-width:812px;font-size:var(--hbs-t-corpo-l);line-height:1.49;color:var(--hbs-cinza-300)}
+.hbs-lp.hbs-lp.hbs-lp .hbs-pm{position:relative;width:24px;height:24px;flex:none}
+.hbs-lp.hbs-lp.hbs-lp .hbs-pm::before,.hbs-lp.hbs-lp.hbs-lp .hbs-pm::after{content:"";position:absolute;left:4px;top:11px;width:16px;height:2px;border-radius:1px;background:currentColor;transition:transform .25s var(--hbs-ease)}
+.hbs-lp.hbs-lp.hbs-lp .hbs-pm::after{transform:rotate(90deg)}
+.hbs-lp.hbs-lp.hbs-lp [aria-expanded="true"] .hbs-pm::after{transform:rotate(0deg)}
+
+/* =====================================================================
+   09 · ENTREGÁVEIS (progressão 01 → 05) + FICHA TÉCNICA
+   ===================================================================== */
+.hbs-lp.hbs-lp.hbs-lp .hbs-entreg__intro{font-size:var(--hbs-t-corpo-l);font-weight:500;line-height:1.4;margin-bottom:34px}
+.hbs-lp.hbs-lp.hbs-lp .hbs-entreg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px;counter-reset:hbs-ent}
+.hbs-lp.hbs-lp.hbs-lp .hbs-ent{position:relative;display:flex;flex-direction:column;gap:12px;counter-increment:hbs-ent}
+.hbs-lp.hbs-lp.hbs-lp .hbs-ent__marca{position:relative;display:flex;align-items:center;gap:14px;height:88px;margin-bottom:10px}
+.hbs-lp.hbs-lp.hbs-lp .hbs-ent__ico{display:grid;place-items:center;width:72px;height:72px;flex:none;border-radius:var(--hbs-r-m);background:var(--hbs-creme);color:var(--hbs-preto);transition:background-color .28s var(--hbs-ease-saida)}
+.hbs-lp.hbs-lp.hbs-lp .hbs-ent__ico svg{width:30px;height:30px}
+.hbs-lp.hbs-lp.hbs-lp .hbs-ent--fim .hbs-ent__ico{background:var(--hbs-amarelo);width:88px;height:88px}
+.hbs-lp.hbs-lp.hbs-lp .hbs-ent--fim .hbs-ent__ico svg{width:36px;height:36px}
+/* trajetória de círculos amarelos entre um entregável e o seguinte: crescem e ganham cor (do diagnóstico ao certificado) */
+.hbs-lp.hbs-lp.hbs-lp .hbs-ent__traj{display:flex;align-items:center;gap:7px;flex:1;justify-content:space-around;padding-right:4px}
+.hbs-lp.hbs-lp.hbs-lp .hbs-ent__traj i{display:block;border-radius:50%;flex:none;transform-origin:center}
+.hbs-lp.hbs-lp.hbs-lp .hbs-ent__traj i:nth-child(1){width:7px;height:7px;background:var(--hbs-amarelo)}
+.hbs-lp.hbs-lp.hbs-lp .hbs-ent__traj i:nth-child(2){width:10px;height:10px;background:var(--hbs-amarelo)}
+.hbs-lp.hbs-lp.hbs-lp .hbs-ent__traj i:nth-child(3){width:14px;height:14px;background:var(--hbs-amarelo-600)}
+.hbs-lp.hbs-lp.hbs-lp .hbs-ent__n{font-size:var(--hbs-t-legenda);font-weight:500;letter-spacing:.06em;color:var(--hbs-cinza-700)}
+.hbs-lp.hbs-lp.hbs-lp .hbs-ent__n::before{content:counter(hbs-ent,decimal-leading-zero)}
+.hbs-lp.hbs-lp.hbs-lp .hbs-ent h3{font-size:var(--hbs-t-corpo-l);font-weight:500;line-height:1.3;letter-spacing:-.01em}
+.hbs-lp.hbs-lp.hbs-lp .hbs-ent p{font-size:var(--hbs-t-corpo-s);line-height:1.45;color:var(--hbs-cinza-700)}
+@media (hover:hover){.hbs-lp.hbs-lp.hbs-lp .hbs-ent:hover .hbs-ent__ico{background:var(--hbs-amarelo)}}
+.hbs-lp.hbs-lp.hbs-lp.hbs-motion .hbs-ent[data-hbs-rev] .hbs-ent__traj i{transform:scale(0);opacity:0;transition:transform .5s var(--hbs-ease-saida),opacity .5s var(--hbs-ease-saida)}
+.hbs-lp.hbs-lp.hbs-lp.hbs-motion .hbs-ent[data-hbs-rev].is-rev .hbs-ent__traj i{transform:scale(1);opacity:1;transition-delay:calc(var(--hbs-i,0) * 160ms + 220ms)}
+.hbs-lp.hbs-lp.hbs-lp.hbs-motion .hbs-ent[data-hbs-rev].is-rev .hbs-ent__traj i:nth-child(2){transition-delay:calc(var(--hbs-i,0) * 160ms + 310ms)}
+.hbs-lp.hbs-lp.hbs-lp.hbs-motion .hbs-ent[data-hbs-rev].is-rev .hbs-ent__traj i:nth-child(3){transition-delay:calc(var(--hbs-i,0) * 160ms + 400ms)}
+.hbs-lp.hbs-lp.hbs-lp.hbs-motion .hbs-entreg{--hbs-stag:160ms}
+
+.hbs-lp.hbs-lp.hbs-lp .hbs-ficha{margin-top:clamp(40px,2vw + 28px,58px);padding:30px 36px;border-radius:var(--hbs-r-l);background:var(--hbs-creme);border:1px solid rgba(236,185,0,.5)}
+.hbs-lp.hbs-lp.hbs-lp .hbs-ficha__lista{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:25px 33px;margin-top:25px}
+.hbs-lp.hbs-lp.hbs-lp .hbs-ficha__lista div{display:flex;flex-direction:column;gap:7px;padding-top:8px;border-top:1px solid var(--hbs-cinza-300)}
+.hbs-lp.hbs-lp.hbs-lp .hbs-ficha__lista dt{font-size:var(--hbs-t-legenda);font-weight:500;line-height:1.21;color:var(--hbs-cinza-700)}
+.hbs-lp.hbs-lp.hbs-lp .hbs-ficha__lista dd{font-size:var(--hbs-t-corpo);font-weight:500;line-height:1.25}
+.hbs-lp.hbs-lp.hbs-lp .hbs-ficha__cot{margin-top:25px;padding-top:25px;border-top:1px solid var(--hbs-cinza-300);font-size:var(--hbs-t-corpo-s);line-height:1.44}
+.hbs-lp.hbs-lp.hbs-lp .hbs-ficha__cot a{display:inline-block;padding-block:6px;margin-block:-6px}
+
+/* =====================================================================
+   10 · TESTEMUNHOS
+   ===================================================================== */
+.hbs-lp.hbs-lp.hbs-lp .hbs-video-carla{aspect-ratio:1248/476;width:100%}
+.hbs-lp.hbs-lp.hbs-lp .hbs-dest{display:grid;grid-template-columns:minmax(0,470px) minmax(0,650px);justify-content:space-between;gap:44px;margin-top:40px;padding:38px 42px;border-radius:var(--hbs-r-l);background:var(--hbs-amarelo)}
+.hbs-lp.hbs-lp.hbs-lp .hbs-dest__cit{display:flex;flex-direction:column;gap:22px}
+.hbs-lp.hbs-lp.hbs-lp .hbs-dest__frase{font-size:clamp(1.5rem,1.25rem + 1vw,2.125rem);font-weight:500;line-height:1.2;letter-spacing:-.01em}
+.hbs-lp.hbs-lp.hbs-lp .hbs-dest__corpo{font-size:var(--hbs-t-corpo-l);line-height:1.5}
+.hbs-lp.hbs-lp.hbs-lp .hbs-pessoa{display:flex;align-items:center;gap:12px}
+.hbs-lp.hbs-lp.hbs-lp .hbs-pessoa img,.hbs-lp.hbs-lp.hbs-lp .hbs-pessoa__ini{flex:none;width:56px;height:56px;border-radius:50%;object-fit:cover}
+.hbs-lp.hbs-lp.hbs-lp .hbs-pessoa__ini{display:grid;place-items:center;background:var(--hbs-creme);font-size:var(--hbs-t-legenda);font-weight:500;letter-spacing:.04em}
+.hbs-lp.hbs-lp.hbs-lp .hbs-dest .hbs-pessoa__ini{background:var(--hbs-creme)}
+.hbs-lp.hbs-lp.hbs-lp .hbs-pessoa__nome{font-size:var(--hbs-t-corpo);font-weight:500;line-height:1.25}
+.hbs-lp.hbs-lp.hbs-lp .hbs-pessoa__cargo{font-size:var(--hbs-t-corpo-s);line-height:1.5;color:var(--hbs-cinza-700)}
+.hbs-lp.hbs-lp.hbs-lp .hbs-dest .hbs-pessoa__cargo{color:var(--hbs-cinza-900)} /* #676767 sobre amarelo dá 4,4:1; #343434 dá 10:1 */
+.hbs-lp.hbs-lp.hbs-lp .hbs-tests{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px;margin-top:40px}
+.hbs-lp.hbs-lp.hbs-lp .hbs-test{display:flex;flex-direction:column;gap:17px}
+.hbs-lp.hbs-lp.hbs-lp .hbs-test blockquote{display:flex;flex-direction:column;gap:17px}
+.hbs-lp.hbs-lp.hbs-lp .hbs-test blockquote p{font-size:var(--hbs-t-corpo-l);line-height:1.55}
+
+/* =====================================================================
+   11 · FAQ
+   ===================================================================== */
+.hbs-lp.hbs-lp.hbs-lp .hbs-faq-grid{display:grid;grid-template-columns:minmax(0,490px) minmax(0,688px);justify-content:space-between;gap:54px;align-items:start}
+.hbs-lp.hbs-lp.hbs-lp .hbs-faq-cab{position:sticky;top:32px}
+.hbs-lp.hbs-lp.hbs-lp .hbs-faq-cab .hbs-cab{margin-bottom:0}
+.hbs-lp.hbs-lp.hbs-lp .hbs-faq-cab>p{margin-top:20px;max-width:420px;font-size:var(--hbs-t-corpo-l);line-height:1.45;color:var(--hbs-cinza-700)}
+.hbs-lp.hbs-lp.hbs-lp .hbs-faq-cab>p a{color:var(--hbs-preto);font-weight:500;text-decoration:underline;text-underline-offset:3px;word-break:break-word}
+.hbs-lp.hbs-lp.hbs-lp .hbs-faq{border-top:1px solid var(--hbs-cinza-300)}
+.hbs-lp.hbs-lp.hbs-lp .hbs-faq__item{border-bottom:1px solid var(--hbs-cinza-300)}
+.hbs-lp.hbs-lp.hbs-lp .hbs-faq__item h3{font-size:inherit}
+.hbs-lp.hbs-lp.hbs-lp .hbs-faq__btn{display:flex;align-items:center;justify-content:space-between;gap:18px;width:100%;padding:17px 0;text-align:left;font-size:1.1875rem;font-weight:500;line-height:1.3;min-height:58px}
+.hbs-lp.hbs-lp.hbs-lp .hbs-faq__btn:hover{color:var(--hbs-cinza-900)}
+.hbs-lp.hbs-lp.hbs-lp .hbs-faq__painel{padding:0 48px 22px 0;font-size:var(--hbs-t-corpo);line-height:1.6;color:var(--hbs-cinza-900);margin-top:-6px}
+.hbs-lp.hbs-lp.hbs-lp .hbs-confirmar{display:inline;padding:1px 6px;border-radius:4px;background:var(--hbs-amarelo-200);color:var(--hbs-preto);font-weight:500;font-size:.875em}
+
+/* =====================================================================
+   12 · CONVERSA COM A HBS (texto; o formulário é o bloco Form nativo do Kajabi)
+   ===================================================================== */
+.hbs-lp.hbs-lp.hbs-lp .hbs-fecho{display:flex;flex-direction:column;align-items:flex-start;gap:21px;color:var(--hbs-preto)}
+.hbs-lp.hbs-lp.hbs-lp .hbs-fecho h2{font-size:var(--hbs-t-display);line-height:1.04;letter-spacing:-.03em;max-width:670px;text-wrap:balance}
+.hbs-lp.hbs-lp.hbs-lp .hbs-fecho p:not(.hbs-eyebrow){font-size:var(--hbs-t-corpo-l);line-height:1.5;max-width:570px}
+
+/* =====================================================================
+   13 · RODAPÉ (igual à certificação)
+   ===================================================================== */
+.hbs-lp.hbs-lp.hbs-lp .hbs-rodape{padding:96px 0 48px}
+.hbs-lp.hbs-lp.hbs-lp .hbs-rodape__topo{display:flex;justify-content:space-between;flex-wrap:wrap;gap:48px 80px}
+.hbs-lp.hbs-lp.hbs-lp .hbs-rodape .hbs-logo{width:209px}
+.hbs-lp.hbs-lp.hbs-lp .hbs-rodape__marca{display:flex;flex-direction:column;gap:24px}
+.hbs-lp.hbs-lp.hbs-lp .hbs-rodape__marca p{max-width:320px;font-size:1.125rem;line-height:1.5;color:rgba(255,255,255,.6)}
+.hbs-lp.hbs-lp.hbs-lp .hbs-social{display:flex;gap:12px}
+.hbs-lp.hbs-lp.hbs-lp .hbs-social a{display:grid;place-items:center;width:44px;height:44px;border:1px solid rgba(255,255,255,.3);border-radius:50%;transition:background-color .2s,color .2s}
+.hbs-lp.hbs-lp.hbs-lp .hbs-social a:hover{background:var(--hbs-amarelo);color:var(--hbs-preto);border-color:var(--hbs-amarelo)}
+.hbs-lp.hbs-lp.hbs-lp .hbs-social .hbs-ico{width:18px;height:18px}
+.hbs-lp.hbs-lp.hbs-lp .hbs-rodape__col h2{font-size:.875rem;font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:var(--hbs-amarelo);margin-bottom:14px}
+.hbs-lp.hbs-lp.hbs-lp .hbs-rodape__col a{display:inline-block;padding:10px 0;font-size:1rem;color:rgba(255,255,255,.75);word-break:break-word}
+.hbs-lp.hbs-lp.hbs-lp .hbs-rodape__col a:hover{color:var(--hbs-branco);text-decoration:underline;text-underline-offset:3px}
+.hbs-lp.hbs-lp.hbs-lp .hbs-rodape__base{margin-top:80px;padding-top:24px;border-top:1px solid rgba(255,255,255,.15);font-size:.875rem;line-height:1.45;color:rgba(255,255,255,.55)}
+
+/* =====================================================================
+   RESPONSIVO
+   ===================================================================== */
+@media (max-width:1279px){
+  .hbs-lp.hbs-lp.hbs-lp .hbs-abertura__grid{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+  .hbs-lp.hbs-lp.hbs-lp .hbs-abertura .hbs-h1{font-size:var(--hbs-t-h2)}
+  .hbs-lp.hbs-lp.hbs-lp .hbs-desafio{grid-template-columns:minmax(0,1fr);gap:8px}
+  .hbs-lp.hbs-lp.hbs-lp .hbs-bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"foto foto" "e1 e1" "e2 e3" "cad cad"}
+  .hbs-lp.hbs-lp.hbs-lp .hbs-bento__foto{min-height:0;aspect-ratio:756/328}
+  .hbs-lp.hbs-lp.hbs-lp .hbs-etapa,.hbs-lp.hbs-lp.hbs-lp .hbs-etapa--2,.hbs-lp.hbs-lp.hbs-lp .hbs-etapa--3{min-height:0}
+  .hbs-lp.hbs-lp.hbs-lp .hbs-muda__painel{padding-left:calc(255px + 28px)}
+}
+@media (min-width:1024px) and (max-width:1279px){
+  /* no Kajabi o formulário fica numa coluna de 5/12: campos numa só coluna */
+  form[action*="/forms/2149013734/"] > div{grid-template-columns:minmax(0,1fr)}
+  form[action*="/forms/2149013734/"] > div > .form-group{grid-column:1 / -1!important}
+}
+@media (max-width:1180px){
+  .hbs-lp.hbs-lp.hbs-lp .hbs-entreg{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:40px}
+  .hbs-lp.hbs-lp.hbs-lp .hbs-ent:nth-child(3) .hbs-ent__traj{visibility:hidden}
+  .hbs-lp.hbs-lp.hbs-lp .hbs-ficha__lista{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hbs-lp.hbs-lp.hbs-lp .hbs-painel__topo{grid-template-columns:minmax(0,1fr) minmax(0,260px)}
+}
+@media (max-width:1023px){
+  .hbs-lp.hbs-lp.hbs-lp .hbs-abertura__grid{grid-template-columns:minmax(0,1fr);gap:40px}
+  .hbs-lp.hbs-lp.hbs-lp .hbs-abertura__capa{max-width:640px}
+  .hbs-lp.hbs-lp.hbs-lp .hbs-trava__grid{grid-template-columns:minmax(0,1fr);gap:40px}
+  .hbs-lp.hbs-lp.hbs-lp .hbs-bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"foto foto" "e1 e1" "e2 e3" "cad cad"}
+  .hbs-lp.hbs-lp.hbs-lp .hbs-bento__foto{min-height:0;aspect-ratio:756/328}
+  .hbs-lp.hbs-lp.hbs-lp .hbs-etapa,.hbs-lp.hbs-lp.hbs-lp .hbs-etapa--2,.hbs-lp.hbs-lp.hbs-lp .hbs-etapa--3{min-height:0}
+  .hbs-lp.hbs-lp.hbs-lp .hbs-mods{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hbs-lp.hbs-lp.hbs-lp .hbs-mod{min-height:0;padding-bottom:12px}
+  .hbs-lp.hbs-lp.hbs-lp .hbs-metodo{grid-template-columns:minmax(0,1fr);gap:48px}
+  .hbs-lp.hbs-lp.hbs-lp .hbs-metodo__foto{aspect-ratio:16/7}
+  .hbs-lp.hbs-lp.hbs-lp .hbs-muda__btn{grid-template-columns:minmax(0,1fr) 32px;grid-template-areas:"para pm" "tit pm";gap:8px 20px}
+  .hbs-lp.hbs-lp.hbs-lp .hbs-muda__para{grid-area:para}
+  .hbs-lp.hbs-lp.hbs-lp .hbs-muda__titulo{grid-area:tit}
+  .hbs-lp.hbs-lp.hbs-lp .hbs-muda__btn .hbs-pm{grid-area:pm}
+  .hbs-lp.hbs-lp.hbs-lp .hbs-muda__painel{padding:0 52px 24px 0}
+  .hbs-lp.hbs-lp.hbs-lp .hbs-dest{grid-template-columns:minmax(0,1fr);gap:28px}
+  .hbs-lp.hbs-lp.hbs-lp .hbs-faq-grid{grid-template-columns:minmax(0,1fr);gap:40px}
+  .hbs-lp.hbs-lp.hbs-lp .hbs-faq-cab{position:static}
+}
+@media (max-width:767px){
+  .hbs-lp.hbs-lp.hbs-lp .hbs-btn{white-space:normal;text-align:left}
+  .hbs-lp.hbs-lp.hbs-lp .hbs-logos__lista{gap:44px;padding-right:44px;min-height:60px}
+  .hbs-lp.hbs-lp.hbs-lp .hbs-logos__lista img{zoom:.8}
+  .hbs-lp.hbs-lp.hbs-lp .hbs-play--amarelo{right:16px;bottom:16px;width:56px;height:56px}
+  .hbs-lp.hbs-lp.hbs-lp .hbs-play--vidro{width:72px;height:72px;margin:-36px 0 0 -36px}
+  .hbs-lp.hbs-lp.hbs-lp .hbs-play--vidro svg{width:28px;height:28px}
+  .hbs-lp.hbs-lp.hbs-lp .hbs-video-carla{aspect-ratio:4/3}
+  .hbs-lp.hbs-lp.hbs-lp .hbs-desafio{grid-template-columns:minmax(0,1fr);gap:8px}
+  .hbs-lp.hbs-lp.hbs-lp .hbs-bento{grid-template-columns:minmax(0,1fr);grid-template-areas:"foto" "e1" "e2" "e3" "cad"}
+  .hbs-lp.hbs-lp.hbs-lp .hbs-bento__foto{aspect-ratio:4/3}
+  .hbs-lp.hbs-lp.hbs-lp .hbs-etapa,.hbs-lp.hbs-lp.hbs-lp .hbs-cadencia{padding:24px}
+  .hbs-lp.hbs-lp.hbs-lp .hbs-cadencia__nums{width:100%;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .hbs-lp.hbs-lp.hbs-lp .hbs-cadencia__nums dd{font-size:1.375rem}
+  .hbs-lp.hbs-lp.hbs-lp .hbs-abas{grid-template-columns:minmax(0,1fr)}
+  .hbs-lp.hbs-lp.hbs-lp .hbs-aba{padding:16px 18px}
+  .hbs-lp.hbs-lp.hbs-lp .hbs-aba__txt{gap:6px}
+  .hbs-lp.hbs-lp.hbs-lp .hbs-painel{padding:24px 20px}
+  .hbs-lp.hbs-lp.hbs-lp .hbs-painel__topo{grid-template-columns:minmax(0,1fr)}
+  .hbs-lp.hbs-lp.hbs-lp .hbs-painel__foto{order:-1}
+  .hbs-lp.hbs-lp.hbs-lp .hbs-mods{grid-template-columns:minmax(0,1fr);gap:20px}
+  .hbs-lp.hbs-lp.hbs-lp .hbs-painel__cta .hbs-btn,.hbs-lp.hbs-lp.hbs-lp .hbs-faixa .hbs-btn{width:100%}
+  .hbs-lp.hbs-lp.hbs-lp .hbs-faixa{padding:28px 24px}
+  .hbs-lp.hbs-lp.hbs-lp .hbs-manifesto p{gap:4px}
+  .hbs-lp.hbs-lp.hbs-lp .hbs-muda__painel{padding-right:0}
+  /* entregáveis: linha vertical, os círculos da trajetória descem entre os ícones */
+  .hbs-lp.hbs-lp.hbs-lp .hbs-entreg{grid-template-columns:minmax(0,1fr);gap:0}
+  .hbs-lp.hbs-lp.hbs-lp .hbs-ent{display:grid;grid-template-columns:72px minmax(0,1fr);grid-template-rows:auto auto auto 1fr;column-gap:18px;row-gap:6px;padding-bottom:8px}
+  .hbs-lp.hbs-lp.hbs-lp .hbs-ent__marca{grid-column:1;grid-row:1 / -1;flex-direction:column;height:auto;gap:8px;margin:0}
+  .hbs-lp.hbs-lp.hbs-lp .hbs-ent:nth-child(3) .hbs-ent__traj{visibility:visible}
+  .hbs-lp.hbs-lp.hbs-lp .hbs-ent__traj{flex-direction:column;padding:4px 0 8px;gap:6px}
+  .hbs-lp.hbs-lp.hbs-lp .hbs-ent--fim .hbs-ent__ico{width:72px;height:72px}
+  .hbs-lp.hbs-lp.hbs-lp .hbs-ent__n,.hbs-lp.hbs-lp.hbs-lp .hbs-ent h3,.hbs-lp.hbs-lp.hbs-lp .hbs-ent p{grid-column:2}
+  .hbs-lp.hbs-lp.hbs-lp .hbs-ent__n{padding-top:6px}
+  .hbs-lp.hbs-lp.hbs-lp .hbs-ficha{padding:24px 20px}
+  .hbs-lp.hbs-lp.hbs-lp .hbs-ficha__lista{grid-template-columns:minmax(0,1fr);gap:18px}
+  .hbs-lp.hbs-lp.hbs-lp .hbs-dest{padding:28px 22px}
+  .hbs-lp.hbs-lp.hbs-lp .hbs-tests{grid-template-columns:minmax(0,1fr)}
+  .hbs-lp.hbs-lp.hbs-lp .hbs-faq__btn{font-size:1.125rem}
+  .hbs-lp.hbs-lp.hbs-lp .hbs-faq__painel{padding-right:0}
+  .hbs-lp.hbs-lp.hbs-lp .hbs-fecho .hbs-btn{width:100%}
+  .hbs-lp.hbs-lp.hbs-lp .hbs-rodape{padding-top:64px}
+  .hbs-lp.hbs-lp.hbs-lp .hbs-rodape__base{margin-top:48px}
+}
+
+/* =====================================================================
+   MOTION (sistema da certificação) · CSS + IntersectionObserver
+   - Abertura: entrada só com CSS ao carregar; a capa faz fade com zoom 103% → 100% (nota do Figma).
+   - Resto: os estados escondidos só existem com .hbs-motion (JS, IntersectionObserver e sem "reduzir movimento").
+   - data-hbs-rev = "" (normal, 20px/600ms) · "forte" (28px/700ms) · "suave" (12px/500ms) · "mascara" (foto, de baixo para cima)
+   ===================================================================== */
+@keyframes hbs-sobe{from{opacity:.01;transform:translate3d(0,16px,0)}to{opacity:1;transform:none}}
+@keyframes hbs-foto{from{opacity:.01;transform:scale(1.03)}to{opacity:1;transform:none}}
+.hbs-lp.hbs-lp.hbs-lp .hbs-abertura .hbs-eyebrow,.hbs-lp.hbs-lp.hbs-lp .hbs-abertura .hbs-h1,.hbs-lp.hbs-lp.hbs-lp .hbs-abertura__lead,.hbs-lp.hbs-lp.hbs-lp .hbs-abertura__texto .hbs-btn,.hbs-lp.hbs-lp.hbs-lp .hbs-destaques{animation:hbs-sobe .6s var(--hbs-ease-saida) both}
+.hbs-lp.hbs-lp.hbs-lp .hbs-abertura .hbs-h1{animation-duration:.55s;animation-delay:.06s}
+.hbs-lp.hbs-lp.hbs-lp .hbs-abertura__lead{animation-delay:.14s}
+.hbs-lp.hbs-lp.hbs-lp .hbs-abertura__texto .hbs-btn{animation-delay:.22s}
+.hbs-lp.hbs-lp.hbs-lp .hbs-destaques{animation-delay:.3s}
+.hbs-lp.hbs-lp.hbs-lp .hbs-abertura__capa{animation:hbs-foto .85s var(--hbs-ease-saida) .05s both;transform-origin:50% 60%}
+
+.hbs-lp.hbs-lp.hbs-lp.hbs-motion [data-hbs-rev]{opacity:0;transform:translate3d(0,var(--hbs-rev-y,20px),0);transition:opacity var(--hbs-rev-dur,.6s) var(--hbs-ease-saida) calc(var(--hbs-i,0) * var(--hbs-stag)),transform var(--hbs-rev-dur,.6s) var(--hbs-ease-saida) calc(var(--hbs-i,0) * var(--hbs-stag))}
+.hbs-lp.hbs-lp.hbs-lp.hbs-motion [data-hbs-rev="forte"]{--hbs-rev-y:28px;--hbs-rev-dur:.7s}
+.hbs-lp.hbs-lp.hbs-lp.hbs-motion [data-hbs-rev="suave"]{--hbs-rev-y:12px;--hbs-rev-dur:.5s}
+.hbs-lp.hbs-lp.hbs-lp.hbs-motion [data-hbs-rev].is-rev{opacity:1;transform:none}
+.hbs-lp.hbs-lp.hbs-lp.hbs-motion .hbs-bento,.hbs-lp.hbs-lp.hbs-lp.hbs-motion .hbs-metodo{--hbs-stag:120ms}
+.hbs-lp.hbs-lp.hbs-lp.hbs-motion [data-hbs-rev="mascara"]{opacity:1;transform:none;clip-path:inset(100% 0 0 0 round var(--hbs-r-l));transition:clip-path .8s var(--hbs-ease-saida)}
+.hbs-lp.hbs-lp.hbs-lp.hbs-motion [data-hbs-rev="mascara"].is-rev{clip-path:inset(0 0 0 0 round var(--hbs-r-l))}
+
+/* Hover: cartões do bento e testemunhos sobem 4px (como na certificação) */
+.hbs-lp.hbs-lp.hbs-lp .hbs-etapa,.hbs-lp.hbs-lp.hbs-lp .hbs-cadencia{transition:transform .25s var(--hbs-ease-saida)}
+@media (hover:hover){.hbs-lp.hbs-lp.hbs-lp .hbs-etapa:hover,.hbs-lp.hbs-lp.hbs-lp .hbs-cadencia:hover{transform:translateY(-4px)}}
+
+@media (prefers-reduced-motion:reduce){
+  .hbs-lp.hbs-lp.hbs-lp *,.hbs-lp.hbs-lp.hbs-lp *::before,.hbs-lp.hbs-lp.hbs-lp *::after{animation:none!important;transition:none!important}
+  .hbs-lp.hbs-lp.hbs-lp [data-hbs-rev],.hbs-lp.hbs-lp.hbs-lp .hbs-ent__traj i{opacity:1!important;transform:none!important;clip-path:none!important}
+  /* carrosséis parados: só a 1.ª lista de cada linha, em várias linhas */
+  .hbs-lp.hbs-lp.hbs-lp .hbs-marquee__janela{-webkit-mask-image:none;mask-image:none}
+  .hbs-lp.hbs-lp.hbs-lp .hbs-marquee__pista{width:auto}
+  .hbs-lp.hbs-lp.hbs-lp .hbs-logos__lista{flex:1 1 100%;min-width:0;flex-wrap:wrap;padding-right:0;gap:20px 40px;min-height:0}
+  .hbs-lp.hbs-lp.hbs-lp .hbs-logos__lista[aria-hidden="true"]{display:none}
+}
+
+/* =====================================================================
+   FORMULÁRIO NATIVO DO KAJABI · "[B2B] Get a quote" (form id 2149013734)
+   O HTML do formulário é do Kajabi (tokens + reCAPTCHA). Aqui só se estiliza.
+   Seletor pela action do formulário: não toca em mais nenhum formulário do site.
+   Se o Kajabi mudar o id do formulário, trocar 2149013734 em todo este bloco e no BLOCO 3.
+   ===================================================================== */
+.block-type--form .block:has(form[action*="/forms/2149013734/"]),
+.hbs-kjb-cartao{
+  background:#FFFFFF!important;border-radius:20px!important;box-shadow:none!important;border:0!important;
+  padding:32px!important;text-align:left!important;box-sizing:border-box!important;
+}
+.block-type--form:has(form[action*="/forms/2149013734/"]){text-align:left!important}
+form[action*="/forms/2149013734/"],form[action*="/forms/2149013734/"] *,form[action*="/forms/2149013734/"] *::before,form[action*="/forms/2149013734/"] *::after{box-sizing:border-box!important}
+/* título e texto do próprio bloco Form (campo de texto do bloco no Kajabi) */
+.form:has(> form[action*="/forms/2149013734/"]) > div:first-child :is(h1,h2,h3,h4,p){
+  font-family:"BDO Grotesk HBS","BDO Grotesk",ui-sans-serif,system-ui,sans-serif!important;color:#010101!important;background:none!important;text-align:left!important;margin:0 0 7px!important;
+}
+.form:has(> form[action*="/forms/2149013734/"]) > div:first-child :is(h1,h2,h3,h4){font-size:clamp(1.375rem,1.2rem + .4vw,1.75rem)!important;font-weight:500!important;line-height:1.13!important;letter-spacing:-.02em!important}
+.form:has(> form[action*="/forms/2149013734/"]) > div:first-child p{font-size:.9375rem!important;line-height:1.4!important;color:#676767!important}
+.form:has(> form[action*="/forms/2149013734/"]) > div:first-child span{background:none!important}
+form[action*="/forms/2149013734/"]{
+  font-family:"BDO Grotesk HBS","BDO Grotesk",ui-sans-serif,system-ui,sans-serif!important;
+  text-align:left!important;color:#010101;margin:22px 0 0!important;
+}
+/* grelha de 2 colunas (Figma); o desafio, o botão e o resto ocupam a linha toda */
+form[action*="/forms/2149013734/"] > div{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}
+form[action*="/forms/2149013734/"] > div > *{grid-column:1 / -1;min-width:0}
+form[action*="/forms/2149013734/"] > div > .form-group:has(input[name="form_submission[name]"]),
+form[action*="/forms/2149013734/"] > div > .form-group:has(input[name="form_submission[email]"]),
+form[action*="/forms/2149013734/"] > div > .form-group:has(input[name="form_submission[phone_number]"]),
+form[action*="/forms/2149013734/"] > div > .form-group:has(input[name="form_submission[custom_6]"]){grid-column:auto}
+form[action*="/forms/2149013734/"] .form-group{margin:0!important;padding:0!important;position:relative}
+form[action*="/forms/2149013734/"] .hbs-kjb-label{display:block;margin:0 0 6px;font-size:.875rem;font-weight:500;line-height:1.38;color:#010101}
+form[action*="/forms/2149013734/"] .form-control{
+  display:block!important;width:100%!important;height:auto!important;min-height:48px!important;margin:0!important;
+  padding:11px 13px!important;border:1px solid #999999!important;border-radius:8px!important;background-color:#FFFFFF!important;
+  font:400 1rem/1.38 "BDO Grotesk HBS","BDO Grotesk",ui-sans-serif,system-ui,sans-serif!important;color:#010101!important;
+  box-shadow:none!important;transition:border-color .15s,box-shadow .15s;-webkit-appearance:none;appearance:none;
+}
+form[action*="/forms/2149013734/"] textarea.form-control{min-height:96px!important;resize:vertical}
+form[action*="/forms/2149013734/"] select.form-control{
+  padding-right:38px!important;cursor:pointer;text-overflow:ellipsis;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 6L8 10L12 6' fill='none' stroke='%23010101' stroke-width='1.07' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")!important;
+  background-repeat:no-repeat!important;background-position:right 13px center!important;background-size:16px 16px!important;
+}
+form[action*="/forms/2149013734/"] select.form-control.hbs-vazio{color:#676767!important}
+form[action*="/forms/2149013734/"] .form-control::placeholder{color:#676767!important;opacity:1}
+form[action*="/forms/2149013734/"] .form-control:hover{border-color:#676767!important}
+form[action*="/forms/2149013734/"] .form-control:focus{outline:none!important;border-color:#010101!important;box-shadow:0 0 0 3px #FFE600,0 0 0 4.5px #010101!important}
+form[action*="/forms/2149013734/"] .form-control.parsley-error{border-color:#B3261E!important;background-color:#FFF8F7!important}
+form[action*="/forms/2149013734/"] .form-control.parsley-success{border-color:#010101!important}
+form[action*="/forms/2149013734/"] .parsley-errors-list{list-style:none!important;margin:6px 0 0!important;padding:0!important}
+form[action*="/forms/2149013734/"] .parsley-errors-list li{font-size:.8125rem!important;line-height:1.4!important;color:#B3261E!important;font-weight:500}
+form[action*="/forms/2149013734/"] .parsley-errors-list li::before{content:"! ";font-weight:500}
+form[action*="/forms/2149013734/"] .iti{display:block!important;width:100%!important}
+/* campos de tracking (UTM e landing_page): ficam no formulário, mas escondidos */
+form[action*="/forms/2149013734/"] .form-group:has(> input[name="form_submission[custom_21]"]),
+form[action*="/forms/2149013734/"] .form-group:has(> input[name="form_submission[custom_52]"]),
+form[action*="/forms/2149013734/"] .form-group:has(> input[name="form_submission[custom_53]"]),
+form[action*="/forms/2149013734/"] .form-group:has(> input[name="form_submission[custom_54]"]),
+form[action*="/forms/2149013734/"] .form-group:has(> input[name="form_submission[custom_55]"]),
+form[action*="/forms/2149013734/"] .form-group:has(> input[name="form_submission[custom_56]"]){display:none!important}
+/* botão de envio: preto com a seta em quadrado amarelo (o Kajabi põe cor por #id: daí os !important) */
+form[action*="/forms/2149013734/"] .form-btn,
+form[action*="/forms/2149013734/"] button[type="submit"]{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;gap:16px;width:100%!important;min-height:60px!important;margin:8px 0 0!important;
+  padding:4px 4px 4px 21px!important;border:0!important;border-radius:10px!important;background:#010101!important;color:#FFFFFF!important;
+  font:500 1rem/1.2 "BDO Grotesk HBS","BDO Grotesk",ui-sans-serif,system-ui,sans-serif!important;letter-spacing:.01em!important;text-transform:none!important;text-align:left!important;
+  box-shadow:none!important;cursor:pointer;transition:background-color .2s,transform .12s;
+}
+form[action*="/forms/2149013734/"] .form-btn::after,
+form[action*="/forms/2149013734/"] button[type="submit"]::after{
+  content:"";flex:none;width:54px;height:52px;border-radius:8px;
+  background:#FFE600 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 9.48'%3E%3Cpath fill='%23010101' d='M17.34%206.3L14.46%209.24C14.3%209.4%2014.12%209.48%2013.92%209.48C13.72%209.48%2013.54%209.4%2013.38%209.24C13.22%209.08%2013.14%208.9%2013.14%208.7C13.14%208.5%2013.22%208.32%2013.38%208.16L16.02%205.52H0.78C0.54%205.48%200.35%205.39%200.21%205.25C0.07%205.11%200%204.94%200%204.74C0%204.54%200.07%204.36%200.21%204.2C0.35%204.04%200.52%203.96%200.72%203.96H16.08L13.38%201.26C13.22%201.14%2013.14%200.97%2013.14%200.75C13.14%200.53%2013.22%200.36%2013.38%200.24C13.54%200.08%2013.72%200%2013.92%200C14.12%200%2014.3%200.08%2014.46%200.24L17.34%203.12C17.78%203.56%2018%204.09%2018%204.71C18%205.33%2017.78%205.86%2017.34%206.3Z'/%3E%3C/svg%3E") center/18px auto no-repeat;
+}
+form[action*="/forms/2149013734/"] .form-btn:hover{background:#343434!important}
+form[action*="/forms/2149013734/"] .form-btn:active{background:#010101!important;transform:translateY(1px)}
+form[action*="/forms/2149013734/"] .form-btn:active::after{background-color:#ECB900}
+form[action*="/forms/2149013734/"] .form-btn:focus-visible{outline:2px solid #010101!important;outline-offset:3px!important}
+form[action*="/forms/2149013734/"] .form-btn[disabled]{opacity:.6;cursor:progress}
+.hbs-kjb-nota{margin:14px 0 0;font-family:"BDO Grotesk HBS","BDO Grotesk",ui-sans-serif,system-ui,sans-serif;font-size:.8125rem;line-height:1.5;color:#676767}
+.hbs-kjb-nota a{color:#010101;text-decoration:underline;text-underline-offset:3px}
+@media (max-width:767px){
+  .block-type--form .block:has(form[action*="/forms/2149013734/"]),.hbs-kjb-cartao{padding:24px 20px!important}
+  form[action*="/forms/2149013734/"] > div{grid-template-columns:minmax(0,1fr)}
+}
+
+/* 30/11 · Hyérica: FAQ em degradê branco → amarelo, a ligar à secção final (#FFE600 no Kajabi) */
+.hbs-lp.hbs-lp.hbs-lp .hbs-faq-sec{background:linear-gradient(180deg,var(--hbs-branco) 25%,var(--hbs-amarelo-200) 70%,var(--hbs-amarelo) 100%)}
+/* 30/11 · Metodologia: sem linha por cima da primeira prática de cada coluna */
+.hbs-lp.hbs-lp.hbs-lp .hbs-metodo__col li:first-child{border-top:0;padding-top:0}
+@media (max-width:767px){.hbs-lp.hbs-lp.hbs-lp .hbs-faixa p br{display:none}}
+/* 30/11 · Faixa preta: segundo botão "Pedir cotação" (contorno branco), por baixo do Calendly */
+.hbs-lp.hbs-lp.hbs-lp .hbs-faixa > .hbs-faixa__acoes{display:flex;flex-direction:column;gap:12px;flex:0 0 auto;max-width:none}
+.hbs-lp.hbs-lp.hbs-lp .hbs-faixa__acoes .hbs-btn{justify-content:space-between}
+.hbs-lp.hbs-lp.hbs-lp .hbs-btn--contorno{background:transparent;color:var(--hbs-branco);box-shadow:inset 0 0 0 1px rgba(255,255,255,.55)}
+.hbs-lp.hbs-lp.hbs-lp .hbs-btn--contorno .hbs-btn__seta{background:var(--hbs-branco);color:var(--hbs-preto)}
+.hbs-lp.hbs-lp.hbs-lp .hbs-btn--contorno:is(:link,:visited,:hover,:focus,:focus-visible,:active){color:var(--hbs-branco);text-decoration:none}
+@media (hover:hover){.hbs-lp.hbs-lp.hbs-lp .hbs-btn--contorno:hover{background:var(--hbs-cinza-900);box-shadow:inset 0 0 0 1px var(--hbs-branco)}}
+@media (max-width:767px){.hbs-lp.hbs-lp.hbs-lp .hbs-faixa__acoes{width:100%}}
+/* 30/11 · Entregáveis: título mais junto da frase de introdução */
+.hbs-lp.hbs-lp.hbs-lp .hbs-entreg-sec .hbs-cab{margin-bottom:14px}
+/* 30/11 · Manifesto: palavras acendem com o scroll, linha a linha (mesmo efeito da frase da LP da certificação) */
+.hbs-lp.hbs-lp.hbs-lp .hbs-manifesto--anim .hbs-palavra{display:inline-block;opacity:.5;transform:translateY(.12em);transition:opacity .6s var(--hbs-ease-saida) var(--hbs-d,0ms),transform .6s var(--hbs-ease-saida) var(--hbs-d,0ms)}
+.hbs-lp.hbs-lp.hbs-lp .hbs-manifesto--anim .hbs-palavra.is-acesa{opacity:1;transform:none}
+/* 30/11 · Grupo 1 da análise de UX: botão no topo (desktop) e barra fixa (telemóvel), como na certificação */
+.hbs-lp.hbs-lp.hbs-lp .hbs-topo__barra{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.hbs-lp.hbs-lp.hbs-lp .hbs-fixo{position:fixed;left:0;right:0;bottom:0;z-index:2147482000;padding:12px var(--hbs-gutter) calc(12px + env(safe-area-inset-bottom));background:rgba(1,1,1,.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transform:translateY(110%);transition:transform .3s var(--hbs-ease);display:none;--hbs-focus:var(--hbs-amarelo)}
+.hbs-lp.hbs-lp.hbs-lp .hbs-fixo .hbs-btn{width:100%}
+.hbs-lp.hbs-lp.hbs-lp .hbs-fixo.is-visivel{transform:none}
+@media (max-width:767px){
+  .hbs-lp.hbs-lp.hbs-lp .hbs-topo__cta{display:none}
+  .hbs-lp.hbs-lp.hbs-lp .hbs-fixo{display:block}
+  .hbs-lp.hbs-lp.hbs-lp.tem-fixo .hbs-rodape{padding-bottom:calc(48px + 84px + env(safe-area-inset-bottom))}
+}
+@media (prefers-reduced-motion:reduce){.hbs-lp.hbs-lp.hbs-lp .hbs-fixo{transition:none}}
+/* 30/11 · Abertura: link secundário para a proposta, por baixo do botão da conversa */
+.hbs-lp.hbs-lp.hbs-lp .hbs-abertura__ctas{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.hbs-lp.hbs-lp.hbs-lp .hbs-link-prop{display:inline-block;padding-block:6px;margin-block:-6px;font-size:var(--hbs-t-corpo-s);font-weight:500;line-height:1.4;color:var(--hbs-preto);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;transition:text-decoration-color .2s var(--hbs-ease)}
+.hbs-lp.hbs-lp.hbs-lp .hbs-link-prop:is(:link,:visited,:hover,:focus,:active){color:var(--hbs-preto);filter:none}
+@media (hover:hover){.hbs-lp.hbs-lp.hbs-lp .hbs-link-prop:hover{text-decoration-thickness:2px}}
+/* 30/11 · Desktop/tablet: link da proposta ao lado do botão */
+@media (min-width:768px){.hbs-lp.hbs-lp.hbs-lp .hbs-abertura__ctas{flex-direction:row;align-items:center;flex-wrap:wrap;gap:14px 24px}}
+/* 30/11 · Fotos reais: sem contorno tracejado da marcação */
+.hbs-lp.hbs-lp.hbs-lp .hbs-foto:has(> img){border:0}
+/* 30/11 · Ajustes: sem linha por cima do 1.º desafio; mais ar entre o botão da abertura e os destaques; mais espaço entre entregáveis */
+.hbs-lp.hbs-lp.hbs-lp .hbs-desafio:first-child{border-top:0;padding-top:0}
+.hbs-lp.hbs-lp.hbs-lp .hbs-destaques{margin-top:40px}
+@media (min-width:1025px){.hbs-lp.hbs-lp.hbs-lp .hbs-entreg{column-gap:48px}}
+@media (min-width:768px) and (max-width:1024px){.hbs-lp.hbs-lp.hbs-lp .hbs-entreg{column-gap:36px}}
+/* 30/11 · Testemunhos abaixo do destaque: cartões iguais aos da LP da certificação (aspas, texto cortado em 4 linhas, "Ler mais", pessoa no fundo) */
+.hbs-lp.hbs-lp.hbs-lp .hbs-tests{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:24px;align-items:start;list-style:none;padding:0}
+.hbs-lp.hbs-lp.hbs-lp .hbs-test{display:flex;flex-direction:column;gap:20px;padding:28px;border:1px solid var(--hbs-cinza-300);border-radius:var(--hbs-r-l);background:var(--hbs-branco);height:100%;transition:transform .25s var(--hbs-ease-saida)}
+@media (hover:hover){.hbs-lp.hbs-lp.hbs-lp .hbs-test:hover{transform:translateY(-4px)}}
+.hbs-lp.hbs-lp.hbs-lp .hbs-test__aspas{display:block;height:20px;font-size:48px;line-height:.75;font-weight:500;color:var(--hbs-preto)}
+.hbs-lp.hbs-lp.hbs-lp .hbs-test blockquote{display:block}
+.hbs-lp.hbs-lp.hbs-lp .hbs-test blockquote p{font-size:var(--hbs-t-corpo);line-height:1.55;color:var(--hbs-cinza-900)}
+.hbs-lp.hbs-lp.hbs-lp .hbs-test footer{margin-top:auto;padding-top:20px;border-top:1px solid rgba(1,1,1,.1)}
+.hbs-lp.hbs-lp.hbs-lp .hbs-test .hbs-pessoa img,.hbs-lp.hbs-lp.hbs-lp .hbs-test .hbs-pessoa__ini{width:48px;height:48px}
+.hbs-lp.hbs-lp.hbs-lp .hbs-clamp{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;line-clamp:4;overflow:hidden}
+.hbs-lp.hbs-lp.hbs-lp .hbs-clamp.is-completo{display:block;-webkit-line-clamp:unset;line-clamp:unset;overflow:visible}
+.hbs-lp.hbs-lp.hbs-lp .hbs-lermais{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;padding-block:10px;margin-block:-10px;color:var(--hbs-preto);cursor:pointer}
+.hbs-lp.hbs-lp.hbs-lp .hbs-lermais[hidden]{display:none}
+.hbs-lp.hbs-lp.hbs-lp .hbs-lermais svg{width:14px;height:14px;flex:none;transition:transform .2s var(--hbs-ease)}
+.hbs-lp.hbs-lp.hbs-lp .hbs-lermais[aria-expanded="true"] svg{transform:rotate(90deg)}
+@media (max-width:767px){.hbs-lp.hbs-lp.hbs-lp .hbs-tests{grid-template-columns:minmax(0,1fr)}.hbs-lp.hbs-lp.hbs-lp .hbs-test{padding:24px}}
+/* 30/11 · O que muda: sem linha por cima da primeira linha */
+.hbs-lp.hbs-lp.hbs-lp .hbs-muda__item:first-child{border-top:0}
+/* 30/11 · Título da abertura mais longo: tamanho dos H2 (34 → 60 px) para ficar em 4 linhas e o botão aparecer nos portáteis */
+.hbs-lp.hbs-lp.hbs-lp .hbs-abertura .hbs-h1{font-size:var(--hbs-t-h2);line-height:1.06}
+.hbs-lp.hbs-lp.hbs-lp .hbs-abertura{padding-top:clamp(48px,2vw + 24px,56px)}
+.hbs-lp.hbs-lp.hbs-lp .hbs-abertura__texto{gap:20px}
+/* 30/11 · Testemunhos em vídeo: carrossel com um cartão ao centro e um pedaço dos outros dos lados */
+.hbs-lp.hbs-lp.hbs-lp .hbs-vcar__ctrl{display:flex;justify-content:flex-end;gap:10px;margin-top:-24px;margin-bottom:24px}
+.hbs-lp.hbs-lp.hbs-lp .hbs-vcar__seta{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;border:1px solid var(--hbs-cinza-300);background:var(--hbs-branco);color:var(--hbs-preto);cursor:pointer;transition:background-color .2s,border-color .2s,opacity .2s}
+.hbs-lp.hbs-lp.hbs-lp .hbs-vcar__seta svg{width:16px;height:16px}
+.hbs-lp.hbs-lp.hbs-lp .hbs-vcar__seta[data-hbs-vcar-ant] svg{transform:rotate(180deg)}
+.hbs-lp.hbs-lp.hbs-lp .hbs-vcar__seta:disabled{opacity:.35;cursor:default}
+@media (hover:hover){.hbs-lp.hbs-lp.hbs-lp .hbs-vcar__seta:not(:disabled):hover{background:var(--hbs-amarelo);border-color:var(--hbs-amarelo)}}
+.hbs-lp.hbs-lp.hbs-lp .hbs-vcar{--hbs-vcard:min(560px,78vw);position:relative;width:100%;overflow:hidden}
+.hbs-lp.hbs-lp.hbs-lp .hbs-vcar__pista{display:flex;gap:24px;margin:0;padding:8px calc((100% - var(--hbs-vcard)) / 2) 24px;list-style:none;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.hbs-lp.hbs-lp.hbs-lp .hbs-vcar__pista::-webkit-scrollbar{display:none}
+.hbs-lp.hbs-lp.hbs-lp .hbs-vcard{flex:0 0 var(--hbs-vcard);scroll-snap-align:center;display:flex;flex-direction:column;border-radius:var(--hbs-r-l);background:var(--hbs-branco);border:1px solid rgba(1,1,1,.08);box-shadow:0 10px 30px rgba(1,1,1,.06);overflow:hidden;transition:opacity .4s var(--hbs-ease-saida),transform .4s var(--hbs-ease-saida)}
+.hbs-lp.hbs-lp.hbs-lp .hbs-vcar.is-pronto .hbs-vcard:not(.is-ativo){opacity:.45;transform:scale(.94)}
+.hbs-lp.hbs-lp.hbs-lp .hbs-vcard__media{position:relative;display:grid;place-items:center;aspect-ratio:16/9;margin:6px 6px 0;border-radius:calc(var(--hbs-r-l) - 6px);overflow:hidden;background:var(--hbs-cinza-50)}
+.hbs-lp.hbs-lp.hbs-lp .hbs-vcard__media.hbs-foto{display:grid;align-items:end;justify-items:start;border:0}
+.hbs-lp.hbs-lp.hbs-lp .hbs-vcard__media > img,.hbs-lp.hbs-lp.hbs-lp .hbs-vcard__media > video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
+.hbs-lp.hbs-lp.hbs-lp .hbs-assistir{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:10px;padding:12px 22px 12px 18px;border-radius:999px;background:rgba(60,60,60,.45);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--hbs-branco);font-size:var(--hbs-t-corpo);font-weight:500;line-height:1;cursor:pointer;transition:background-color .2s}
+.hbs-lp.hbs-lp.hbs-lp .hbs-assistir svg{width:20px;height:20px}
+.hbs-lp.hbs-lp.hbs-lp .hbs-assistir[aria-disabled="true"]{opacity:.7;cursor:default}
+@media (hover:hover){.hbs-lp.hbs-lp.hbs-lp .hbs-assistir:not([aria-disabled="true"]):hover{background:rgba(1,1,1,.65)}}
+.hbs-lp.hbs-lp.hbs-lp .hbs-vcard__txt{display:flex;flex-direction:column;gap:6px;padding:24px 26px 28px}
+.hbs-lp.hbs-lp.hbs-lp .hbs-vcard__txt blockquote{margin-bottom:14px}
+.hbs-lp.hbs-lp.hbs-lp .hbs-vcard__txt blockquote p{font-size:var(--hbs-t-corpo-l);line-height:1.5;color:var(--hbs-cinza-900)}
+.hbs-lp.hbs-lp.hbs-lp .hbs-vcard__nome{font-size:var(--hbs-t-corpo);font-weight:500;line-height:1.3}
+.hbs-lp.hbs-lp.hbs-lp .hbs-vcard__cargo{font-size:var(--hbs-t-corpo-s);line-height:1.4;color:var(--hbs-cinza-700)}
+.hbs-lp.hbs-lp.hbs-lp .hbs-vcar + .hbs-wrap .hbs-dest{margin-top:clamp(32px,2vw + 20px,48px)}
+@media (max-width:767px){.hbs-lp.hbs-lp.hbs-lp .hbs-vcar__ctrl{margin-top:0}.hbs-lp.hbs-lp.hbs-lp .hbs-vcar__pista{gap:14px}.hbs-lp.hbs-lp.hbs-lp .hbs-vcard__txt{padding:20px}}
+@media (prefers-reduced-motion:reduce){.hbs-lp.hbs-lp.hbs-lp .hbs-vcar__pista{scroll-behavior:auto}.hbs-lp.hbs-lp.hbs-lp .hbs-vcard{transition:none}}
+.hbs-lp.hbs-lp.hbs-lp .hbs-vcard--vazio .hbs-vcard__nome,.hbs-lp.hbs-lp.hbs-lp .hbs-vcard--vazio .hbs-vcard__cargo{color:var(--hbs-cinza-500)}
+/* 30/11 · O que trava as equipas e O que muda: títulos 28 px e descrições 18 px (no telemóvel o título desce até 22 px) */
+.hbs-lp.hbs-lp.hbs-lp .hbs-desafio .hbs-h3s,.hbs-lp.hbs-lp.hbs-lp .hbs-muda__titulo{font-size:clamp(1.375rem,1.1rem + 1vw,1.75rem);line-height:1.2}
+.hbs-lp.hbs-lp.hbs-lp .hbs-desafio p,.hbs-lp.hbs-lp.hbs-lp .hbs-muda__painel p{font-size:1.125rem}
+
+/* 01/12 · Testemunhos em vídeo iguais aos da LP da Transformação: os vídeos laterais ficam visíveis (só o texto fica esbatido) */
+.hbs-lp.hbs-lp.hbs-lp .hbs-vcar.is-pronto .hbs-vcard:not(.is-ativo){opacity:1}
+.hbs-lp.hbs-lp.hbs-lp .hbs-vcar.is-pronto .hbs-vcard:not(.is-ativo) .hbs-vcard__txt{opacity:.45;transition:opacity .4s var(--hbs-ease-saida)}
+
+/* =====================================================================
+   AJUSTE DE ESCALA · 06/12/2026 (pedido da Hyérica)
+   Igual nas LPs de Liderança e Transformação (o montar.js junta este ficheiro no fim do CSS).
+   Referência: home do site. H1 52 px, H2 46 px, parágrafos 18/16 px, secções com 80 px.
+   ===================================================================== */
+.hbs-lp.hbs-lp.hbs-lp{
+  --hbs-t-display:clamp(2.25rem,1.6rem + 2.2vw,3.25rem);   /* H1 36 → 52 */
+  --hbs-t-display2:clamp(2.25rem,1.6rem + 2.2vw,3.25rem);  /* 36 → 52 */
+  --hbs-t-h2:clamp(1.875rem,1.3rem + 1.9vw,2.875rem);      /* H2 30 → 46 */
+  --hbs-t-h3:clamp(1.375rem,1.15rem + .65vw,1.75rem);      /* 22 → 28 */
+  --hbs-t-h3s:clamp(1.25rem,1.1rem + .45vw,1.5rem);        /* 20 → 24 */
+  --hbs-t-lead:clamp(1.125rem,1rem + .4vw,1.375rem);       /* 18 → 22 */
+  --hbs-t-corpo-l:1.125rem;                                /* 18 */
+  --hbs-t-corpo:1rem;                                      /* 16 */
+  --hbs-sec:clamp(3rem,1.6rem + 4.4vw,5rem);               /* 48 → 80 */
+  --hbs-heroB-w:880px;                                     /* vídeo do "B" na abertura (era 1200) */
+}
+.hbs-lp.hbs-lp.hbs-lp .hbs-cab{gap:14px;margin-bottom:clamp(28px,1vw + 20px,36px)}
+
+/* Frases grandes */
+.hbs-lp.hbs-lp.hbs-lp .hbs-manifesto{padding-block:clamp(36px,1.5rem + 1.6vw,48px)}
+.hbs-lp.hbs-lp.hbs-lp .hbs-manifesto p{font-size:clamp(1.5rem,1.1rem + 1.2vw,2.25rem)}         /* 24 → 36 */
+.hbs-lp.hbs-lp.hbs-lp .hbs-dest__frase{font-size:clamp(1.375rem,1.15rem + .65vw,1.75rem)}       /* 22 → 28 */
+.hbs-lp.hbs-lp.hbs-lp .hbs-desafio .hbs-h3s,
+.hbs-lp.hbs-lp.hbs-lp .hbs-muda__titulo,
+.hbs-lp.hbs-lp.hbs-lp .hbs-sinal__titulo{font-size:var(--hbs-t-h3s)}                             /* 20 → 24 */
+.hbs-lp.hbs-lp.hbs-lp .hbs-trava__virada{font-size:var(--hbs-t-corpo-l)}
+.hbs-lp.hbs-lp.hbs-lp .hbs-princ2__n{font-size:clamp(1.375rem,1.15rem + .65vw,1.75rem)}
+.hbs-lp.hbs-lp.hbs-lp .hbs-princ2 h3{font-size:clamp(1.125rem,1rem + .4vw,1.375rem)}             /* 18 → 22 */
+.hbs-lp.hbs-lp.hbs-lp .hbs-faixa{margin-top:32px;padding:28px 36px}
+
+/* ---------- Depoimentos: destaque amarelo + 4 cartões numa fila (como na home) ---------- */
+.hbs-lp.hbs-lp.hbs-lp .hbs-vcar{--hbs-vcard:min(440px,78vw)}
+.hbs-lp.hbs-lp.hbs-lp .hbs-vcard__txt{padding:20px 22px 24px}
+.hbs-lp.hbs-lp.hbs-lp .hbs-vcard__txt blockquote p{font-size:var(--hbs-t-corpo)}
+.hbs-lp.hbs-lp.hbs-lp .hbs-vcar + .hbs-wrap .hbs-dest{margin-top:clamp(28px,1vw + 20px,36px)}
+.hbs-lp.hbs-lp.hbs-lp .hbs-dest{padding:32px 40px}
+.hbs-lp.hbs-lp.hbs-lp .hbs-dest blockquote p{font-size:var(--hbs-t-corpo-l)}
+.hbs-lp.hbs-lp.hbs-lp .hbs-tests{gap:24px;margin-top:24px}
+.hbs-lp.hbs-lp.hbs-lp .hbs-test{padding:28px}
+.hbs-lp.hbs-lp.hbs-lp .hbs-test blockquote p{font-size:1rem;line-height:1.55}
+.hbs-lp.hbs-lp.hbs-lp .hbs-test .hbs-pessoa__nome{font-size:1rem}
+.hbs-lp.hbs-lp.hbs-lp .hbs-test .hbs-pessoa__cargo{font-size:.875rem;line-height:1.45}
+@media (min-width:1280px){.hbs-lp.hbs-lp.hbs-lp .hbs-tests{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:767px){.hbs-lp.hbs-lp.hbs-lp .hbs-dest{padding:28px 22px}.hbs-lp.hbs-lp.hbs-lp .hbs-test{padding:24px}}
+
+/* ---------- Abertura com o vídeo no "B": mais baixa ---------- */
+.hbs-lp.hbs-lp.hbs-lp .hbs-heroB{margin-top:clamp(32px,1.5vw + 24px,48px)}
+.hbs-lp.hbs-lp.hbs-lp .hbs-heroB__fig{max-width:var(--hbs-heroB-w)}
+.hbs-lp.hbs-lp.hbs-lp .hbs-heroB__faixa{top:calc(min(100cqw - 2 * var(--hbs-gutter),var(--hbs-heroB-w)) * .158)}
+.hbs-lp.hbs-lp.hbs-lp .hbs-heroB__linhas{gap:2.7cqw}  /* 3.68cqw × 880/1200: contornos H/B/S na mesma proporção do "B" */
+
+/* ---------- Método HBS ALIGN™ (Transformação): igual à secção da home ---------- */
+.hbs-lp.hbs-lp.hbs-lp .hbs-metodo-cab .hbs-cab__lead{font-size:var(--hbs-t-corpo-l)}
+.hbs-lp.hbs-lp.hbs-lp .hbs-metodo-sec .hbs-abas{gap:8px;padding:8px}
+.hbs-lp.hbs-lp.hbs-lp .hbs-abas--fases .hbs-aba__titulo{font-size:clamp(1.25rem,.5rem + 1.25vw,1.5rem)}  /* 20 → 24 */
+@media (min-width:1024px){
+  .hbs-lp.hbs-lp.hbs-lp .hbs-abas--fases .hbs-aba{flex-direction:row;align-items:center;gap:16px;padding:16px 20px}
+}
+@media (min-width:1024px) and (max-width:1279px){
+  .hbs-lp.hbs-lp.hbs-lp .hbs-abas--fases .hbs-aba__titulo{font-size:1.25rem;overflow-wrap:normal}
+}
+.hbs-lp.hbs-lp.hbs-lp .hbs-metodo-sec .hbs-painel{margin-top:16px;padding:32px 44px 28px}
+.hbs-lp.hbs-lp.hbs-lp .hbs-fase__recebe{margin-top:24px}
+.hbs-lp.hbs-lp.hbs-lp .hbs-fase__recebe p:last-child{font-size:var(--hbs-t-corpo-l);line-height:1.45;letter-spacing:0}
+@media (max-width:767px){.hbs-lp.hbs-lp.hbs-lp .hbs-metodo-sec .hbs-painel{padding:24px 20px}}
+
+/* H1 das aberturas (usavam o tamanho do H2) e restos a 17/19 px */
+.hbs-lp.hbs-lp.hbs-lp :is(.hbs-hero,.hbs-abertura) .hbs-h1{font-size:var(--hbs-t-display);line-height:1.06}
+.hbs-lp.hbs-lp.hbs-lp :is(.hbs-sinal,.hbs-princ2) p{font-size:var(--hbs-t-corpo)}
+.hbs-lp.hbs-lp.hbs-lp .hbs-faq__btn{font-size:var(--hbs-t-corpo-l);padding-block:14px;min-height:52px}
+
+/* Transformação · "O que trava": sem margem dupla por baixo do título, cartões mais compactos */
+.hbs-lp.hbs-lp.hbs-lp .hbs-sinais{margin-top:0;gap:16px}
+.hbs-lp.hbs-lp.hbs-lp .hbs-sinal{gap:10px;padding:clamp(22px,.8vw + 16px,28px)}
+.hbs-lp.hbs-lp.hbs-lp .hbs-sinal__ico{margin-bottom:4px}
+.hbs-lp.hbs-lp.hbs-lp .hbs-trava__virada{margin-top:clamp(28px,1vw + 20px,36px)}
+/* Transformação · Modalidades: cartões com menos respiro interno */
+.hbs-lp.hbs-lp.hbs-lp .hbs-modo{padding:clamp(24px,1vw + 16px,32px) clamp(22px,2vw + 8px,40px)}
+.hbs-lp.hbs-lp.hbs-lp .hbs-modo__txt{gap:clamp(14px,.8vw + 6px,20px)}
+
+/* Abas e painéis (Liderança: níveis) com os mesmos espaços do Método ALIGN da home */
+.hbs-lp.hbs-lp.hbs-lp .hbs-abas{gap:8px;padding:8px}
+.hbs-lp.hbs-lp.hbs-lp .hbs-aba{padding:16px 20px}
+.hbs-lp.hbs-lp.hbs-lp .hbs-painel{margin-top:16px;padding:32px 44px 28px}
+.hbs-lp.hbs-lp.hbs-lp :is(.hbs-painel__mods,.hbs-painel__cta){margin-top:24px}
+@media (max-width:767px){.hbs-lp.hbs-lp.hbs-lp .hbs-painel{padding:24px 20px}}
+/* Liderança · bento e colunas do método */
+.hbs-lp.hbs-lp.hbs-lp :is(.hbs-etapa,.hbs-cadencia){padding:24px 28px 28px}
+.hbs-lp.hbs-lp.hbs-lp .hbs-metodo__col{gap:18px}
+.hbs-lp.hbs-lp.hbs-lp .hbs-metodo__col > ul{gap:16px}
+/* Faixa preta com CTA: botões lado a lado no desktop */
+@media (min-width:1024px){
+  .hbs-lp.hbs-lp.hbs-lp .hbs-faixa > .hbs-faixa__acoes{flex-direction:row}
+  .hbs-lp.hbs-lp.hbs-lp .hbs-faixa > div:first-child{flex:1 1 360px}
+}
+
+/* Quebra de linha só no desktop (títulos com a quebra escolhida pela Hyérica) */
+.hbs-lp.hbs-lp.hbs-lp .hbs-br-d{display:none}
+@media (min-width:1024px){.hbs-lp.hbs-lp.hbs-lp .hbs-br-d{display:inline}}
+
+/* 8 dez 2026 · Abertura sem a foto da direita: conteúdo centrado, título em 3 linhas no desktop */
+.hbs-lp.hbs-lp.hbs-lp .hbs-abertura__grid{grid-template-columns:minmax(0,1fr);justify-items:center}
+.hbs-lp.hbs-lp.hbs-lp .hbs-abertura__texto{align-items:center;text-align:center}
+.hbs-lp.hbs-lp.hbs-lp .hbs-abertura .hbs-h1{max-width:none}
+.hbs-lp.hbs-lp.hbs-lp .hbs-abertura__lead{margin-inline:auto;max-width:620px}
+.hbs-lp.hbs-lp.hbs-lp .hbs-abertura__ctas{align-items:center;justify-content:center}
+.hbs-lp.hbs-lp.hbs-lp .hbs-abertura .hbs-destaques{justify-content:center}
+.hbs-lp.hbs-lp.hbs-lp .hbs-abertura .hbs-destaques li{max-width:none;align-items:center}
+</style>
+<!--
+  ======================================================================
+  CONFIGURAÇÃO: troque aqui (e só aqui) os links da página.
+  - data-hbs-calendly    → agenda da conversa de 30 minutos (todos os botões "Marcar conversa de 30 minutos" / "Marcar conversa")
+  - data-hbs-utm         → UTMs da campanha; cada botão junta o seu utm_content (data-hbs-utm-content)
+  - data-hbs-video-hero  → URL de embed do vídeo da Madalena (YouTube "embed", Vimeo "player" ou Kajabi)
+  - data-hbs-video-carla → URL de embed do testemunho em vídeo da Carla Niza
+  Enquanto um URL começar por "#", o botão correspondente não faz nada.
+  ======================================================================
+-->
+<div class="hbs-lp" id="hbs-lp"
+  data-hbs-calendly="https://calendly.com/happinessbusinessschool"
+  data-hbs-utm="utm_source=site&amp;utm_medium=lp&amp;utm_campaign=programa_lideranca"
+  data-hbs-video-hero="#URL-VIDEO-HERO"
+  data-hbs-video-carla="#URL-VIDEO-CARLA"
+  data-hbs-whatsapp="https://wa.me/351931351164">
+
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false">
+<symbol id="hbs-logo" viewBox="0 0 208.513 45.479"><svg x="122.58" y="32.8" width="53.954" height="12.675" viewBox="0 0 53.9535 12.6748" preserveAspectRatio="none"><g><path d="M52.3053 12.496C52.0982 12.496 51.9304 12.3281 51.9304 12.121V0.374929C51.9304 0.167863 52.0982 2.60469e-06 52.3053 2.60469e-06H53.5786C53.7857 2.60469e-06 53.9535 0.167863 53.9535 0.374929V12.121C53.9535 12.3281 53.7857 12.496 53.5786 12.496H52.3053Z" fill="currentColor"/><path d="M46.0071 12.6747C45.065 12.6747 44.2418 12.4863 43.5377 12.1094C42.8435 11.7226 42.303 11.1821 41.9162 10.4879C41.5294 9.7937 41.336 8.97552 41.336 8.03336C41.336 7.09121 41.5245 6.27302 41.9013 5.5788C42.2881 4.88458 42.8335 4.34904 43.5377 3.97218C44.2418 3.5854 45.0699 3.39201 46.022 3.39201C46.984 3.39201 47.8121 3.58044 48.5063 3.9573C49.2005 4.33416 49.7361 4.8697 50.1129 5.56392C50.4898 6.25814 50.6782 7.08129 50.6782 8.03336C50.6782 8.97552 50.4898 9.79866 50.1129 10.5028C49.7361 11.197 49.1956 11.7326 48.4914 12.1094C47.7972 12.4863 46.9691 12.6747 46.0071 12.6747ZM46.0071 10.9193C46.8501 10.9193 47.4997 10.6615 47.9559 10.1458C48.422 9.63007 48.6551 8.92593 48.6551 8.03336C48.6551 7.12096 48.422 6.41186 47.9559 5.90607C47.4997 5.40028 46.8501 5.14739 46.0071 5.14739C45.1741 5.14739 44.5245 5.40524 44.0583 5.92095C43.5922 6.42674 43.3592 7.13088 43.3592 8.03336C43.3592 8.92593 43.5922 9.63007 44.0583 10.1458C44.5245 10.6615 45.1741 10.9193 46.0071 10.9193Z" fill="currentColor"/><path d="M35.5466 12.6747C34.6044 12.6747 33.7813 12.4863 33.0771 12.1094C32.3829 11.7226 31.8424 11.1821 31.4556 10.4879C31.0689 9.7937 30.8755 8.97552 30.8755 8.03336C30.8755 7.09121 31.0639 6.27302 31.4408 5.5788C31.8275 4.88458 32.373 4.34904 33.0771 3.97218C33.7813 3.5854 34.6094 3.39201 35.5615 3.39201C36.5234 3.39201 37.3515 3.58044 38.0458 3.9573C38.74 4.33416 39.2755 4.8697 39.6524 5.56392C40.0292 6.25814 40.2177 7.08129 40.2177 8.03336C40.2177 8.97552 40.0292 9.79866 39.6524 10.5028C39.2755 11.197 38.735 11.7326 38.0309 12.1094C37.3367 12.4863 36.5086 12.6747 35.5466 12.6747ZM35.5466 10.9193C36.3896 10.9193 37.0391 10.6615 37.4953 10.1458C37.9615 9.63007 38.1945 8.92593 38.1945 8.03336C38.1945 7.12096 37.9615 6.41186 37.4953 5.90607C37.0391 5.40028 36.3896 5.14739 35.5466 5.14739C34.7135 5.14739 34.0639 5.40524 33.5978 5.92095C33.1317 6.42674 32.8986 7.13088 32.8986 8.03336C32.8986 8.92593 33.1317 9.63007 33.5978 10.1458C34.0639 10.6615 34.7135 10.9193 35.5466 10.9193Z" fill="currentColor"/><path d="M21.4337 12.496C21.2266 12.496 21.0588 12.3281 21.0588 12.121V0.374929C21.0588 0.167863 21.2266 2.60469e-06 21.4337 2.60469e-06H22.707C22.9141 2.60469e-06 23.0819 0.167863 23.0819 0.374929V4.90126C23.0819 4.92204 23.0988 4.93888 23.1195 4.93888C23.1331 4.93888 23.1456 4.93157 23.1523 4.91986C23.4389 4.42351 23.827 4.04803 24.3166 3.79342C24.8224 3.53556 25.4175 3.40664 26.1018 3.40664C27.2225 3.40664 28.1101 3.74383 28.7646 4.41822C29.4291 5.08268 29.7613 5.97525 29.7613 7.09592V12.121C29.7613 12.3281 29.5934 12.496 29.3864 12.496H28.1131C27.906 12.496 27.7382 12.3281 27.7382 12.121V7.45295C27.7382 6.71906 27.5398 6.15872 27.1431 5.77194C26.7563 5.38516 26.1811 5.19177 25.4175 5.19177C24.6538 5.19177 24.0737 5.38516 23.677 5.77194C23.2803 6.15872 23.0819 6.71906 23.0819 7.45295V12.121C23.0819 12.3281 22.9141 12.496 22.707 12.496H21.4337Z" fill="currentColor"/><path d="M15.7315 12.6747C14.8191 12.6747 14.0207 12.4863 13.3364 12.1094C12.6521 11.7226 12.1166 11.1821 11.7298 10.4879C11.3529 9.7937 11.1645 8.97552 11.1645 8.03336C11.1645 7.09121 11.3529 6.27302 11.7298 5.5788C12.1067 4.88458 12.6372 4.34904 13.3215 3.97218C14.0058 3.5854 14.8092 3.39201 15.7315 3.39201C16.8621 3.39201 17.7993 3.67465 18.5431 4.23995C19.1743 4.71965 19.6162 5.36361 19.8689 6.17183C19.9401 6.39955 19.7612 6.62013 19.5226 6.62013H18.2253C18.0606 6.62013 17.9181 6.51108 17.8526 6.35989C17.6969 6.00105 17.4659 5.72085 17.1596 5.51929C16.7926 5.27136 16.3166 5.14739 15.7315 5.14739C14.948 5.14739 14.3282 5.40028 13.872 5.90607C13.4158 6.41186 13.1877 7.12096 13.1877 8.03336C13.1877 8.94576 13.4158 9.65486 13.872 10.1606C14.3282 10.6664 14.948 10.9193 15.7315 10.9193C16.851 10.9193 17.576 10.4714 17.9065 9.57556C17.9657 9.415 18.1123 9.29783 18.2834 9.29783H19.5807C19.8149 9.29783 19.9928 9.51075 19.9315 9.73674C19.6953 10.6069 19.2572 11.2937 18.6174 11.797C17.8736 12.3821 16.9116 12.6747 15.7315 12.6747Z" fill="currentColor"/><path d="M5.31078 12.6748C3.73391 12.6748 2.47439 12.3326 1.53224 11.6483C0.703739 11.0313 0.208144 10.2029 0.0454519 9.16292C0.0117951 8.94778 0.185366 8.76233 0.403121 8.76233H1.79718C1.99217 8.76233 2.15114 8.91287 2.19218 9.1035C2.31039 9.65257 2.60116 10.0843 3.06448 10.3987C3.61986 10.7756 4.39341 10.964 5.38516 10.964C6.25789 10.964 6.92236 10.8152 7.37856 10.5177C7.83476 10.2202 8.06286 9.7739 8.06286 9.17886C8.06286 8.72266 7.90914 8.35571 7.6017 8.07802C7.29426 7.79042 6.82318 7.58216 6.18847 7.45323L3.80829 6.97719C2.72729 6.75901 1.9091 6.37719 1.35372 5.83173C0.808266 5.28627 0.535537 4.59205 0.535537 3.74907C0.535537 2.66807 0.942152 1.82013 1.75538 1.20525C2.56861 0.580455 3.6744 0.268057 5.07276 0.268057C6.48103 0.268057 7.62153 0.595331 8.49427 1.24988C9.26984 1.81631 9.75062 2.58183 9.93659 3.54644C9.97865 3.76462 9.8036 3.95734 9.58141 3.95734H8.15583C7.97988 3.95734 7.83005 3.83378 7.77664 3.66614C7.40875 2.5115 6.46778 1.93418 4.95375 1.93418C4.20994 1.93418 3.62481 2.07798 3.19836 2.36559C2.77192 2.64328 2.55869 3.04493 2.55869 3.57056C2.55869 4.3937 3.14878 4.92429 4.32895 5.16231L6.81327 5.66809C7.92402 5.88627 8.74716 6.27306 9.2827 6.82843C9.81824 7.38381 10.086 8.11769 10.086 9.0301C10.086 10.1805 9.66452 11.078 8.82154 11.7227C7.98848 12.3574 6.81822 12.6748 5.31078 12.6748Z" fill="currentColor"/></g></svg><svg x="123.35" y="16.88" width="72.157" height="12.496" viewBox="0 0 72.1571 12.4962" preserveAspectRatio="none"><g><path d="M68.3637 12.4962C67.0943 12.4962 66.0926 12.2333 65.3587 11.7077C64.7309 11.2496 64.3463 10.6391 64.2047 9.87623C64.1649 9.66208 64.3392 9.4763 64.557 9.4763H65.8071C65.9937 9.4763 66.1468 9.61558 66.2049 9.7929C66.3128 10.1227 66.5118 10.3792 66.8017 10.5623C67.1786 10.8003 67.724 10.9193 68.4381 10.9193C69.6678 10.9193 70.2827 10.5523 70.2827 9.81846C70.2827 9.52093 70.1885 9.28787 70.0001 9.11928C69.8116 8.95068 69.4992 8.82671 69.0629 8.74737L67.0843 8.37547C65.3686 8.04819 64.5108 7.23497 64.5108 5.93578C64.5108 5.10272 64.838 4.44321 65.4926 3.95726C66.1471 3.46139 67.0447 3.21345 68.1852 3.21345C69.3356 3.21345 70.248 3.46635 70.9224 3.97214C71.5007 4.39962 71.863 4.96878 72.0092 5.67963C72.0536 5.89514 71.8785 6.08455 71.6585 6.08455H70.4149C70.2414 6.08455 70.0945 5.96383 70.0318 5.80211C69.9092 5.48645 69.7202 5.2434 69.4645 5.07297C69.1472 4.85479 68.686 4.74569 68.081 4.74569C67.5455 4.74569 67.1339 4.83495 66.8463 5.01346C66.5587 5.19198 66.4149 5.44983 66.4149 5.78702C66.4149 6.03496 66.5042 6.23827 66.6827 6.39695C66.8711 6.54571 67.1637 6.65976 67.5604 6.7391L69.5538 7.12588C70.4563 7.29447 71.1158 7.58703 71.5323 8.00357C71.9488 8.41018 72.1571 8.9606 72.1571 9.65482C72.1571 10.5474 71.8298 11.2466 71.1753 11.7524C70.5207 12.2482 69.5835 12.4962 68.3637 12.4962Z" fill="currentColor"/><path d="M59.1404 12.4962C57.871 12.4962 56.8693 12.2333 56.1354 11.7077C55.5077 11.2496 55.123 10.6391 54.9814 9.87623C54.9417 9.66208 55.1159 9.4763 55.3337 9.4763H56.5838C56.7704 9.4763 56.9235 9.61558 56.9816 9.7929C57.0896 10.1227 57.2885 10.3792 57.5784 10.5623C57.9553 10.8003 58.5007 10.9193 59.2148 10.9193C60.4445 10.9193 61.0594 10.5523 61.0594 9.81846C61.0594 9.52093 60.9652 9.28787 60.7768 9.11928C60.5883 8.95068 60.276 8.82671 59.8396 8.74737L57.8611 8.37547C56.1453 8.04819 55.2875 7.23497 55.2875 5.93578C55.2875 5.10272 55.6148 4.44321 56.2693 3.95726C56.9239 3.46139 57.8214 3.21345 58.9619 3.21345C60.1123 3.21345 61.0247 3.46635 61.6991 3.97214C62.2775 4.39962 62.6397 4.96878 62.786 5.67963C62.8303 5.89514 62.6553 6.08455 62.4352 6.08455H61.1916C61.0182 6.08455 60.8713 5.96383 60.8085 5.80211C60.686 5.48645 60.4969 5.2434 60.2412 5.07297C59.9239 4.85479 59.4627 4.74569 58.8578 4.74569C58.3222 4.74569 57.9106 4.83495 57.623 5.01346C57.3354 5.19198 57.1916 5.44983 57.1916 5.78702C57.1916 6.03496 57.2809 6.23827 57.4594 6.39695C57.6478 6.54571 57.9404 6.65976 58.3371 6.7391L60.3305 7.12588C61.233 7.29447 61.8925 7.58703 62.309 8.00357C62.7256 8.41018 62.9338 8.9606 62.9338 9.65482C62.9338 10.5474 62.6065 11.2466 61.952 11.7524C61.2974 12.2482 60.3602 12.4962 59.1404 12.4962Z" fill="currentColor"/><path d="M49.7784 12.4962C48.8362 12.4962 48.0131 12.3077 47.309 11.9309C46.6147 11.5441 46.0792 10.9986 45.7023 10.2945C45.3255 9.59036 45.137 8.76721 45.137 7.82505C45.137 6.8829 45.3205 6.06967 45.6875 5.38537C46.0643 4.69115 46.5949 4.15561 47.2792 3.77875C47.9635 3.40188 48.7718 3.21345 49.704 3.21345C50.5966 3.21345 51.3652 3.39197 52.0098 3.74899C52.6544 4.0961 53.1503 4.59693 53.4974 5.25148C53.8544 5.89612 54.033 6.66472 54.033 7.55728V7.92616C54.033 8.13323 53.8651 8.30109 53.658 8.30109H47.4842C47.2628 8.30109 47.0875 8.49274 47.1301 8.71006C47.2513 9.32852 47.5043 9.82195 47.8891 10.1904C48.3552 10.6267 48.98 10.8449 49.7635 10.8449C50.3387 10.8449 50.8098 10.7358 51.1767 10.5176C51.4683 10.3443 51.6879 10.102 51.8354 9.79089C51.9054 9.64337 52.0463 9.53581 52.2096 9.53581H53.5155C53.7571 9.53581 53.9366 9.76181 53.8558 9.98947C53.6007 10.7078 53.1639 11.2855 52.5453 11.7226C51.8115 12.2383 50.8891 12.4962 49.7784 12.4962ZM47.257 6.44304C47.175 6.66688 47.3549 6.88786 47.5932 6.88786H51.6759C51.9009 6.88786 52.0781 6.68986 52.0207 6.47236C51.9006 6.01729 51.6788 5.65496 51.3553 5.38537C50.9387 5.02834 50.3883 4.84983 49.704 4.84983C49.0197 4.84983 48.4544 5.02834 48.0081 5.38537C47.669 5.64915 47.4186 6.00171 47.257 6.44304Z" fill="currentColor"/><path d="M35.6958 12.3175C35.4888 12.3175 35.3209 12.1497 35.3209 11.9426V5.80481C35.3209 5.59774 35.153 5.42988 34.946 5.42988H34.6694C34.4623 5.42988 34.2944 5.26202 34.2944 5.05496V3.76678C34.2944 3.55971 34.4623 3.39185 34.6694 3.39185H36.0319C36.239 3.39185 36.4069 3.55971 36.4069 3.76678V4.43016C36.4069 4.63723 36.5747 4.80509 36.7818 4.80509H36.8243C36.9533 4.80509 37.072 4.73778 37.1471 4.63281C37.4488 4.21061 37.8319 3.88126 38.2961 3.64475C38.8317 3.36706 39.4763 3.22822 40.23 3.22822C41.4201 3.22822 42.3474 3.56541 43.0119 4.23979C43.6862 4.90426 44.0234 5.79683 44.0234 6.9175V11.9426C44.0234 12.1497 43.8556 12.3175 43.6485 12.3175H42.3752C42.1681 12.3175 42.0003 12.1497 42.0003 11.9426V7.27453C42.0003 6.54064 41.8019 5.9803 41.4052 5.59352C41.0185 5.20674 40.4432 5.01335 39.6796 5.01335C38.916 5.01335 38.3358 5.20674 37.9391 5.59352C37.5424 5.9803 37.3441 6.54064 37.3441 7.27453V11.9426C37.3441 12.1497 37.1762 12.3175 36.9691 12.3175H35.6958Z" fill="currentColor"/><path d="M31.4224 12.3174C31.2154 12.3174 31.0475 12.1496 31.0475 11.9425V3.76668C31.0475 3.55962 31.2154 3.39176 31.4224 3.39176H32.6957C32.9028 3.39176 33.0707 3.55962 33.0707 3.76668V11.9425C33.0707 12.1496 32.9028 12.3174 32.6957 12.3174H31.4224ZM32.0591 2.32068C31.7417 2.32068 31.469 2.21159 31.2409 1.9934C31.0128 1.7653 30.8987 1.48761 30.8987 1.16034C30.8987 0.84298 31.0078 0.570251 31.226 0.342151C31.4541 0.11405 31.7318 1.87938e-08 32.0591 1.87938e-08C32.3764 1.87938e-08 32.6492 0.11405 32.8773 0.342151C33.1054 0.560334 33.2194 0.833063 33.2194 1.16034C33.2194 1.4777 33.1054 1.75042 32.8773 1.97853C32.6591 2.20663 32.3864 2.32068 32.0591 2.32068Z" fill="currentColor"/><path d="M26.1201 12.4962C24.8506 12.4962 23.849 12.2333 23.1151 11.7077C22.4873 11.2496 22.1026 10.6391 21.9611 9.87623C21.9213 9.66208 22.0956 9.4763 22.3134 9.4763H23.5635C23.7501 9.4763 23.9032 9.61558 23.9613 9.7929C24.0692 10.1227 24.2682 10.3792 24.5581 10.5623C24.9349 10.8003 25.4804 10.9193 26.1945 10.9193C27.4242 10.9193 28.0391 10.5523 28.0391 9.81846C28.0391 9.52093 27.9449 9.28787 27.7564 9.11928C27.568 8.95068 27.2556 8.82671 26.8193 8.74737L24.8407 8.37547C23.125 8.04819 22.2672 7.23497 22.2672 5.93578C22.2672 5.10272 22.5944 4.44321 23.249 3.95726C23.9035 3.46139 24.8011 3.21345 25.9416 3.21345C27.092 3.21345 28.0044 3.46635 28.6788 3.97214C29.2571 4.39962 29.6194 4.96878 29.7656 5.67963C29.81 5.89514 29.6349 6.08455 29.4149 6.08455H28.1713C27.9978 6.08455 27.8509 5.96383 27.7882 5.80211C27.6656 5.48645 27.4766 5.2434 27.2209 5.07297C26.9035 4.85479 26.4424 4.74569 25.8374 4.74569C25.3019 4.74569 24.8903 4.83495 24.6027 5.01346C24.3151 5.19198 24.1713 5.44983 24.1713 5.78702C24.1713 6.03496 24.2606 6.23827 24.4391 6.39695C24.6275 6.54571 24.9201 6.65976 25.3168 6.7391L27.3102 7.12588C28.2126 7.29447 28.8722 7.58703 29.2887 8.00357C29.7052 8.41018 29.9135 8.9606 29.9135 9.65482C29.9135 10.5474 29.5862 11.2466 28.9317 11.7524C28.2771 12.2482 27.3399 12.4962 26.1201 12.4962Z" fill="currentColor"/><path d="M15.0736 12.4809C13.8835 12.4809 12.9562 12.1586 12.2918 11.5139C11.6372 10.8693 11.31 9.99159 11.31 8.88084V3.76648C11.31 3.55941 11.4778 3.39155 11.6849 3.39155H12.9582C13.1652 3.39155 13.3331 3.55941 13.3331 3.76648V8.47919C13.3331 9.21308 13.5215 9.76845 13.8984 10.1453C14.2753 10.5123 14.8356 10.6957 15.5794 10.6957C16.343 10.6957 16.9331 10.4974 17.3497 10.1007C17.7761 9.70399 17.9893 9.14861 17.9893 8.43456V3.76648C17.9893 3.55941 18.1572 3.39155 18.3643 3.39155H19.6376C19.8446 3.39155 20.0125 3.55941 20.0125 3.76648V9.90427C20.0125 10.1113 20.1804 10.2792 20.3874 10.2792H20.664C20.8711 10.2792 21.0389 10.4471 21.0389 10.6541V11.9423C21.0389 12.1494 20.8711 12.3172 20.664 12.3172H19.3163C19.1093 12.3172 18.9414 12.1494 18.9414 11.9423V11.2789C18.9414 11.0719 18.7735 10.904 18.5665 10.904H18.5194C18.3929 10.904 18.276 10.9687 18.2011 11.0707C17.8827 11.5049 17.4898 11.8411 17.0224 12.0792C16.4968 12.347 15.8472 12.4809 15.0736 12.4809Z" fill="currentColor"/><path d="M0.374926 12.3176C0.16786 12.3176 0 12.1497 0 11.9426V0.642821C0 0.435755 0.16786 0.267895 0.374926 0.267895H5.99508C6.70914 0.267895 7.32897 0.396822 7.8546 0.654675C8.39014 0.902611 8.80667 1.25964 9.10419 1.72576C9.40172 2.18196 9.55048 2.72246 9.55048 3.34725C9.55048 3.98197 9.36701 4.51751 9.00006 4.95388C8.63911 5.37336 8.1918 5.66809 7.65812 5.83808C7.64231 5.84311 7.63146 5.85776 7.63146 5.87436C7.63146 5.89265 7.64455 5.9083 7.66251 5.91176C8.08713 5.99335 8.48339 6.16001 8.8513 6.41174C9.23808 6.66959 9.55048 7.00678 9.7885 7.42331C10.0265 7.83985 10.1455 8.33572 10.1455 8.91093C10.1455 9.59523 9.98188 10.1952 9.65461 10.7109C9.32734 11.2167 8.87113 11.6134 8.28601 11.901C7.70088 12.1787 7.02649 12.3176 6.26285 12.3176H0.374926ZM2.06778 10.1575C2.06778 10.3646 2.23564 10.5324 2.44271 10.5324H5.8612C6.56533 10.5324 7.11079 10.3737 7.49757 10.0564C7.88435 9.73903 8.07774 9.28779 8.07774 8.70266C8.07774 8.10762 7.88435 7.66133 7.49757 7.36381C7.11079 7.05637 6.57029 6.90265 5.87607 6.90265H2.44271C2.23564 6.90265 2.06778 7.07051 2.06778 7.27758V10.1575ZM2.06778 4.8616C2.06778 5.06866 2.23564 5.23652 2.44271 5.23652H5.72731C6.28269 5.23652 6.71409 5.10264 7.02153 4.83487C7.32897 4.55718 7.4827 4.16048 7.4827 3.64478C7.4827 3.12907 7.32897 2.73733 7.02153 2.46956C6.71409 2.19188 6.28269 2.05303 5.72731 2.05303H2.44271C2.23564 2.05303 2.06778 2.22089 2.06778 2.42796V4.8616Z" fill="currentColor"/></g></svg><svg x="123.36" y="0" width="85.158" height="15.888" viewBox="0 0 85.1581 15.8879" preserveAspectRatio="none"><g><path d="M81.3647 12.4962C80.0953 12.4962 79.0936 12.2333 78.3597 11.7077C77.732 11.2496 77.3473 10.6391 77.2057 9.87623C77.166 9.66208 77.3402 9.4763 77.558 9.4763H78.8081C78.9947 9.4763 79.1479 9.61558 79.2059 9.7929C79.3139 10.1227 79.5128 10.3792 79.8027 10.5623C80.1796 10.8003 80.725 10.9193 81.4391 10.9193C82.6688 10.9193 83.2837 10.5523 83.2837 9.81845C83.2837 9.52093 83.1895 9.28787 83.0011 9.11928C82.8127 8.95068 82.5003 8.82671 82.0639 8.74737L80.0854 8.37547C78.3696 8.04819 77.5118 7.23497 77.5118 5.93578C77.5118 5.10272 77.8391 4.44321 78.4936 3.95726C79.1482 3.46139 80.0457 3.21345 81.1862 3.21345C82.3366 3.21345 83.249 3.46635 83.9234 3.97214C84.5018 4.39962 84.864 4.96878 85.0103 5.67963C85.0546 5.89514 84.8796 6.08455 84.6595 6.08455H83.4159C83.2425 6.08455 83.0956 5.96383 83.0328 5.80211C82.9103 5.48645 82.7212 5.2434 82.4655 5.07297C82.1482 4.85479 81.687 4.74569 81.0821 4.74569C80.5465 4.74569 80.135 4.83495 79.8473 5.01346C79.5597 5.19198 79.4159 5.44983 79.4159 5.78702C79.4159 6.03496 79.5052 6.23827 79.6837 6.39694C79.8721 6.54571 80.1647 6.65976 80.5614 6.7391L82.5548 7.12587C83.4573 7.29447 84.1168 7.58703 84.5333 8.00357C84.9499 8.41018 85.1581 8.9606 85.1581 9.65482C85.1581 10.5474 84.8308 11.2466 84.1763 11.7524C83.5217 12.2482 82.5846 12.4962 81.3647 12.4962Z" fill="currentColor"/><path d="M72.1414 12.4962C70.872 12.4962 69.8703 12.2333 69.1364 11.7077C68.5087 11.2496 68.124 10.6391 67.9824 9.87623C67.9427 9.66208 68.1169 9.4763 68.3347 9.4763H69.5848C69.7714 9.4763 69.9246 9.61558 69.9826 9.7929C70.0906 10.1227 70.2895 10.3792 70.5794 10.5623C70.9563 10.8003 71.5018 10.9193 72.2158 10.9193C73.4456 10.9193 74.0604 10.5523 74.0604 9.81845C74.0604 9.52093 73.9662 9.28787 73.7778 9.11928C73.5894 8.95068 73.277 8.82671 72.8406 8.74737L70.8621 8.37547C69.1464 8.04819 68.2885 7.23497 68.2885 5.93578C68.2885 5.10272 68.6158 4.44321 69.2703 3.95726C69.9249 3.46139 70.8224 3.21345 71.9629 3.21345C73.1133 3.21345 74.0257 3.46635 74.7001 3.97214C75.2785 4.39962 75.6408 4.96878 75.787 5.67963C75.8313 5.89514 75.6563 6.08455 75.4363 6.08455H74.1927C74.0192 6.08455 73.8723 5.96383 73.8095 5.80211C73.687 5.48645 73.4979 5.2434 73.2423 5.07297C72.9249 4.85479 72.4637 4.74569 71.8588 4.74569C71.3232 4.74569 70.9117 4.83495 70.6241 5.01346C70.3365 5.19198 70.1927 5.44983 70.1927 5.78702C70.1927 6.03496 70.2819 6.23827 70.4604 6.39694C70.6489 6.54571 70.9414 6.65976 71.3381 6.7391L73.3315 7.12587C74.234 7.29447 74.8935 7.58704 75.31 8.00357C75.7266 8.41018 75.9348 8.9606 75.9348 9.65482C75.9348 10.5474 75.6076 11.2466 74.953 11.7524C74.2985 12.2482 73.3613 12.4962 72.1414 12.4962Z" fill="currentColor"/><path d="M62.7794 12.4962C61.8373 12.4962 61.0141 12.3077 60.31 11.9309C59.6158 11.5441 59.0802 10.9986 58.7033 10.2945C58.3265 9.59035 58.1381 8.76721 58.1381 7.82505C58.1381 6.8829 58.3215 6.06967 58.6885 5.38537C59.0653 4.69115 59.5959 4.15561 60.2802 3.77875C60.9645 3.40188 61.7728 3.21345 62.705 3.21345C63.5976 3.21345 64.3662 3.39197 65.0108 3.74899C65.6555 4.0961 66.1513 4.59693 66.4984 5.25148C66.8555 5.89611 67.034 6.66472 67.034 7.55728V7.92616C67.034 8.13323 66.8661 8.30109 66.6591 8.30109H60.4852C60.2638 8.30109 60.0886 8.49274 60.1312 8.71006C60.2524 9.32852 60.5054 9.82195 60.8901 10.1904C61.3563 10.6267 61.9811 10.8449 62.7645 10.8449C63.3397 10.8449 63.8108 10.7358 64.1778 10.5176C64.4693 10.3443 64.6889 10.102 64.8365 9.7909C64.9064 9.64337 65.0473 9.53581 65.2106 9.53581H66.5165C66.7581 9.53581 66.9376 9.76181 66.8568 9.98947C66.6017 10.7078 66.1649 11.2855 65.5464 11.7226C64.8125 12.2383 63.8902 12.4962 62.7794 12.4962ZM60.258 6.44304C60.1761 6.66688 60.3559 6.88786 60.5943 6.88786H64.677C64.9019 6.88786 65.0791 6.68986 65.0217 6.47236C64.9016 6.01729 64.6798 5.65496 64.3563 5.38537C63.9398 5.02834 63.3893 4.84983 62.705 4.84983C62.0207 4.84983 61.4554 5.02834 61.0092 5.38537C60.67 5.64915 60.4196 6.00171 60.258 6.44304Z" fill="currentColor"/><path d="M48.6969 12.3175C48.4898 12.3175 48.3219 12.1497 48.3219 11.9426V5.8048C48.3219 5.59774 48.1541 5.42988 47.947 5.42988H47.6704C47.4633 5.42988 47.2955 5.26202 47.2955 5.05495V3.76677C47.2955 3.55971 47.4633 3.39185 47.6704 3.39185H49.033C49.24 3.39185 49.4079 3.55971 49.4079 3.76677V4.43015C49.4079 4.63722 49.5757 4.80508 49.7828 4.80508H49.8253C49.9543 4.80508 50.0731 4.73778 50.1481 4.6328C50.4499 4.2106 50.8329 3.88125 51.2972 3.64474C51.8327 3.36705 52.4773 3.22821 53.2311 3.22821C54.4211 3.22821 55.3484 3.5654 56.0129 4.23979C56.6873 4.90425 57.0245 5.79682 57.0245 6.91749V11.9426C57.0245 12.1497 56.8566 12.3175 56.6495 12.3175H55.3762C55.1692 12.3175 55.0013 12.1497 55.0013 11.9426V7.27452C55.0013 6.54063 54.803 5.98029 54.4063 5.59351C54.0195 5.20674 53.4443 5.01335 52.6806 5.01335C51.917 5.01335 51.3368 5.20674 50.9401 5.59351C50.5434 5.98029 50.3451 6.54063 50.3451 7.27452V11.9426C50.3451 12.1497 50.1772 12.3175 49.9702 12.3175H48.6969Z" fill="currentColor"/><path d="M44.4254 12.3174C44.2183 12.3174 44.0505 12.1496 44.0505 11.9425V3.76668C44.0505 3.55962 44.2183 3.39176 44.4254 3.39176H45.6987C45.9058 3.39176 46.0736 3.55962 46.0736 3.76668V11.9425C46.0736 12.1496 45.9058 12.3174 45.6987 12.3174H44.4254ZM45.062 2.32068C44.7447 2.32068 44.472 2.21159 44.2439 1.9934C44.0158 1.7653 43.9017 1.48761 43.9017 1.16034C43.9017 0.84298 44.0108 0.570252 44.229 0.342151C44.4571 0.114051 44.7348 1.02297e-07 45.062 1.02297e-07C45.3794 1.02297e-07 45.6521 0.114051 45.8802 0.342151C46.1083 0.560334 46.2224 0.833063 46.2224 1.16034C46.2224 1.4777 46.1083 1.75042 45.8802 1.97853C45.6621 2.20663 45.3893 2.32068 45.062 2.32068Z" fill="currentColor"/><path d="M34.0959 15.8879C33.8889 15.8879 33.721 15.7201 33.721 15.513V5.80492C33.721 5.59786 33.5531 5.43 33.3461 5.43H33.0695C32.8624 5.43 32.6945 5.26214 32.6945 5.05507V3.76689C32.6945 3.55983 32.8624 3.39197 33.0695 3.39197H34.432C34.6391 3.39197 34.8069 3.55983 34.8069 3.76689V4.43027C34.8069 4.63734 34.9748 4.8052 35.1819 4.8052H35.2152C35.3492 4.8052 35.4715 4.73266 35.5461 4.62137C35.8317 4.19544 36.2052 3.86497 36.6665 3.62998C37.1921 3.3523 37.8218 3.21345 38.5557 3.21345C39.4582 3.21345 40.2219 3.40684 40.8467 3.79362C41.4814 4.17048 41.9624 4.70602 42.2896 5.40024C42.6268 6.09446 42.7954 6.91265 42.7954 7.8548C42.7954 8.79696 42.6318 9.62011 42.3045 10.3242C41.9872 11.0185 41.521 11.554 40.9062 11.9309C40.3012 12.3077 39.5723 12.4962 38.7194 12.4962C38.045 12.4962 37.4549 12.3672 36.9491 12.1094C36.4598 11.8452 36.0816 11.4748 35.8144 10.9981C35.8077 10.9862 35.7952 10.9788 35.7816 10.9788C35.7609 10.9788 35.7441 10.9955 35.7441 11.0162V15.513C35.7441 15.7201 35.5763 15.8879 35.3692 15.8879H34.0959ZM38.1987 10.7557C39.0318 10.7557 39.6665 10.4978 40.1029 9.98209C40.5491 9.46639 40.7723 8.75729 40.7723 7.8548C40.7723 6.95232 40.5491 6.24322 40.1029 5.72752C39.6665 5.21181 39.0318 4.95396 38.1987 4.95396C37.4549 4.95396 36.8599 5.16718 36.4136 5.59363C35.9673 6.02008 35.7441 6.59529 35.7441 7.31926V8.39035C35.7441 9.11432 35.9673 9.68953 36.4136 10.116C36.8599 10.5424 37.4549 10.7557 38.1987 10.7557Z" fill="currentColor"/><path d="M23.3348 15.8879C23.1277 15.8879 22.9599 15.7201 22.9599 15.513V5.80492C22.9599 5.59786 22.792 5.43 22.5849 5.43H22.3083C22.1013 5.43 21.9334 5.26214 21.9334 5.05507V3.76689C21.9334 3.55983 22.1013 3.39197 22.3083 3.39197H23.6709C23.878 3.39197 24.0458 3.55983 24.0458 3.76689V4.43027C24.0458 4.63734 24.2137 4.8052 24.4207 4.8052H24.4541C24.5881 4.8052 24.7104 4.73266 24.785 4.62137C25.0706 4.19544 25.4441 3.86497 25.9053 3.62998C26.431 3.3523 27.0607 3.21345 27.7946 3.21345C28.6971 3.21345 29.4607 3.40684 30.0855 3.79362C30.7202 4.17048 31.2012 4.70602 31.5285 5.40024C31.8657 6.09446 32.0343 6.91265 32.0343 7.8548C32.0343 8.79696 31.8707 9.62011 31.5434 10.3242C31.226 11.0185 30.7599 11.554 30.145 11.9309C29.5401 12.3077 28.8111 12.4962 27.9582 12.4962C27.2839 12.4962 26.6938 12.3672 26.188 12.1094C25.6987 11.8452 25.3205 11.4748 25.0533 10.9981C25.0466 10.9862 25.0341 10.9788 25.0204 10.9788C24.9998 10.9788 24.983 10.9955 24.983 11.0162V15.513C24.983 15.7201 24.8152 15.8879 24.6081 15.8879H23.3348ZM27.4376 10.7557C28.2706 10.7557 28.9054 10.4978 29.3417 9.98209C29.788 9.46639 30.0111 8.75729 30.0111 7.8548C30.0111 6.95232 29.788 6.24322 29.3417 5.72752C28.9054 5.21181 28.2706 4.95396 27.4376 4.95396C26.6938 4.95396 26.0987 5.16718 25.6524 5.59363C25.2062 6.02008 24.983 6.59529 24.983 7.31926V8.39035C24.983 9.11432 25.2062 9.68953 25.6524 10.116C26.0987 10.5424 26.6938 10.7557 27.4376 10.7557Z" fill="currentColor"/><path d="M15.7353 12.4813C14.7138 12.4813 13.9055 12.2284 13.3105 11.7226C12.7254 11.2168 12.4328 10.5523 12.4328 9.7292C12.4328 8.86638 12.7303 8.19696 13.3254 7.72092C13.9204 7.24488 14.7733 7.00687 15.8841 7.00687H18.3386C18.544 7.00687 18.7105 6.84036 18.7105 6.63496C18.7105 5.44487 18.0362 4.84983 16.6874 4.84983C15.6782 4.84983 15.0262 5.17207 14.7314 5.81654C14.6613 5.96978 14.5178 6.08455 14.3493 6.08455H13.061C12.8269 6.08455 12.6486 5.87153 12.7161 5.6474C12.9305 4.93508 13.3319 4.3717 13.9204 3.95726C14.6345 3.46139 15.5618 3.21345 16.7023 3.21345C17.9816 3.21345 18.9585 3.51098 19.6329 4.10602C20.3072 4.69115 20.6444 5.54405 20.6444 6.66472V9.90469C20.6444 10.1118 20.8123 10.2796 21.0194 10.2796H21.2365C21.4435 10.2796 21.6114 10.4475 21.6114 10.6545V11.9427C21.6114 12.1498 21.4435 12.3176 21.2365 12.3176H19.8888C19.6817 12.3176 19.5139 12.1498 19.5139 11.9427V11.2793C19.5139 11.0723 19.346 10.9044 19.1389 10.9044H19.0977C18.968 10.9044 18.8488 10.9725 18.7736 11.0783C18.4801 11.4916 18.102 11.8204 17.6395 12.0648C17.1138 12.3424 16.4791 12.4813 15.7353 12.4813ZM16.0328 10.9044C16.5386 10.9044 16.9948 10.8052 17.4014 10.6069C17.8081 10.4085 18.1254 10.1457 18.3535 9.81846C18.5915 9.48126 18.7105 9.10936 18.7105 8.70275C18.7105 8.54664 18.584 8.4201 18.4279 8.4201H15.9882C14.8973 8.4201 14.3518 8.82671 14.3518 9.63994C14.3518 10.0366 14.5006 10.349 14.7981 10.5771C15.0956 10.7953 15.5072 10.9044 16.0328 10.9044Z" fill="currentColor"/><path d="M0.374933 12.3177C0.167867 12.3177 6.73212e-06 12.1499 6.73212e-06 11.9428V0.643003C6.73212e-06 0.435937 0.167867 0.268077 0.374933 0.268077H1.69286C1.89993 0.268077 2.06779 0.435937 2.06779 0.643003V4.80227C2.06779 5.00934 2.23565 5.1772 2.44272 5.1772H8.17886C8.38592 5.1772 8.55378 5.00934 8.55378 4.80227V0.643003C8.55378 0.435937 8.72164 0.268077 8.92871 0.268077H10.2466C10.4537 0.268077 10.6216 0.435937 10.6216 0.643003V11.9428C10.6216 12.1499 10.4537 12.3177 10.2466 12.3177H8.92871C8.72164 12.3177 8.55378 12.1499 8.55378 11.9428V7.33726C8.55378 7.1302 8.38592 6.96234 8.17886 6.96234H2.44272C2.23565 6.96234 2.06779 7.1302 2.06779 7.33726V11.9428C2.06779 12.1499 1.89993 12.3177 1.69286 12.3177H0.374933Z" fill="currentColor"/></g></svg><svg x="0" y="0" width="113.828" height="45.427" viewBox="0 0 113.828 45.427" preserveAspectRatio="none"><g><path d="M104.193 22.8723C109.514 22.8723 113.828 27.1952 113.828 32.5278V35.7714C113.828 41.104 109.514 45.427 104.193 45.427H79.0476C78.647 45.4269 78.3223 45.1014 78.3222 44.7V23.5992C78.3223 23.1977 78.647 22.8723 79.0476 22.8723H87.9579C82.6363 22.8723 78.3222 18.5493 78.3222 13.2168V9.65551C78.3222 4.32292 82.6363 3.32931e-07 87.9579 0H113.101C113.503 0 113.828 0.326253 113.828 0.728621V22.1437C113.828 22.546 113.503 22.8723 113.101 22.8723H104.193Z" fill="#FFE600"/><path d="M65.5063 0C70.8544 4.80119e-05 75.1899 4.33611 75.1899 9.68476V13.0287C75.1899 18.3774 70.8544 22.7134 65.5063 22.7135L65.7562 22.7166C66.0053 22.7229 66.2522 22.7386 66.4963 22.7634C66.6591 22.7799 66.8208 22.8004 66.9811 22.8249C67.1413 22.8494 67.3003 22.8779 67.4579 22.9101C67.9306 23.0069 68.3908 23.1382 68.8357 23.3012C69.2065 23.437 69.5669 23.5946 69.9149 23.7728C71.7243 24.6997 73.2038 26.1794 74.1306 27.989C74.2019 28.1282 74.2699 28.2693 74.3345 28.4123C74.5285 28.8414 74.6921 29.287 74.8227 29.7466C74.9097 30.0531 74.9819 30.3657 75.0387 30.6838C75.0813 30.9222 75.1152 31.1637 75.14 31.4079C75.1565 31.5707 75.1688 31.7347 75.1772 31.8997C75.1856 32.0647 75.1899 32.2309 75.1899 32.398V35.7422C75.1899 41.0908 70.8544 45.4269 65.5063 45.427H40.4158C40.0116 45.4269 39.6838 45.0991 39.6837 44.6948V0.732159C39.6837 0.32783 40.0115 6.9409e-06 40.4158 0H65.5063Z" fill="#FFE600"/><path d="M10.392 0C13.74 0 16.4541 2.73785 16.4541 6.11517V15.0294H19.0521V6.11517C19.0521 2.73785 21.7661 0 25.1141 0H34.786C35.1837 7.00692e-06 35.5061 0.325238 35.5061 0.726432V44.7005C35.5061 45.1017 35.1837 45.4269 34.786 45.427H25.1141C21.7661 45.427 19.0521 42.6891 19.0521 39.3118V30.2785H16.4541V39.3118C16.4541 42.6891 13.74 45.427 10.392 45.427H0.720119C0.322411 45.4269 7.25289e-06 45.1017 0 44.7005V0.726432C6.84493e-06 0.325238 0.322411 7.00692e-06 0.720119 0H10.392Z" fill="#FFE600"/></g></svg></symbol>
+<symbol id="hbs-i-arrow" viewBox="0 0 100 100"><svg x="0" y="23.67" width="100" height="52.66" viewBox="0 0 18 9.48" preserveAspectRatio="none" overflow="visible"><g transform="translate(0 9.48) scale(1 -1)"><g><path d="M17.34 6.3L14.46 9.24C14.3 9.4 14.12 9.48 13.92 9.48C13.72 9.48 13.54 9.4 13.38 9.24C13.22 9.08 13.14 8.9 13.14 8.7C13.14 8.5 13.22 8.32 13.38 8.16L16.02 5.52H0.78C0.54 5.48 0.35 5.39 0.21 5.25C0.07 5.11 0 4.94 0 4.74C0 4.54 0.07 4.36 0.21 4.2C0.35 4.04 0.52 3.96 0.72 3.96H16.08L13.38 1.26C13.22 1.14 13.14 0.97 13.14 0.75C13.14 0.53 13.22 0.36 13.38 0.24C13.54 0.08 13.72 0 13.92 0C14.12 0 14.3 0.08 14.46 0.24L17.34 3.12C17.78 3.56 18 4.09 18 4.71C18 5.33 17.78 5.86 17.34 6.3Z" fill="currentColor"/></g></g></svg></symbol>
+<symbol id="hbs-i-badge-check" viewBox="0 0 100 100"><svg x="0" y="0" width="100" height="100" viewBox="0 0 20 20" preserveAspectRatio="none" overflow="visible"><g transform="translate(0 20) scale(1 -1)"><g><path d="M10 0C9.33333 0 8.68889 0.144444 8.06667 0.433333C7.44444 0.722222 6.91111 1.11111 6.46667 1.6C5.84444 1.55556 5.22222 1.64444 4.6 1.86667C3.97778 2.08889 3.42222 2.44444 2.93333 2.93333C2.44444 3.42222 2.08889 3.97778 1.86667 4.6C1.64444 5.22222 1.55556 5.86667 1.6 6.53333C1.11111 6.93333 0.722222 7.44444 0.433333 8.06667C0.144444 8.68889 0 9.33333 0 10C0 10.6667 0.144444 11.3111 0.433333 11.9333C0.722222 12.5556 1.13333 13.0889 1.66667 13.5333C1.57778 14.1556 1.64444 14.7778 1.86667 15.4C2.08889 16.0222 2.44444 16.5778 2.93333 17.0667C3.42222 17.5556 3.97778 17.9111 4.6 18.1333C5.22222 18.3556 5.86667 18.4444 6.53333 18.4C6.93333 18.8889 7.44444 19.2778 8.06667 19.5667C8.68889 19.8556 9.33333 20 10 20C10.6667 20 11.3111 19.8556 11.9333 19.5667C12.5556 19.2778 13.0889 18.8889 13.5333 18.4C14.1556 18.4444 14.7778 18.3556 15.4 18.1333C16.0222 17.9111 16.5778 17.5556 17.0667 17.0667C17.5556 16.5778 17.9111 16.0222 18.1333 15.4C18.3556 14.7778 18.4444 14.1333 18.4 13.4667C18.8889 13.0667 19.2778 12.5556 19.5667 11.9333C19.8556 11.3111 20 10.6667 20 10C20 9.33333 19.8556 8.68889 19.5667 8.06667C19.2778 7.44444 18.8889 6.91111 18.4 6.46667C18.4444 5.84444 18.3556 5.22222 18.1333 4.6C17.9111 3.97778 17.5556 3.42222 17.0667 2.93333C16.5778 2.44444 16.0222 2.08889 15.4 1.86667C14.7778 1.64444 14.1333 1.55556 13.4667 1.6C13.0667 1.11111 12.5556 0.722222 11.9333 0.433333C11.3111 0.144444 10.6667 0 10 0ZM6.53333 3.26667C7.02222 3.26667 7.42222 3.08889 7.73333 2.73333C8.04445 2.37778 8.38889 2.11111 8.76667 1.93333C9.14444 1.75556 9.55556 1.66667 10 1.66667C10.4444 1.66667 10.8556 1.75556 11.2333 1.93333C11.6111 2.11111 11.9333 2.37778 12.2 2.73333C12.5556 3.13333 13.0222 3.31111 13.6 3.26667C14 3.22222 14.4111 3.27778 14.8333 3.43333C15.2556 3.58889 15.6111 3.81111 15.9 4.1C16.1889 4.38889 16.4111 4.74444 16.5667 5.16667C16.7222 5.58889 16.7778 6 16.7333 6.4C16.6889 6.97778 16.8667 7.44444 17.2667 7.8C17.6222 8.06667 17.8889 8.38889 18.0667 8.76667C18.2444 9.14444 18.3333 9.55556 18.3333 10C18.3333 10.4444 18.2444 10.8556 18.0667 11.2333C17.8889 11.6111 17.6222 11.9333 17.2667 12.2C16.8667 12.5556 16.6889 13.0222 16.7333 13.6C16.7778 14 16.7222 14.4111 16.5667 14.8333C16.4111 15.2556 16.1889 15.6111 15.9 15.9C15.6111 16.1889 15.2556 16.4111 14.8333 16.5667C14.4111 16.7222 14 16.7778 13.6 16.7333C13.0222 16.6889 12.5556 16.8667 12.2 17.2667C11.9333 17.6222 11.6111 17.8889 11.2333 18.0667C10.8556 18.2444 10.4444 18.3333 10 18.3333C9.55556 18.3333 9.14444 18.2444 8.76667 18.0667C8.38889 17.8889 8.06667 17.6222 7.8 17.2667C7.44444 16.8667 6.97778 16.6889 6.4 16.7333C6 16.7778 5.58889 16.7222 5.16667 16.5667C4.74444 16.4111 4.38889 16.1889 4.1 15.9C3.81111 15.6111 3.58889 15.2556 3.43333 14.8333C3.27778 14.4111 3.22222 14 3.26667 13.6C3.31111 13.0222 3.13333 12.5556 2.73333 12.2C2.37778 11.9333 2.11111 11.6111 1.93333 11.2333C1.75556 10.8556 1.66667 10.4444 1.66667 10C1.66667 9.55556 1.75556 9.14444 1.93333 8.76667C2.11111 8.38889 2.37778 8.06667 2.73333 7.8C3.13333 7.44444 3.31111 6.97778 3.26667 6.4C3.22222 6 3.27778 5.58889 3.43333 5.16667C3.58889 4.74444 3.81111 4.38889 4.1 4.1C4.38889 3.81111 4.74444 3.58889 5.16667 3.43333C5.58889 3.27778 6 3.22222 6.4 3.26667H6.53333ZM10.6667 7.4L14.6 11.2C14.7778 11.3778 14.8667 11.5778 14.8667 11.8C14.8667 12.0222 14.7889 12.2111 14.6333 12.3667C14.4778 12.5222 14.2889 12.6111 14.0667 12.6333C13.8444 12.6556 13.6444 12.5778 13.4667 12.4L9.46667 8.6C9.33333 8.42222 9.14444 8.33333 8.9 8.33333C8.65556 8.33333 8.44444 8.42222 8.26667 8.6L6.4 10.3333C6.22222 10.5111 6.02222 10.6 5.8 10.6C5.57778 10.6 5.38889 10.5111 5.23333 10.3333C5.07778 10.1556 5 9.95556 5 9.73333C5 9.51111 5.08889 9.31111 5.26667 9.13333L7.13333 7.4C7.62222 6.91111 8.21111 6.66667 8.9 6.66667C9.58889 6.66667 10.1778 6.91111 10.6667 7.4Z" fill="currentColor"/></g></g></svg></symbol>
+<symbol id="hbs-i-clock" viewBox="0 0 100 100"><svg x="0" y="0" width="100" height="100" viewBox="0 0 20 20" preserveAspectRatio="none" overflow="visible"><g transform="translate(0 20) scale(1 -1)"><g><path d="M10 20C8.17778 20 6.5 19.5556 4.96667 18.6667C3.43333 17.7778 2.22222 16.5667 1.33333 15.0333C0.444444 13.5 0 11.8222 0 10C0 8.17778 0.444444 6.5 1.33333 4.96667C2.22222 3.43333 3.43333 2.22222 4.96667 1.33333C6.5 0.444444 8.17778 0 10 0C11.8222 0 13.5 0.444444 15.0333 1.33333C16.5667 2.22222 17.7778 3.43333 18.6667 4.96667C19.5556 6.5 20 8.17778 20 10C20 11.8222 19.5556 13.5 18.6667 15.0333C17.7778 16.5667 16.5667 17.7778 15.0333 18.6667C13.5 19.5556 11.8222 20 10 20ZM10 1.66667C8.48889 1.66667 7.1 2.04444 5.83333 2.8C4.56667 3.55556 3.55556 4.56667 2.8 5.83333C2.04444 7.1 1.66667 8.48889 1.66667 10C1.66667 11.5111 2.04444 12.9 2.8 14.1667C3.55556 15.4333 4.56667 16.4444 5.83333 17.2C7.1 17.9556 8.48889 18.3333 10 18.3333C11.5111 18.3333 12.9 17.9556 14.1667 17.2C15.4333 16.4444 16.4444 15.4333 17.2 14.1667C17.9556 12.9 18.3333 11.5111 18.3333 10C18.3333 8.48889 17.9556 7.1 17.2 5.83333C16.4444 4.56667 15.4333 3.55556 14.1667 2.8C12.9 2.04444 11.5111 1.66667 10 1.66667ZM10 15C9.77778 15 9.57778 14.9222 9.4 14.7667C9.22222 14.6111 9.13333 14.4222 9.13333 14.2V10.5333L6.33333 8.8C6.15556 8.66667 6.04444 8.48889 6 8.26667C5.95556 8.04445 5.98889 7.83333 6.1 7.63333C6.21111 7.43333 6.37778 7.31111 6.6 7.26667C6.82222 7.22222 7.04445 7.26667 7.26667 7.4L10.4667 9.4C10.7333 9.57778 10.8667 9.82222 10.8667 10.1333V14.2C10.8667 14.4222 10.7778 14.6111 10.6 14.7667C10.4222 14.9222 10.2222 15 10 15Z" fill="currentColor"/></g></g></svg></symbol>
+<symbol id="hbs-i-graduation" viewBox="0 0 100 100"><svg x="0.07" y="4" width="99.93" height="92" viewBox="0 0 31.9771 29.44" preserveAspectRatio="none" overflow="visible"><g transform="translate(0 29.44) scale(1 -1)"><g><path d="M29.4171 23.7867L19.6038 28.48C18.466 29.12 17.2749 29.44 16.0305 29.44C14.786 29.44 13.5949 29.12 12.4571 28.48L2.43048 23.68C1.2927 23.04 0.546032 22.0622 0.190476 20.7467C-0.165079 19.4311 -0.0228572 18.1689 0.617143 16.96C1.11492 16.1778 1.75492 15.5378 2.53714 15.04L5.31048 13.76V7.25333C5.31048 5.76 5.73714 4.42667 6.59048 3.25333C7.44381 2.08 8.58159 1.28 10.0038 0.853335C11.9238 0.284446 13.9149 1.37329e-06 15.9771 1.37329e-06C18.0394 1.37329e-06 20.0305 0.284446 21.9505 0.853335C23.3727 1.28 24.5105 2.08 25.3638 3.25333C26.2171 4.42667 26.6438 5.76 26.6438 7.25333V13.76L29.3105 15.04V4.05333C29.3105 3.69778 29.4349 3.39556 29.6838 3.14667C29.9327 2.89778 30.2527 2.77333 30.6438 2.77333C31.0349 2.77333 31.3549 2.89778 31.6038 3.14667C31.8527 3.39556 31.9771 3.69778 31.9771 4.05333V20.0533C31.9771 20.8356 31.7283 21.5644 31.2305 22.24C30.7327 22.9156 30.1283 23.4311 29.4171 23.7867ZM23.9771 7.25333C23.9771 6.4 23.7105 5.61778 23.1771 4.90667C22.6438 4.19556 21.986 3.69778 21.2038 3.41333C19.4971 2.91556 17.7549 2.66667 15.9771 2.66667C14.1994 2.66667 12.4571 2.91556 10.7505 3.41333C9.96825 3.69778 9.31048 4.19556 8.77714 4.90667C8.24381 5.61778 7.97714 6.4 7.97714 7.25333V12.48L12.3505 10.3467C13.4883 9.70667 14.6971 9.38667 15.9771 9.38667C17.2571 9.38667 18.3949 9.70667 19.3905 10.3467L23.9771 12.48V7.25333ZM28.2438 17.4933L18.2171 12.6933C17.506 12.2667 16.7416 12.0711 15.9238 12.1067C15.106 12.1422 14.3416 12.3733 13.6305 12.8L3.81714 17.3867C3.24825 17.7422 2.87492 18.2044 2.69714 18.7733C2.51937 19.3422 2.60825 19.9111 2.96381 20.48C3.10603 20.8356 3.39048 21.12 3.81714 21.3333L13.7371 26.1333C14.4483 26.56 15.2127 26.7733 16.0305 26.7733C16.8483 26.7733 17.6127 26.56 18.3238 26.1333L28.1371 21.44C28.4927 21.2267 28.7771 20.9422 28.9905 20.5867C29.2038 20.2311 29.3105 19.84 29.3105 19.4133C29.3105 18.9867 29.2216 18.6133 29.0438 18.2933C28.866 17.9733 28.5994 17.7067 28.2438 17.4933Z" fill="currentColor"/></g></g></svg></symbol>
+<symbol id="hbs-i-users" viewBox="0 0 100 100"><svg x="0" y="0" width="100" height="100" viewBox="0 0 26 26" preserveAspectRatio="none" overflow="visible"><g transform="translate(0 26) scale(1 -1)"><g><path d="M13 8.66667C11.7867 8.66667 10.7611 9.08556 9.92333 9.92333C9.08556 10.7611 8.66667 11.7867 8.66667 13C8.66667 14.2133 9.08556 15.2389 9.92333 16.0767C10.7611 16.9144 11.7867 17.3333 13 17.3333C14.2133 17.3333 15.2389 16.9144 16.0767 16.0767C16.9144 15.2389 17.3333 14.2133 17.3333 13C17.3333 11.7867 16.9144 10.7611 16.0767 9.92333C15.2389 9.08556 14.2133 8.66667 13 8.66667ZM13 15.1667C12.4222 15.1667 11.9167 14.95 11.4833 14.5167C11.05 14.0833 10.8333 13.5778 10.8333 13C10.8333 12.4222 11.05 11.9167 11.4833 11.4833C11.9167 11.05 12.4222 10.8333 13 10.8333C13.5778 10.8333 14.0833 11.05 14.5167 11.4833C14.95 11.9167 15.1667 12.4222 15.1667 13C15.1667 13.5778 14.95 14.0833 14.5167 14.5167C14.0833 14.95 13.5778 15.1667 13 15.1667ZM19.5 1.12667C19.5 2.28222 19.2111 3.35111 18.6333 4.33333C18.0556 5.31556 17.2611 6.11 16.25 6.71667C15.2389 7.32333 14.1556 7.62667 13 7.62667C11.8444 7.62667 10.7611 7.32333 9.75 6.71667C8.73889 6.11 7.94444 5.31556 7.36667 4.33333C6.78889 3.35111 6.5 2.28222 6.5 1.12667C6.5 0.78 6.60111 0.505556 6.80333 0.303333C7.00556 0.101111 7.26556 0 7.58333 0C7.90111 0 8.16111 0.101111 8.36333 0.303333C8.56556 0.505556 8.66667 0.751111 8.66667 1.04C8.66667 2.25333 9.08556 3.29333 9.92333 4.16C10.7611 5.02667 11.7867 5.46 13 5.46C14.2133 5.46 15.2389 5.02667 16.0767 4.16C16.9144 3.29333 17.3333 2.28222 17.3333 1.12667C17.3333 0.78 17.4344 0.505556 17.6367 0.303333C17.8389 0.101111 18.0989 0 18.4167 0C18.7344 0 18.9944 0.101111 19.1967 0.303333C19.3989 0.505556 19.5 0.751111 19.5 1.04V1.12667ZM19.5 17.3333C18.2867 17.3333 17.2611 17.7522 16.4233 18.59C15.5856 19.4278 15.1667 20.4533 15.1667 21.6667C15.1667 22.88 15.5856 23.9056 16.4233 24.7433C17.2611 25.5811 18.2867 26 19.5 26C20.7133 26 21.7389 25.5811 22.5767 24.7433C23.4144 23.9056 23.8333 22.88 23.8333 21.6667C23.8333 20.4533 23.4144 19.4278 22.5767 18.59C21.7389 17.7522 20.7133 17.3333 19.5 17.3333ZM19.5 23.8333C18.9222 23.8333 18.4167 23.6167 17.9833 23.1833C17.55 22.75 17.3333 22.2444 17.3333 21.6667C17.3333 21.0889 17.55 20.5833 17.9833 20.15C18.4167 19.7167 18.9222 19.5 19.5 19.5C20.0778 19.5 20.5833 19.7167 21.0167 20.15C21.45 20.5833 21.6667 21.0889 21.6667 21.6667C21.6667 22.2444 21.45 22.75 21.0167 23.1833C20.5833 23.6167 20.0778 23.8333 19.5 23.8333ZM26 9.79333C26 10.9489 25.7111 12.0178 25.1333 13C24.5556 13.9822 23.7611 14.7622 22.75 15.34C21.7389 15.9178 20.6556 16.2356 19.5 16.2933C19.2111 16.2933 18.9511 16.1778 18.72 15.9467C18.4889 15.7156 18.3878 15.4556 18.4167 15.1667C18.4456 14.8778 18.5611 14.6178 18.7633 14.3867C18.9656 14.1556 19.2111 14.04 19.5 14.04C20.7133 14.04 21.7389 13.6211 22.5767 12.7833C23.4144 11.9456 23.8333 10.9489 23.8333 9.79333C23.8333 9.44667 23.9344 9.17222 24.1367 8.97C24.3389 8.76778 24.5989 8.66667 24.9167 8.66667C25.2344 8.66667 25.4944 8.76778 25.6967 8.97C25.8989 9.17222 26 9.44667 26 9.79333ZM6.5 17.3333C5.28667 17.3333 4.26111 17.7522 3.42333 18.59C2.58556 19.4278 2.16667 20.4533 2.16667 21.6667C2.16667 22.88 2.58556 23.9056 3.42333 24.7433C4.26111 25.5811 5.28667 26 6.5 26C7.71333 26 8.73889 25.5811 9.57667 24.7433C10.4144 23.9056 10.8333 22.88 10.8333 21.6667C10.8333 20.4533 10.4144 19.4278 9.57667 18.59C8.73889 17.7522 7.71333 17.3333 6.5 17.3333ZM6.5 23.8333C5.92222 23.8333 5.41667 23.6167 4.98333 23.1833C4.55 22.75 4.33333 22.2444 4.33333 21.6667C4.33333 21.0889 4.55 20.5833 4.98333 20.15C5.41667 19.7167 5.92222 19.5 6.5 19.5C7.07778 19.5 7.58333 19.7167 8.01667 20.15C8.45 20.5833 8.66667 21.0889 8.66667 21.6667C8.66667 22.2444 8.45 22.75 8.01667 23.1833C7.58333 23.6167 7.07778 23.8333 6.5 23.8333ZM2.16667 9.79333C2.16667 10.9489 2.58556 11.96 3.42333 12.8267C4.26111 13.6933 5.28667 14.1267 6.5 14.1267C6.78889 14.1267 7.03444 14.2278 7.23667 14.43C7.43889 14.6322 7.55444 14.8778 7.58333 15.1667C7.61222 15.4556 7.51111 15.7156 7.28 15.9467C7.04889 16.1778 6.78889 16.2933 6.5 16.2933C5.34444 16.2356 4.26111 15.9178 3.25 15.34C2.23889 14.7622 1.44444 13.9822 0.866667 13C0.288889 12.0178 0 10.92 0 9.70667C0 9.41778 0.101111 9.17222 0.303333 8.97C0.505556 8.76778 0.765556 8.66667 1.08333 8.66667C1.40111 8.66667 1.66111 8.76778 1.86333 8.97C2.06556 9.17222 2.16667 9.44667 2.16667 9.79333Z" fill="currentColor"/></g></g></svg></symbol>
+<symbol id="hbs-i-linkedin" viewBox="0 0 100 100"><svg x="0" y="7.33" width="100" height="85.34" viewBox="0 0 18 15.36" preserveAspectRatio="none" overflow="visible"><g transform="translate(0 15.36) scale(1 -1)"><g><path d="M17.28 0.480001H17.4L17.1 0.960001C17.3 0.960001 17.4 1.06 17.4 1.26C17.4 1.5 17.28 1.62 17.04 1.62H16.56V0.480001H16.74V0.960001H16.92L17.28 0.480001ZM16.92 1.08H16.74V1.5H16.98C17.14 1.5 17.22 1.43 17.22 1.29C17.22 1.15 17.12 1.08 16.92 1.08ZM12.96 2.4H10.74V5.88C10.74 6.48 10.68 6.92 10.56 7.2C10.4 7.64 10.06 7.86 9.54 7.86C9.02 7.86 8.64 7.66 8.4 7.26C8.24 6.98 8.16 6.54 8.16 5.94V2.4H5.94V9.66H8.1V8.64C8.34 9.04 8.65 9.34 9.03 9.54C9.41 9.74 9.82 9.84 10.26 9.84C11.3 9.84 12.04 9.5 12.48 8.82C12.8 8.3 12.96 7.48 12.96 6.36V2.4ZM3.36 10.62C3 10.62 2.7 10.75 2.46 11.01C2.22 11.27 2.1 11.58 2.1 11.94C2.1 12.3 2.22 12.61 2.46 12.87C2.7 13.13 3 13.26 3.36 13.26C3.72 13.26 4.03 13.13 4.29 12.87C4.55 12.61 4.68 12.3 4.68 11.94C4.68 11.58 4.55 11.27 4.29 11.01C4.03 10.75 3.72 10.62 3.36 10.62ZM4.5 2.4H2.28V9.66H4.5V2.4ZM14.1 15.36H1.14C0.82 15.36 0.55 15.25 0.33 15.03C0.11 14.81 0 14.54 0 14.22V1.2C0 0.920001 0.11 0.670001 0.33 0.450001C0.55 0.230001 0.82 0.120001 1.14 0.120001H14.1C14.42 0.120001 14.69 0.230001 14.91 0.450001C15.13 0.670001 15.24 0.920001 15.24 1.2V14.22C15.24 14.54 15.13 14.81 14.91 15.03C14.69 15.25 14.42 15.36 14.1 15.36ZM16.98 2.1C16.66 2.1 16.4 2 16.2 1.8C16 1.6 15.9 1.35 15.9 1.05C15.9 0.750001 16.01 0.500001 16.23 0.300001C16.45 0.100001 16.7 6.10366e-07 16.98 6.10366e-07C17.26 6.10366e-07 17.5 0.110001 17.7 0.330001C17.9 0.550001 18 0.800001 18 1.08C18 1.36 17.9 1.6 17.7 1.8C17.5 2 17.26 2.1 16.98 2.1ZM16.98 0.120001C16.74 0.120001 16.52 0.210001 16.32 0.390001C16.12 0.570001 16.02 0.780001 16.02 1.02C16.02 1.26 16.11 1.47 16.29 1.65C16.47 1.83 16.68 1.93 16.92 1.95C17.16 1.97 17.37 1.89 17.55 1.71C17.73 1.53 17.82 1.32 17.82 1.08V1.02C17.86 0.780001 17.79 0.570001 17.61 0.390001C17.43 0.210001 17.22 0.120001 16.98 0.120001Z" fill="currentColor"/></g></g></svg></symbol>
+<symbol id="hbs-i-instagram" viewBox="0 0 100 100"><svg x="0" y="0" width="100" height="100" viewBox="0 0 18 18" preserveAspectRatio="none" overflow="visible"><g transform="translate(0 18) scale(1 -1)"><g><path d="M9 16.38C10.68 16.38 11.9 16.36 12.66 16.32C13.86 16.28 14.76 15.96 15.36 15.36C15.96 14.76 16.28 13.86 16.32 12.66C16.36 11.9 16.38 10.68 16.38 9C16.38 7.32 16.36 6.1 16.32 5.34C16.28 4.14 15.96 3.24 15.36 2.64C14.76 2.04 13.86 1.72 12.66 1.68C11.9 1.64 10.68 1.62 9 1.62C7.32 1.62 6.1 1.64 5.34 1.68C4.14 1.72 3.24 2.04 2.64 2.64C2.04 3.24 1.72 4.14 1.68 5.34C1.64 6.1 1.62 7.32 1.62 9C1.62 10.68 1.64 11.9 1.68 12.66C1.72 13.86 2.04 14.76 2.64 15.36C3.24 15.96 4.14 16.28 5.34 16.32C6.1 16.36 7.32 16.38 9 16.38ZM9 18C7.32 18 6.08 17.98 5.28 17.94C3.68 17.86 2.43 17.37 1.53 16.47C0.63 15.57 0.14 14.32 0.06 12.72C0.02 11.92 0 10.68 0 9C0 7.32 0.02 6.08 0.06 5.28C0.14 3.68 0.63 2.43 1.53 1.53C2.43 0.63 3.68 0.14 5.28 0.06C6.08 0.02 7.32 0 9 0C10.68 0 11.92 0.02 12.72 0.06C14.32 0.14 15.57 0.63 16.47 1.53C17.37 2.43 17.86 3.68 17.94 5.28C17.98 6.08 18 7.32 18 9C18 10.68 17.98 11.92 17.94 12.72C17.86 14.32 17.37 15.57 16.47 16.47C15.57 17.37 14.32 17.86 12.72 17.94C11.92 17.98 10.68 18 9 18ZM9 13.62C8.16 13.62 7.39 13.41 6.69 12.99C5.99 12.57 5.43 12.01 5.01 11.31C4.59 10.61 4.38 9.84 4.38 9C4.38 8.16 4.59 7.39 5.01 6.69C5.43 5.99 5.99 5.43 6.69 5.01C7.39 4.59 8.16 4.38 9 4.38C9.84 4.38 10.61 4.59 11.31 5.01C12.01 5.43 12.57 5.99 12.99 6.69C13.41 7.39 13.62 8.16 13.62 9C13.62 9.84 13.41 10.61 12.99 11.31C12.57 12.01 12.01 12.57 11.31 12.99C10.61 13.41 9.84 13.62 9 13.62ZM9 6C8.16 6 7.45 6.29 6.87 6.87C6.29 7.45 6 8.16 6 9C6 9.84 6.29 10.55 6.87 11.13C7.45 11.71 8.16 12 9 12C9.84 12 10.55 11.71 11.13 11.13C11.71 10.55 12 9.84 12 9C12 8.16 11.71 7.45 11.13 6.87C10.55 6.29 9.84 6 9 6ZM12.72 13.8C12.72 13.52 12.83 13.27 13.05 13.05C13.27 12.83 13.53 12.72 13.83 12.72C14.13 12.72 14.38 12.83 14.58 13.05C14.78 13.27 14.88 13.53 14.88 13.83C14.88 14.13 14.78 14.38 14.58 14.58C14.38 14.78 14.13 14.88 13.83 14.88C13.53 14.88 13.27 14.78 13.05 14.58C12.83 14.38 12.72 14.12 12.72 13.8Z" fill="currentColor"/></g></g></svg></symbol>
+<symbol id="hbs-i-calendar" viewBox="0 0 100 100"><svg x="0" y="0" width="100" height="100" viewBox="0 0 32 32" preserveAspectRatio="none" overflow="visible"><g transform="translate(0 32) scale(1 -1)"><g><path d="M25.3867 29.3333H24V30.72C24 31.0756 23.8756 31.3778 23.6267 31.6267C23.3778 31.8756 23.0578 32 22.6667 32C22.2756 32 21.9556 31.8756 21.7067 31.6267C21.4578 31.3778 21.3333 31.0756 21.3333 30.72V29.3333H10.6667V30.72C10.6667 31.0756 10.5422 31.3778 10.2933 31.6267C10.0444 31.8756 9.72444 32 9.33333 32C8.94222 32 8.62222 31.8756 8.37333 31.6267C8.12444 31.3778 8 31.0756 8 30.72V29.3333H6.72C5.51111 29.3333 4.39111 29.0311 3.36 28.4267C2.32889 27.8222 1.51111 27.0044 0.906667 25.9733C0.302222 24.9422 0 23.8578 0 22.72V6.72C0 5.51111 0.302222 4.39111 0.906667 3.36C1.51111 2.32889 2.32889 1.51111 3.36 0.906667C4.39111 0.302222 5.47556 0 6.61333 0H25.3867C26.5244 0 27.6089 0.302222 28.64 0.906667C29.6711 1.51111 30.4889 2.32889 31.0933 3.36C31.6978 4.39111 32 5.47556 32 6.61333V22.72C32 23.8578 31.6978 24.9422 31.0933 25.9733C30.4889 27.0044 29.6711 27.8222 28.64 28.4267C27.6089 29.0311 26.5244 29.3333 25.3867 29.3333ZM2.66667 22.72C2.66667 23.7867 3.05778 24.7111 3.84 25.4933C4.62222 26.2756 5.54667 26.6667 6.61333 26.6667H25.3867C26.4533 26.6667 27.3778 26.2756 28.16 25.4933C28.9422 24.7111 29.3333 23.7511 29.3333 22.6133V21.3333H2.66667V22.72ZM25.3867 2.66667H6.72C5.58222 2.66667 4.62222 3.05778 3.84 3.84C3.05778 4.62222 2.66667 5.54667 2.66667 6.61333V18.6667H29.3333V6.72C29.3333 5.58222 28.9422 4.62222 28.16 3.84C27.3778 3.05778 26.4178 2.66667 25.28 2.66667H25.3867ZM13.9733 12.0533C13.9733 11.4844 14.1689 11.0044 14.56 10.6133C14.9511 10.2222 15.4311 10.0267 16 10.0267C16.5689 10.0267 17.0489 10.2222 17.44 10.6133C17.8311 11.0044 18.0267 11.4667 18.0267 12C18.0267 12.5333 17.8311 12.9956 17.44 13.3867C17.0489 13.7778 16.5689 13.9733 16 13.9733C15.4311 13.9733 14.9511 13.7778 14.56 13.3867C14.1689 12.9956 13.9733 12.5156 13.9733 11.9467V12.0533ZM7.36 12.0533C7.36 11.4844 7.55556 11.0044 7.94667 10.6133C8.33778 10.2222 8.8 10.0267 9.33333 10.0267C9.86667 10.0267 10.3289 10.2222 10.72 10.6133C11.1111 11.0044 11.3067 11.4667 11.3067 12C11.3067 12.5333 11.1111 12.9956 10.72 13.3867C10.3289 13.7778 9.86667 13.9733 9.33333 13.9733C8.8 13.9733 8.33778 13.7778 7.94667 13.3867C7.55556 12.9956 7.36 12.5156 7.36 11.9467V12.0533ZM20.6933 12.0533C20.6933 11.4844 20.8889 11.0044 21.28 10.6133C21.6711 10.2222 22.1333 10.0267 22.6667 10.0267C23.2 10.0267 23.6622 10.2222 24.0533 10.6133C24.4444 11.0044 24.64 11.4667 24.64 12C24.64 12.5333 24.4444 12.9956 24.0533 13.3867C23.6622 13.7778 23.2 13.9733 22.6667 13.9733C22.1333 13.9733 21.6711 13.7778 21.28 13.3867C20.8889 12.9956 20.6933 12.5156 20.6933 11.9467V12.0533Z" fill="currentColor"/></g></g></svg></symbol>
+<symbol id="hbs-i-doc" viewBox="0 0 300 300"><g transform="matrix(1 0 0 -1 0 300)"> <path fill="currentColor" d="M213 125Q213 120 209.0 116.5Q205 113 200 113H100Q95 112 91.0 116.0Q87 120 87.0 125.0Q87 130 91.0 134.0Q95 138 100 138H200Q205 138 209.0 134.0Q213 130 212 125ZM163 88H100Q95 88 91.5 84.0Q88 80 88.0 75.0Q88 70 91.5 66.5Q95 63 100 63H163Q168 63 171.5 66.5Q175 70 175.0 75.0Q175 80 171.5 83.5Q168 87 163 87ZM275 169V63Q275 46 266.5 31.5Q258 17 243.5 8.5Q229 0 213 0H88Q71 0 56.5 8.5Q42 17 33.5 31.5Q25 46 25 63V238Q25 254 33.5 268.5Q42 283 56.5 291.5Q71 300 87 300H144Q161 300 177.5 293.5Q194 287 206 274L249 231Q262 219 268.5 202.5Q275 186 275 169ZM188 257Q182 262 175 266V213Q175 207 178.5 203.5Q182 200 187 200H241Q237 207 232 213ZM250 169Q250 170 250 173L249 175H188Q172 175 161.0 186.0Q150 197 150 213V274L144 275H88Q72 275 61.0 264.0Q50 253 50 237V63Q50 47 61.0 36.0Q72 25 88 25H213Q228 25 239.0 36.0Q250 47 250 63Z"/> </g></symbol>
+<symbol id="hbs-i-chartup" viewBox="0 0 300 300"><g transform="matrix(1 0 0 -1 0 300)"> <path fill="currentColor" d="M300 13Q300 7 296.5 3.5Q293 0 288 0H38Q22 0 11.0 11.0Q0 22 0 38V288Q0 293 3.5 296.5Q7 300 12.5 300.0Q18 300 21.5 296.5Q25 293 25 287V38Q25 32 28.5 28.5Q32 25 37 25H288Q293 25 296.5 21.5Q300 18 300 12ZM263 238H213Q207 238 203.5 234.0Q200 230 200.0 225.0Q200 220 203.5 216.5Q207 213 213 213H257L196 154Q193 150 187.5 150.0Q182 150 179 154L163 165Q153 175 137.0 174.5Q121 174 111 164L54 109Q50 105 50.0 100.0Q50 95 53.5 91.5Q57 88 62.5 88.0Q68 88 71 91L129 146Q132 150 137.5 150.0Q143 150 146 146L162 135Q172 125 188.0 125.5Q204 126 214 136L275 195V150Q275 145 278.5 141.5Q282 138 287.5 138.0Q293 138 296.5 141.5Q300 145 300 150V200Q300 216 289.0 227.0Q278 238 262 238Z"/> </g></symbol>
+<symbol id="hbs-i-alvo" viewBox="0 0 300 300"><g transform="matrix(1 0 0 -1 0 300)"> <path fill="currentColor" d="M300 150Q300 109 280.0 74.5Q260 40 225.5 20.0Q191 0 150.0 0.0Q109 0 74.5 20.0Q40 40 20.0 74.5Q0 109 0.0 150.0Q0 191 20.0 225.5Q40 260 74.5 280.0Q109 300 150 300Q164 300 177 298Q182 297 185.0 292.5Q188 288 187.0 283.0Q186 278 182.0 275.0Q178 272 173 273Q162 275 150 275Q116 275 87.5 258.0Q59 241 42.0 212.5Q25 184 25.0 150.0Q25 116 42.0 87.5Q59 59 87.5 42.0Q116 25 150.0 25.0Q184 25 212.5 42.0Q241 59 258.0 87.5Q275 116 275 150Q275 161 273 173Q272 178 275.0 182.0Q278 186 283.0 187.0Q288 188 292.5 185.0Q297 182 298 177Q300 164 300 150ZM161 224Q166 224 170.0 227.0Q174 230 175.0 235.0Q176 240 172.5 244.0Q169 248 164 249Q157 250 150 250Q123 250 100.0 236.5Q77 223 63.5 200.0Q50 177 50.0 150.0Q50 123 63.5 100.0Q77 77 100.0 63.5Q123 50 150.0 50.0Q177 50 200.0 63.5Q223 77 236.5 100.0Q250 123 250 150Q250 157 249 164Q248 169 244.0 172.5Q240 176 235.0 175.0Q230 174 227.0 170.0Q224 166 224.5 161.0Q225 156 225 150Q225 130 215.0 112.5Q205 95 187.5 85.0Q170 75 150.0 75.0Q130 75 112.5 85.0Q95 95 85.0 112.5Q75 130 75.0 150.0Q75 170 85.0 187.5Q95 205 112.5 215.0Q130 225 150 225Q156 225 161 224ZM133 169Q137 172 137.5 177.0Q138 182 134.5 186.0Q131 190 126.0 190.5Q121 191 117 187Q109 180 104.5 170.5Q100 161 100 150Q100 129 114.5 114.5Q129 100 150 100Q161 100 170.5 104.5Q180 109 187 117Q191 120 190.5 125.5Q190 131 186.5 134.5Q183 138 177.5 137.5Q172 137 169 133Q161 125 150.5 125.0Q140 125 132.5 132.5Q125 140 125.0 150.5Q125 161 134 169ZM154 171Q150 168 150.0 162.5Q150 157 153.5 153.5Q157 150 162.5 150.0Q168 150 172 154L230 213H263Q268 213 272 216L297 241Q299 244 300.0 247.5Q301 251 299.5 254.5Q298 258 295.0 260.5Q292 263 288 263H263V288Q263 291 261.0 294.5Q259 298 255.5 299.0Q252 300 248.0 299.5Q244 299 242 296L217 271Q213 268 213 262V230Z"/> </g></symbol>
+<symbol id="hbs-i-memo" viewBox="0 0 24 24"><path fill="currentColor" d="m10,23c0,.553-.447,1-1,1h-4c-2.757,0-5-2.243-5-5V5C0,2.243,2.243,0,5,0h8c2.757,0,5,2.243,5,5v2c0,.553-.447,1-1,1s-1-.447-1-1v-2c0-1.654-1.346-3-3-3H5c-1.654,0-3,1.346-3,3v14c0,1.654,1.346,3,3,3h4c.553,0,1,.447,1,1ZM14,6c0-.553-.447-1-1-1H5c-.553,0-1,.447-1,1s.447,1,1,1h8c.553,0,1-.447,1-1Zm-4,5c0-.553-.447-1-1-1h-4c-.553,0-1,.447-1,1s.447,1,1,1h4c.553,0,1-.447,1-1Zm-5,4c-.553,0-1,.447-1,1s.447,1,1,1h2c.553,0,1-.447,1-1s-.447-1-1-1h-2Zm19,2c0,3.859-3.141,7-7,7s-7-3.141-7-7,3.141-7,7-7,7,3.141,7,7Zm-2,0c0-2.757-2.243-5-5-5s-5,2.243-5,5,2.243,5,5,5,5-2.243,5-5Zm-3.192-1.241l-2.223,2.134c-.144.141-.379.144-.522.002l-1.131-1.108c-.396-.388-1.028-.382-1.414.014-.387.395-.381,1.027.014,1.414l1.132,1.109c.46.449,1.062.674,1.663.674s1.201-.225,1.653-.671l2.213-2.124c.398-.383.411-1.016.029-1.414-.383-.4-1.017-.411-1.414-.029Z"/></symbol>
+<symbol id="hbs-i-angle-right" viewBox="0 0 100 100"><svg x="25" y="0" width="47.33" height="100" viewBox="0 0 6.62667 14" preserveAspectRatio="none" overflow="visible"><g transform="translate(0 14) scale(1 -1)"><g><path d="M0.606667 0C0.42 0 0.272222 0.0544444 0.163333 0.163333C0.0544445 0.272222 0 0.412222 0 0.583333C0 0.754444 0.0622222 0.886667 0.186667 0.98L4.94667 5.78667C5.28889 6.09778 5.46 6.50222 5.46 7C5.46 7.49778 5.28889 7.91778 4.94667 8.26L0.186667 13.02C0.0622222 13.1133 0 13.2456 0 13.4167C0 13.5878 0.0544445 13.7278 0.163333 13.8367C0.272222 13.9456 0.412222 14 0.583333 14C0.754445 14 0.886667 13.9378 0.98 13.8133L5.78667 9.05333C6.03556 8.77333 6.23778 8.45444 6.39333 8.09667C6.54889 7.73889 6.62667 7.37333 6.62667 7C6.62667 6.62667 6.54889 6.26111 6.39333 5.90333C6.23778 5.54556 6.02 5.22667 5.74 4.94667L0.98 0.186667C0.886667 0.0622222 0.762222 0 0.606667 0Z" fill="currentColor"/></g></g></svg></symbol>
+<symbol id="hbs-i-play" viewBox="0 0 24 24"><path d="M9 5L20 12L9 19V5Z" fill="#010101" stroke="#010101" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="hbs-i-play-vidro" viewBox="0 0 36.3281 36.3281"><path d="M13.623 7.56836L30.2734 18.1641L13.623 28.7598V7.56836Z" fill="#010101" fill-opacity="0.5" stroke="#010101" stroke-width="2.49756" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="hbs-i-seta-aba" viewBox="0 0 23 23"><path d="M4.79167 18.2083L18.2083 4.79167M18.2083 11.5V4.79167H11.5" fill="none" stroke="currentColor" stroke-width="1.62917" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="hbs-i-foto" viewBox="0 0 24 24"><path d="M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm0 11 5-5 4 4 2-2 5 4M15.5 9.5h.01" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<!-- ===================== 00 · CABEÇALHO ===================== -->
+<header class="hbs-topo" id="hbs-topo">
+  <div class="hbs-wrap hbs-topo__barra">
+    <a href="#hbs-topo" aria-label="Happiness Business School, início" style="display:inline-block">
+      <svg class="hbs-logo" viewBox="0 0 208.513 45.479" width="188" height="41" role="img" aria-label="Happiness Business School"><use href="#hbs-logo"/></svg>
+    </a>
+  </div>
+</header>
+
+<main>
+<!-- ===================== 01 · ABERTURA ===================== -->
+<section class="hbs-abertura" aria-labelledby="hbs-t-abertura">
+  <div class="hbs-wrap">
+    <div class="hbs-abertura__grid">
+      <div class="hbs-abertura__texto">
+        <p class="hbs-eyebrow">Programa de Desenvolvimento de Liderança</p>
+        <h1 class="hbs-h1" id="hbs-t-abertura">Prepare as suas lideranças<br class="hbs-br-d"> e faça da cultura uma<br class="hbs-br-d"> vantagem competitiva.</h1>
+        <p class="hbs-abertura__lead">Um programa de liderança prático, certificado pela DGERT, construído a partir do diagnóstico da sua organização. Cada líder sai com um projeto para implementar, com responsáveis e KPIs.</p>
+        <div class="hbs-abertura__ctas">
+          <a class="hbs-btn hbs-btn--primario" href="https://calendly.com/happinessbusinessschool?utm_source=site&amp;utm_medium=lp&amp;utm_campaign=programa_lideranca&amp;utm_content=hero" data-hbs-href="calendly" data-hbs-utm-content="hero" target="_blank" rel="noopener">Marcar conversa de 30 minutos<span class="hbs-sr"> (abre numa nova janela)</span><span class="hbs-btn__seta" aria-hidden="true"><svg class="hbs-ico"><use href="#hbs-i-arrow"/></svg></span></a>
+          <a class="hbs-link-prop" href="#cotacao" data-hbs-cotacao>ou peça uma proposta<span aria-hidden="true"> →</span></a>
+        </div>
+      </div>
+    </div>
+    <ul class="hbs-destaques">
+      <li><svg class="hbs-ico" aria-hidden="true"><use href="#hbs-i-badge-check"/></svg>Certificado pela DGERT</li>
+      <li><svg class="hbs-ico" aria-hidden="true"><use href="#hbs-i-clock"/></svg>Dois percursos de 32 horas</li>
+      <li><svg class="hbs-ico" aria-hidden="true"><use href="#hbs-i-users"/></svg>Até 15 pessoas por grupo</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===================== 02 · ORGANIZAÇÕES (2 linhas em carrossel, sentidos opostos) ===================== -->
+<section class="hbs-orgs" aria-labelledby="hbs-logos-leg">
+  <div class="hbs-wrap">
+    <div class="hbs-orgs__linha" aria-hidden="true"></div>
+    <h2 class="hbs-logos__leg" id="hbs-logos-leg" style="font-weight:400">Organizações que confiam na Happiness Business School</h2>
+    <div class="hbs-marquee" role="group" aria-label="Organizações, linha 1" tabindex="0">
+      <div class="hbs-marquee__janela"><div class="hbs-marquee__pista">
+        <ul class="hbs-logos__lista">
+          <li><img src="https://cdn.jsdelivr.net/gh/happinessbusinessschool/hbs-lp-lideranca-assets@v6/img/logo-microsoft.webp" width="136" height="28" alt="Microsoft" loading="lazy" decoding="async"></li>
+          <li><img src="https://cdn.jsdelivr.net/gh/happinessbusinessschool/hbs-lp-lideranca-assets@v6/img/logo-havi.webp" width="92" height="42" alt="HAVI" loading="lazy" decoding="async"></li>
+          <li><img src="https://cdn.jsdelivr.net/gh/happinessbusinessschool/hbs-lp-lideranca-assets@v6/img/logo-aramco.webp" width="116" height="34" alt="Aramco" loading="lazy" decoding="async"></li>
+          <li><img src="https://cdn.jsdelivr.net/gh/happinessbusinessschool/hbs-lp-lideranca-assets@v6/img/logo-toyota.webp" width="151" height="25" alt="Toyota" loading="lazy" decoding="async"></li>
+          <li><img src="https://cdn.jsdelivr.net/gh/happinessbusinessschool/hbs-lp-lideranca-assets@v6/img/logo-edp.webp" width="102" height="38" alt="EDP" loading="lazy" decoding="async"></li>
+          <li><img src="https://cdn.jsdelivr.net/gh/happinessbusinessschool/hbs-lp-lideranca-assets@v6/img/logo-reids.webp" width="65" height="47" alt="Reid's Palace" loading="lazy" decoding="async"></li>
+          <li><img src="https://cdn.jsdelivr.net/gh/happinessbusinessschool/hbs-lp-lideranca-assets@v6/img/logo-deloitte.webp" width="143" height="27" alt="Deloitte" loading="lazy" decoding="async"></li>
+          <li><img src="https://cdn.jsdelivr.net/gh/happinessbusinessschool/hbs-lp-lideranca-assets@v6/img/logo-kering.webp" width="109" height="36" alt="Kering" loading="lazy" decoding="async"></li>
+          <li><img src="https://cdn.jsdelivr.net/gh/happinessbusinessschool/hbs-lp-lideranca-assets@v6/img/logo-airliquide.webp" width="141" height="27" alt="Air Liquide" loading="lazy" decoding="async"></li>
+          <li><img src="https://cdn.jsdelivr.net/gh/happinessbusinessschool/hbs-lp-lideranca-assets@v6/img/logo-volkswagen.webp" width="102" height="37" alt="Volkswagen" loading="lazy" decoding="async"></li>
+        </ul>
+        <ul class="hbs-logos__lista" aria-hidden="true">
+          <li><img src="https://cdn.jsdelivr.net/gh/happinessbusinessschool/hbs-lp-lideranca-assets@v6/img/logo-microsoft.webp" width="136" height="28" alt="" loading="lazy" decoding="async"></li>
+          <li><img src="https://cdn.jsdelivr.net/gh/happinessbusinessschool/hbs-lp-lideranca-assets@v6/img/logo-havi.webp" width="92" height="42" alt="" loading="lazy" decoding="async"></li>
+          <li><img src="https://cdn.jsdelivr.net/gh/happinessbusinessschool/hbs-lp-lideranca-assets@v6/img/logo-aramco.webp" width="116" height="34" alt="" loading="lazy" decoding="async"></li>
+          <li><img src="https://cdn.jsdelivr.net/gh/happinessbusinessschool/hbs-lp-lideranca-assets@v6/img/logo-toyota.webp" width="151" height="25" alt="" loading="lazy" decoding="async"></li>
+          <li><img src="https://cdn.jsdelivr.net/gh/happinessbusinessschool/hbs-lp-lideranca-assets@v6/img/logo-edp.webp" width="102" height="38" alt="" loading="lazy" decoding="async"></li>
+          <li><img src="https://cdn.jsdelivr.net/gh/happinessbusinessschool/hbs-lp-lideranca-assets@v6/img/logo-reids.webp" width="65" height="47" alt="" loading="lazy" decoding="async"></li>
+          <li><img src="https://cdn.jsdelivr.net/gh/happinessbusinessschool/hbs-lp-lideranca-assets@v6/img/logo-deloitte.webp" width="143" height="27" alt="" loading="lazy" decoding="async"></li>
+          <li><img src="https://cdn.jsdelivr.net/gh/happinessbusinessschool/hbs-lp-lideranca-assets@v6/img/logo-kering.webp" width="109" height="36" alt="" loading="lazy" decoding="async"></li>
+          <li><img src="https://cdn.jsdelivr.net/gh/happinessbusinessschool/hbs-lp-lideranca-assets@v6/img/logo-airliquide.webp" width="141" height="27" alt="" loading="lazy" decoding="async"></li>
+          <li><img src="https://cdn.jsdelivr.net/gh/happinessbusinessschool/hbs-lp-lideranca-assets@v6/img/logo-volkswagen.webp" width="102" height="37" alt="" loading="lazy" decoding="async"></li>
+        </ul>
+      </div></div>
+    </div>
+    <div class="hbs-marquee hbs-marquee--inv" role="group" aria-label="Organizações, linha 2" tabindex="0">
+      <div class="hbs-marquee__janela"><div class="hbs-marquee__pista">
+        <ul class="hbs-logos__lista">
+          <li><img src="https://cdn.jsdelivr.net/gh/happinessbusinessschool/hbs-lp-lideranca-assets@v6/img/logo-bpi.webp" width="103" height="38" alt="BPI" loading="lazy" decoding="async"></li>
+          <li><img src="https://cdn.jsdelivr.net/gh/happinessbusinessschool/hbs-lp-lideranca-assets@v6/img/logo-jupiter.webp" width="117" height="32" alt="Jupiter Hotel Group" loading="lazy" decoding="async"></li>
+          <li><img src="https://cdn.jsdelivr.net/gh/happinessbusinessschool/hbs-lp-lideranca-assets@v6/img/logo-cisco.webp" width="91" height="43" alt="Cisco" loading="lazy" decoding="async"></li>
+          <li><img src="https://cdn.jsdelivr.net/gh/happinessbusinessschool/hbs-lp-lideranca-assets@v6/img/logo-burgerking.webp" width="175" height="22" alt="Burger King" loading="lazy" decoding="async"></li>
+          <li><img src="https://cdn.jsdelivr.net/gh/happinessbusinessschool/hbs-lp-lideranca-assets@v6/img/logo-psa.webp" width="150" height="26" alt="PSA Sines" loading="lazy" decoding="async"></li>
+          <li><img src="https://cdn.jsdelivr.net/gh/happinessbusinessschool/hbs-lp-lideranca-assets@v6/img/logo-leroymerlin.webp" width="81" height="47" alt="Leroy Merlin" loading="lazy" decoding="async"></li>
+          <li><img src="https://cdn.jsdelivr.net/gh/happinessbusinessschool/hbs-lp-lideranca-assets@v6/img/logo-generix.webp" width="129" height="29" alt="Generix" loading="lazy" decoding="async"></li>
+          <li><img src="https://cdn.jsdelivr.net/gh/happinessbusinessschool/hbs-lp-lideranca-assets@v6/img/logo-pinecliffs.webp" width="85" height="46" alt="Pine Cliffs" loading="lazy" decoding="async"></li>
+          <li><img src="https://cdn.jsdelivr.net/gh/happinessbusinessschool/hbs-lp-lideranca-assets@v6/img/logo-medinfar.webp" width="138" height="28" alt="Medinfar" loading="lazy" decoding="async"></li>
+          <li><img src="https://cdn.jsdelivr.net/gh/happinessbusinessschool/hbs-lp-lideranca-assets@v6/img/logo-veolia.webp" width="124" height="31" alt="Veolia" loading="lazy" decoding="async"></li>
+        </ul>
+        <ul class="hbs-logos__lista" aria-hidden="true">
+          <li><img src="https://cdn.jsdelivr.net/gh/happinessbusinessschool/hbs-lp-lideranca-assets@v6/img/logo-bpi.webp" width="103" height="38" alt="" loading="lazy" decoding="async"></li>
+          <li><img src="https://cdn.jsdelivr.net/gh/happinessbusinessschool/hbs-lp-lideranca-assets@v6/img/logo-jupiter.webp" width="117" height="32" alt="" loading="lazy" decoding="async"></li>
+          <li><img src="https://cdn.jsdelivr.net/gh/happinessbusinessschool/hbs-lp-lideranca-assets@v6/img/logo-cisco.webp" width="91" height="43" alt="" loading="lazy" decoding="async"></li>
+          <li><img src="https://cdn.jsdelivr.net/gh/happinessbusinessschool/hbs-lp-lideranca-assets@v6/img/logo-burgerking.webp" width="175" height="22" alt="" loading="lazy" decoding="async"></li>
+          <li><img src="https://cdn.jsdelivr.net/gh/happinessbusinessschool/hbs-lp-lideranca-assets@v6/img/logo-psa.webp" width="150" height="26" alt="" loading="lazy" decoding="async"></li>
+          <li><img src="https://cdn.jsdelivr.net/gh/happinessbusinessschool/hbs-lp-lideranca-assets@v6/img/logo-leroymerlin.webp" width="81" height="47" alt="" loading="lazy" decoding="async"></li>
+          <li><img src="https://cdn.jsdelivr.net/gh/happinessbusinessschool/hbs-lp-lideranca-assets@v6/img/logo-generix.webp" width="129" height="29" alt="" loading="lazy" decoding="async"></li>
+          <li><img src="https://cdn.jsdelivr.net/gh/happinessbusinessschool/hbs-lp-lideranca-assets@v6/img/logo-pinecliffs.webp" width="85" height="46" alt="" loading="lazy" decoding="async"></li>
+          <li><img src="https://cdn.jsdelivr.net/gh/happinessbusinessschool/hbs-lp-lideranca-assets@v6/img/logo-medinfar.webp" width="138" height="28" alt="" loading="lazy" decoding="async"></li>
+          <li><img src="https://cdn.jsdelivr.net/gh/happinessbusinessschool/hbs-lp-lideranca-assets@v6/img/logo-veolia.webp" width="124" height="31" alt="" loading="lazy" decoding="async"></li>
+        </ul>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 03 · O QUE TRAVA AS EQUIPAS ===================== -->
+<section class="hbs-sec hbs-escuro" aria-labelledby="hbs-t-trava">
+  <div class="hbs-wrap">
+    <div class="hbs-trava__grid">
+      <div class="hbs-trava__cab">
+        <p class="hbs-eyebrow">O que trava as equipas</p>
+        <h2 class="hbs-h2" id="hbs-t-trava">Quando as chefias passam o dia a apagar fogos, a equipa sente.</h2>
+        <svg class="hbs-trava__graf" data-hbs-graf viewBox="0 0 468 165" width="468" height="165" fill="none" aria-hidden="true">
+          <path class="hbs-traj-linha" pathLength="1" d="M16 15C108 15 121 64 183 78C245 92 313 84 450 84" stroke="#676767"/>
+          <path class="hbs-traj-linha" pathLength="1" d="M16 74C91 74 123 97 183 97C243 97 338 97 450 97" stroke-width="2" stroke="#FFE600"/>
+          <path class="hbs-traj-linha" pathLength="1" d="M16 146C88 146 135 119 183 111C231 103 290 110 450 110" stroke="#676767"/>
+          <circle cx="15" cy="15" r="5" fill="#FFFFFF"/>
+          <circle cx="15" cy="74" r="5" fill="#FFE600"/>
+          <circle cx="15" cy="146" r="5" fill="#FFFFFF"/>
+          <circle class="hbs-traj-foco" cx="452" cy="97" r="12" stroke="#FFE600"/>
+          <circle class="hbs-traj-foco" cx="452" cy="97" r="3" fill="#FFE600"/>
+        </svg>
+      </div>
+      <ul class="hbs-desafios">
+        <li class="hbs-desafio"><h3 class="hbs-h3s">Planear fica sempre para amanhã</h3><p>O dia passa a resolver urgências e as mesmas falhas voltam a acontecer.</p></li>
+        <li class="hbs-desafio"><h3 class="hbs-h3s">Conflitos e pressão mal geridos</h3><p>Conversas difíceis adiadas, tensões que escalam e baixo desempenho que ninguém enfrenta.</p></li>
+        <li class="hbs-desafio"><h3 class="hbs-h3s">Tudo sobe para a chefia</h3><p>As equipas deixam de decidir e a responsabilidade pelos resultados fica num só lugar.</p></li>
+        <li class="hbs-desafio"><h3 class="hbs-h3s">Chefias promovidas sem preparação</h3><p>Bons técnicos que passam a liderar pessoas sem ferramentas para o fazer.</p></li>
+      </ul>
+    </div>
+    <p class="hbs-trava__virada">Uma formação de catálogo raramente muda isto.</p>
+  </div>
+</section>
+
+<!-- ===================== 04 · COMO FUNCIONA ===================== -->
+<section class="hbs-sec" aria-labelledby="hbs-t-como">
+  <div class="hbs-wrap">
+    <div class="hbs-cab">
+      <p class="hbs-eyebrow">Como funciona</p>
+      <h2 class="hbs-h2" id="hbs-t-como">Construído a partir dos desafios reais da organização.</h2>
+    </div>
+    <div class="hbs-bento">
+      <div class="hbs-foto hbs-bento__foto" data-hbs-foto="como-funciona-grupo">
+        <img src="https://cdn.jsdelivr.net/gh/happinessbusinessschool/hbs-lp-lideranca-assets@v6/img/como-funciona-grupo.webp" width="1600" height="1200" alt="Grupo de participantes do percurso Liderança Humana e de Crescimento numa sala de formação" loading="lazy" decoding="async" style="object-position:50% 72%">
+      </div>
+      <article class="hbs-etapa hbs-etapa--1">
+        <p class="hbs-etapa__n" aria-hidden="true">01</p>
+        <h3 class="hbs-h3s"><span class="hbs-sr">01. </span>Diagnóstico e alinhamento</h3>
+        <p>Entrevistas a vários níveis mapeiam desafios, bloqueios e facilitadores da mudança. A organização recebe um relatório de diagnóstico com indicadores de sucesso.</p>
+      </article>
+      <article class="hbs-etapa hbs-etapa--2">
+        <p class="hbs-etapa__n" aria-hidden="true">02</p>
+        <h3 class="hbs-h3s"><span class="hbs-sr">02. </span>Dois percursos, um por nível</h3>
+        <p>Supervisores e chefias intermédias aprendem a liderar com autonomia e responsabilidade. A equipa de topo ganha ferramentas para liderar a transformação cultural e operacional.</p>
+      </article>
+      <article class="hbs-etapa hbs-etapa--3">
+        <p class="hbs-etapa__n" aria-hidden="true">03</p>
+        <h3 class="hbs-h3s"><span class="hbs-sr">03. </span>Implementação de projetos</h3>
+        <p>Cada líder ou equipa sai com um projeto concreto, com responsáveis e KPIs. No fim, a organização recebe o relatório final de formação.</p>
+      </article>
+      <article class="hbs-cadencia">
+        <h3 class="hbs-h3">Sem tirar as chefias da operação.</h3>
+        <dl class="hbs-cadencia__nums">
+          <div><dt>Por sessão</dt><dd>4 horas</dd></div>
+          <div><dt>Entre sessões</dt><dd>15 dias</dd></div>
+          <div><dt>Duração aproximada</dt><dd>5 meses</dd></div>
+        </dl>
+        <p class="hbs-cadencia__nota">Entre sessões, a prática acontece no próprio trabalho.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 05 · DOIS PERCURSOS (abas) · 8 dez 2026: liderança de topo primeiro ===================== -->
+<section class="hbs-sec hbs-cinza" aria-labelledby="hbs-t-percursos">
+  <div class="hbs-wrap">
+    <div class="hbs-cab">
+      <p class="hbs-eyebrow">Dois percursos, uma só direção</p>
+      <h2 class="hbs-h2" id="hbs-t-percursos">Cada nível trabalha aquilo de que realmente precisa.</h2>
+      <p class="hbs-cab__lead">Assim, toda a cadeia de liderança avança em conjunto.</p>
+    </div>
+    <div data-hbs-abas>
+      <div class="hbs-abas" role="tablist" aria-label="Percursos de liderança">
+        <button class="hbs-aba" type="button" role="tab" id="hbs-aba-1" aria-selected="true" aria-controls="hbs-painel-1" tabindex="0">
+          <span class="hbs-aba__txt"><span class="hbs-aba__n">01 / Liderança de topo</span><span class="hbs-aba__titulo">Liderança Transformacional</span></span>
+          <svg aria-hidden="true"><use href="#hbs-i-seta-aba"/></svg>
+        </button>
+        <button class="hbs-aba" type="button" role="tab" id="hbs-aba-2" aria-selected="false" aria-controls="hbs-painel-2" tabindex="-1">
+          <span class="hbs-aba__txt"><span class="hbs-aba__n">02 / Gestão intermédia</span><span class="hbs-aba__titulo">Liderança Humana e de Crescimento</span></span>
+          <svg aria-hidden="true"><use href="#hbs-i-seta-aba"/></svg>
+        </button>
+      </div>
+
+      <div class="hbs-painel" role="tabpanel" id="hbs-painel-1" aria-labelledby="hbs-aba-1" tabindex="0">
+        <div class="hbs-painel__topo">
+          <div class="hbs-painel__intro">
+            <h3 class="hbs-h3">Percurso de liderança de topo</h3>
+            <p class="hbs-painel__desc">Para equipas de liderança que têm de conduzir a mudança cultural e operacional.</p>
+            <ul class="hbs-chips"><li>32 horas</li><li>8 sessões</li><li>Até 15 pessoas</li></ul>
+          </div>
+          <div class="hbs-foto hbs-painel__foto" data-hbs-foto="percurso-lideranca-topo">
+            <img src="https://cdn.jsdelivr.net/gh/happinessbusinessschool/hbs-lp-lideranca-assets@v6/img/percurso-lideranca-topo.webp" width="932" height="523" alt="Sessão do percurso de liderança de topo: dois formadores em frente ao ecrã, com a equipa executiva sentada à mesa em U" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="hbs-painel__mods">
+          <p class="hbs-painel__sub">O que vamos trabalhar</p>
+          <ol class="hbs-mods">
+            <li class="hbs-mod"><div><h4>Transformação organizacional</h4><p>Os dados do diagnóstico, a cultura que a organização tem e a cultura de que precisa, e o novo mundo do trabalho.</p></div></li>
+            <li class="hbs-mod"><div><h4>Liderar a transformação</h4><p>Liderança consciente, inteligência emocional, segurança psicológica, propósito, autonomia e desenvolvimento de pessoas.</p></div></li>
+            <li class="hbs-mod"><div><h4>Planeamento estratégico e mudança</h4><p>De uma cultura de planeamento reativa para uma preventiva, com agilidade e liderança de equipas diversas e multiculturais.</p></div></li>
+            <li class="hbs-mod"><div><h4>Comunicação e conflito</h4><p>Comunicação clara e empática entre departamentos, o conflito como aprendizagem e o baixo desempenho enfrentado a tempo.</p></div></li>
+            <li class="hbs-mod"><div><h4>Uma cultura de sucesso sustentável</h4><p>Análise estratégica por departamento e um plano de transformação personalizado para cada área, com KPIs claros.</p></div></li>
+          </ol>
+        </div>
+        <div class="hbs-painel__cta">
+          <a class="hbs-btn hbs-btn--primario" href="https://calendly.com/happinessbusinessschool?utm_source=site&amp;utm_medium=lp&amp;utm_campaign=programa_lideranca&amp;utm_content=percurso-topo" data-hbs-href="calendly" data-hbs-utm-content="percurso-topo" target="_blank" rel="noopener">Marcar conversa de 30 minutos<span class="hbs-sr"> (abre numa nova janela)</span><span class="hbs-btn__seta" aria-hidden="true"><svg class="hbs-ico"><use href="#hbs-i-arrow"/></svg></span></a>
+        </div>
+      </div>
+
+      <div class="hbs-painel" role="tabpanel" id="hbs-painel-2" aria-labelledby="hbs-aba-2" tabindex="0" hidden>
+        <div class="hbs-painel__topo">
+          <div class="hbs-painel__intro">
+            <h3 class="hbs-h3">Percurso de gestão intermédia</h3>
+            <p class="hbs-painel__desc">Para supervisores e chefias intermédias que precisam de liderar com autonomia e responsabilidade.</p>
+            <ul class="hbs-chips"><li>32 horas</li><li>8 sessões</li><li>Até 15 pessoas</li></ul>
+          </div>
+          <div class="hbs-foto hbs-painel__foto" data-hbs-foto="percurso-gestao-intermedia">
+            <img src="https://cdn.jsdelivr.net/gh/happinessbusinessschool/hbs-lp-lideranca-assets@v6/img/percurso-gestao-intermedia.webp" width="1200" height="678" alt="Sessão do percurso de gestão intermédia: formadora junto ao ecrã a falar para participantes sentados em mesas" loading="lazy" decoding="async" style="object-position:30% 40%">
+          </div>
+        </div>
+        <div class="hbs-painel__mods">
+          <p class="hbs-painel__sub">O que vamos trabalhar</p>
+          <ol class="hbs-mods">
+            <li class="hbs-mod"><div><h4>Liderança consciente</h4><p>O papel do líder numa cultura saudável, segurança psicológica, autoliderança e regulação emocional sob pressão.</p></div></li>
+            <li class="hbs-mod"><div><h4>Motivação e empowerment</h4><p>Propósito em cada função, autonomia para resolver os problemas do dia a dia e vínculos mesmo em equipas com elevada rotatividade.</p></div></li>
+            <li class="hbs-mod"><div><h4>Gestão de pessoas</h4><p>Liderar diferentes perfis, gerir o desempenho com justiça, lidar com o baixo desempenho e liderar a mudança com menos resistência.</p></div></li>
+            <li class="hbs-mod"><div><h4>Comunicação e conflito</h4><p>Comunicação positiva em vez de permissiva, escuta ativa e técnicas de resolução de conflitos aplicadas a casos reais.</p></div></li>
+          </ol>
+        </div>
+        <div class="hbs-painel__cta">
+          <a class="hbs-btn hbs-btn--primario" href="https://calendly.com/happinessbusinessschool?utm_source=site&amp;utm_medium=lp&amp;utm_campaign=programa_lideranca&amp;utm_content=percurso-intermedia" data-hbs-href="calendly" data-hbs-utm-content="percurso-intermedia" target="_blank" rel="noopener">Marcar conversa de 30 minutos<span class="hbs-sr"> (abre numa nova janela)</span><span class="hbs-btn__seta" aria-hidden="true"><svg class="hbs-ico"><use href="#hbs-i-arrow"/></svg></span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 06 · EM RESUMO (manifesto) ===================== -->
+<section class="hbs-manifesto" aria-label="Em resumo">
+  <div class="hbs-wrap">
+    <p data-hbs-manifesto><span>Os líderes não saem da sala só com teoria.</span> <span>Saem com um projeto, com responsáveis e com</span> <strong>KPIs para medir.</strong></p>
+  </div>
+</section>
+
+<!-- ===================== 07 · METODOLOGIA ===================== -->
+<section class="hbs-sec" aria-labelledby="hbs-t-metodo">
+  <div class="hbs-wrap">
+    <div class="hbs-cab">
+      <p class="hbs-eyebrow">Metodologia</p>
+      <h2 class="hbs-h2" id="hbs-t-metodo">Da sala à mudança real.</h2>
+      <p class="hbs-cab__lead">Os líderes cocriam as soluções e levam-nas para o terreno.</p>
+    </div>
+    <div class="hbs-metodo">
+      <article class="hbs-metodo__col">
+        <div class="hbs-foto hbs-metodo__foto" data-hbs-foto="metodo-aprender"><img src="https://cdn.jsdelivr.net/gh/happinessbusinessschool/hbs-lp-lideranca-assets@v6/img/metodo-aprender.webp" width="960" height="774" alt="Líder a desenhar um mapa de soluções em papel, com marcador amarelo" loading="lazy" decoding="async"></div>
+        <h3 class="hbs-h3">Aprender</h3>
+        <ul>
+          <li><h4>Soluções cocriadas</h4><p>Os líderes desenham, em conjunto e em sala, respostas aos desafios identificados no diagnóstico.</p></li>
+          <li><h4>Simulações de conversas</h4><p>Conversas difíceis, feedback individual e reuniões tensas, ensaiados antes de acontecerem.</p></li>
+          <li><h4>Casos da própria organização</h4><p>Os líderes trabalham situações reais do cliente, não exemplos de manual.</p></li>
+          <li><h4>Gamificação</h4><p>Dinâmicas envolventes que ajudam a fixar conceitos complexos.</p></li>
+        </ul>
+      </article>
+      <article class="hbs-metodo__col">
+        <div class="hbs-foto hbs-metodo__foto" data-hbs-foto="metodo-aplicar"><img src="https://cdn.jsdelivr.net/gh/happinessbusinessschool/hbs-lp-lideranca-assets@v6/img/metodo-aplicar.webp" width="960" height="716" alt="Participante a anotar um plano de ação impresso durante uma sessão" loading="lazy" decoding="async"></div>
+        <h3 class="hbs-h3">Aplicar</h3>
+        <ul>
+          <li><h4>Um projeto para implementar</h4><p>Cada líder ou equipa sai com um projeto concreto, com responsáveis e KPIs, pronto a pôr em prática.</p></li>
+          <li><h4>Trabalho entre sessões</h4><p>Prática no dia a dia entre sessões, revista na sessão seguinte.</p></li>
+        </ul>
+      </article>
+      <article class="hbs-metodo__col">
+        <div class="hbs-foto hbs-metodo__foto" data-hbs-foto="metodo-medir"><img src="https://cdn.jsdelivr.net/gh/happinessbusinessschool/hbs-lp-lideranca-assets@v6/img/metodo-medir.webp" width="960" height="716" alt="Mão a assinalar resultados num relatório impresso" loading="lazy" decoding="async"></div>
+        <h3 class="hbs-h3">Medir</h3>
+        <ul>
+          <li><h4>Avaliação de impacto</h4><p>Feedback contínuo ao longo do programa e um relatório final de formação.</p></li>
+          <li><h4>Mentoria opcional</h4><p>Acompanhamento individual para consolidar os novos comportamentos.</p></li>
+        </ul>
+      </article>
+    </div>
+    <div class="hbs-faixa">
+      <div>
+        <h3 class="hbs-faixa__titulo">O primeiro passo é uma conversa.</h3>
+        <p>Contamos como funciona o diagnóstico e como os dois percursos se adaptam à sua organização.</p>
+      </div>
+      <div class="hbs-faixa__acoes">
+        <a class="hbs-btn hbs-btn--primario" href="https://calendly.com/happinessbusinessschool?utm_source=site&amp;utm_medium=lp&amp;utm_campaign=programa_lideranca&amp;utm_content=faixa" data-hbs-href="calendly" data-hbs-utm-content="faixa" target="_blank" rel="noopener">Marcar conversa de 30 minutos<span class="hbs-sr"> (abre numa nova janela)</span><span class="hbs-btn__seta" aria-hidden="true"><svg class="hbs-ico"><use href="#hbs-i-arrow"/></svg></span></a>
+        <a class="hbs-btn hbs-btn--contorno" href="#cotacao" data-hbs-cotacao>Pedir proposta<span class="hbs-btn__seta" aria-hidden="true"><svg class="hbs-ico"><use href="#hbs-i-arrow"/></svg></span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 08 · O QUE MUDA ===================== -->
+<section class="hbs-sec hbs-escuro" aria-labelledby="hbs-t-muda">
+  <div class="hbs-wrap">
+    <div class="hbs-cab">
+      <p class="hbs-eyebrow">O que muda</p>
+      <h2 class="hbs-h2" id="hbs-t-muda">Líderes que planeiam, gerem a pressão e assumem a cultura.</h2>
+    </div>
+    <div class="hbs-muda" data-hbs-acordeao data-hbs-dur="180">
+      <div class="hbs-muda__item">
+        <h3><button class="hbs-muda__btn" type="button" aria-expanded="true" aria-controls="hbs-muda-1" id="hbs-muda-1-btn"><span class="hbs-muda__para">Para a Administração</span><span class="hbs-muda__titulo">Planear com antecedência, em vez de apagar fogos</span><span class="hbs-pm" aria-hidden="true"></span></button></h3>
+        <div class="hbs-muda__painel" id="hbs-muda-1" role="region" aria-labelledby="hbs-muda-1-btn"><p>A equipa de topo sai com um plano de transformação por área, com KPIs que a organização pode medir.</p></div>
+      </div>
+      <div class="hbs-muda__item">
+        <h3><button class="hbs-muda__btn" type="button" aria-expanded="false" aria-controls="hbs-muda-2" id="hbs-muda-2-btn"><span class="hbs-muda__para">Para os Recursos Humanos</span><span class="hbs-muda__titulo">Formação certificada, com impacto que se mostra</span><span class="hbs-pm" aria-hidden="true"></span></button></h3>
+        <div class="hbs-muda__painel" id="hbs-muda-2" role="region" aria-labelledby="hbs-muda-2-btn" hidden><p>Programa certificado pela DGERT, com relatório de diagnóstico, feedback contínuo e relatório final de formação.</p></div>
+      </div>
+      <div class="hbs-muda__item">
+        <h3><button class="hbs-muda__btn" type="button" aria-expanded="false" aria-controls="hbs-muda-3" id="hbs-muda-3-btn"><span class="hbs-muda__para">Para as chefias</span><span class="hbs-muda__titulo">Ferramentas para as conversas difíceis</span><span class="hbs-pm" aria-hidden="true"></span></button></h3>
+        <div class="hbs-muda__painel" id="hbs-muda-3" role="region" aria-labelledby="hbs-muda-3-btn" hidden><p>Gerir conflitos e pressão, dar feedback e lidar com o baixo desempenho, ensaiado em sala antes de acontecer.</p></div>
+      </div>
+      <div class="hbs-muda__item">
+        <h3><button class="hbs-muda__btn" type="button" aria-expanded="false" aria-controls="hbs-muda-4" id="hbs-muda-4-btn"><span class="hbs-muda__para">Para as equipas</span><span class="hbs-muda__titulo">Mais autonomia e responsabilidade</span><span class="hbs-pm" aria-hidden="true"></span></button></h3>
+        <div class="hbs-muda__painel" id="hbs-muda-4" role="region" aria-labelledby="hbs-muda-4-btn" hidden><p>Chefias que dão propósito a cada função e confiam às equipas a resolução dos problemas do dia a dia.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 09 · ENTREGÁVEIS E FICHA TÉCNICA ===================== -->
+<section class="hbs-sec hbs-entreg-sec" aria-labelledby="hbs-t-entreg">
+  <div class="hbs-wrap">
+    <div class="hbs-cab">
+      <p class="hbs-eyebrow">Entregáveis</p>
+      <h2 class="hbs-h2" id="hbs-t-entreg">O que a sua organização recebe.</h2>
+    </div>
+    <p class="hbs-entreg__intro">Cinco entregáveis, do diagnóstico ao certificado</p>
+    <ol class="hbs-entreg">
+      <li class="hbs-ent">
+        <div class="hbs-ent__marca"><span class="hbs-ent__ico"><svg aria-hidden="true"><use href="#hbs-i-doc"/></svg></span><span class="hbs-ent__traj" aria-hidden="true"><i></i><i></i><i></i></span></div>
+        <span class="hbs-ent__n" aria-hidden="true"></span>
+        <h3>Relatório de diagnóstico</h3>
+        <p>Com indicadores de sucesso</p>
+      </li>
+      <li class="hbs-ent">
+        <div class="hbs-ent__marca"><span class="hbs-ent__ico"><svg aria-hidden="true"><use href="#hbs-i-chartup"/></svg></span><span class="hbs-ent__traj" aria-hidden="true"><i></i><i></i><i></i></span></div>
+        <span class="hbs-ent__n" aria-hidden="true"></span>
+        <h3>Plano de transformação por área</h3>
+        <p>Com KPIs (percurso de topo)</p>
+      </li>
+      <li class="hbs-ent">
+        <div class="hbs-ent__marca"><span class="hbs-ent__ico"><svg aria-hidden="true"><use href="#hbs-i-alvo"/></svg></span><span class="hbs-ent__traj" aria-hidden="true"><i></i><i></i><i></i></span></div>
+        <span class="hbs-ent__n" aria-hidden="true"></span>
+        <h3>Projeto de implementação por líder ou equipa</h3>
+        <p>Com responsáveis e KPIs</p>
+      </li>
+      <li class="hbs-ent">
+        <div class="hbs-ent__marca"><span class="hbs-ent__ico"><svg aria-hidden="true"><use href="#hbs-i-memo"/></svg></span><span class="hbs-ent__traj" aria-hidden="true"><i></i><i></i><i></i></span></div>
+        <span class="hbs-ent__n" aria-hidden="true"></span>
+        <h3>Relatório final de formação</h3>
+      </li>
+      <li class="hbs-ent hbs-ent--fim">
+        <div class="hbs-ent__marca"><span class="hbs-ent__ico"><svg aria-hidden="true"><use href="#hbs-i-badge-check"/></svg></span></div>
+        <span class="hbs-ent__n" aria-hidden="true"></span>
+        <h3>Certificado DGERT</h3>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ===================== 10 · TESTEMUNHOS ===================== -->
+<section class="hbs-sec" aria-labelledby="hbs-t-test" style="padding-top:clamp(40px,3vw + 24px,72px)">
+  <div class="hbs-wrap">
+    <div class="hbs-cab">
+      <p class="hbs-eyebrow">Testemunhos</p>
+      <h2 class="hbs-h2" id="hbs-t-test" style="max-width:760px">Líderes que já trabalharam com a HBS.</h2>
+    </div>
+    <div class="hbs-vcar__ctrl">
+      <button class="hbs-vcar__seta" type="button" data-hbs-vcar-ant aria-label="Vídeo anterior" aria-controls="hbs-vcar-pista"><svg aria-hidden="true"><use href="#hbs-i-angle-right"/></svg></button>
+      <button class="hbs-vcar__seta" type="button" data-hbs-vcar-seg aria-label="Vídeo seguinte" aria-controls="hbs-vcar-pista"><svg aria-hidden="true"><use href="#hbs-i-angle-right"/></svg></button>
+    </div>
+  </div>
+  <!-- Carrossel de testemunhos em vídeo: um ao centro e um pedaço dos outros dos lados. Para acrescentar um vídeo, duplicar um <li class="hbs-vcard">. -->
+  <div class="hbs-vcar" data-hbs-vcar>
+    <ul class="hbs-vcar__pista" id="hbs-vcar-pista" aria-label="Testemunhos em vídeo">
+      <li class="hbs-vcard">
+        <div class="hbs-vcard__media">
+          <img src="https://cdn.jsdelivr.net/gh/happinessbusinessschool/hbs-lp-lideranca-assets@v6/img/depoimento-helder.webp" width="1120" height="630" alt="" loading="lazy" decoding="async">
+          <button class="hbs-assistir" type="button" data-hbs-vplay="https://cdn.jsdelivr.net/gh/happinessbusinessschool/hbs-lp-lideranca-assets@v6/video/depoimento-helder.mp4" aria-label="Assistir ao testemunho de Helder Gonçalves, Reid's Palace"><svg aria-hidden="true"><use href="#hbs-i-play-vidro"/></svg>Assistir</button>
+        </div>
+        <div class="hbs-vcard__txt">
+          <blockquote><p>“Foi um passo muito grande a nível emocional e a nível também das minhas competências, ajudou imenso.”</p></blockquote>
+          <p class="hbs-vcard__nome">Helder Gonçalves</p>
+          <p class="hbs-vcard__cargo">Manager Piscina, Reid's Palace</p>
+        </div>
+      </li>
+      <li class="hbs-vcard" data-hbs-vcar-inicio>
+        <div class="hbs-vcard__media">
+          <img src="https://cdn.jsdelivr.net/gh/happinessbusinessschool/hbs-lp-lideranca-assets@v6/img/depoimento-rita-val.webp" width="1120" height="630" alt="" loading="lazy" decoding="async">
+          <button class="hbs-assistir" type="button" data-hbs-vplay="https://cdn.jsdelivr.net/gh/happinessbusinessschool/hbs-lp-lideranca-assets@v6/video/depoimento-rita-val.mp4" aria-label="Assistir ao testemunho de Rita Val, Reid's Palace"><svg aria-hidden="true"><use href="#hbs-i-play-vidro"/></svg>Assistir</button>
+        </div>
+        <div class="hbs-vcard__txt">
+          <blockquote><p>“É um programa bastante evolutivo e que realmente pode ajudar as empresas em várias áreas.”</p></blockquote>
+          <p class="hbs-vcard__nome">Rita Val</p>
+          <p class="hbs-vcard__cargo">Diretora BeC, Reid's Palace</p>
+        </div>
+      </li>
+      <li class="hbs-vcard">
+        <div class="hbs-vcard__media">
+          <img src="https://cdn.jsdelivr.net/gh/happinessbusinessschool/hbs-lp-lideranca-assets@v6/img/depoimento-ricardino.webp" width="1120" height="630" alt="" loading="lazy" decoding="async">
+          <button class="hbs-assistir" type="button" data-hbs-vplay="https://cdn.jsdelivr.net/gh/happinessbusinessschool/hbs-lp-lideranca-assets@v6/video/depoimento-ricardino.mp4" aria-label="Assistir ao testemunho de Ricardino Gomes, Reid's Palace"><svg aria-hidden="true"><use href="#hbs-i-play-vidro"/></svg>Assistir</button>
+        </div>
+        <div class="hbs-vcard__txt">
+          <blockquote><p>“Foi uma mais-valia em termos profissionais e pessoais. A importância de saber delegar, ouvir, falar e ser ouvido.”</p></blockquote>
+          <p class="hbs-vcard__nome">Ricardino Gomes</p>
+          <p class="hbs-vcard__cargo">Executive Sous Chef, Reid's Palace</p>
+        </div>
+      </li>
+      <li class="hbs-vcard">
+        <div class="hbs-vcard__media">
+          <img src="https://cdn.jsdelivr.net/gh/happinessbusinessschool/hbs-lp-lideranca-assets@v6/img/depoimento-sara-camoes.webp" width="1120" height="630" alt="" loading="lazy" decoding="async">
+          <button class="hbs-assistir" type="button" data-hbs-vplay="https://cdn.jsdelivr.net/gh/happinessbusinessschool/hbs-lp-lideranca-assets@v6/video/depoimento-sara-camoes.mp4" aria-label="Assistir ao testemunho de Sara Camões, Reid's Palace"><svg aria-hidden="true"><use href="#hbs-i-play-vidro"/></svg>Assistir</button>
+        </div>
+        <div class="hbs-vcard__txt">
+          <blockquote><p>“O que eu tiro desta formação como pessoa, para a minha equipa e também para o pessoal, é deixar de olhar só para o meu umbigo e olhar para o outro.”</p></blockquote>
+          <p class="hbs-vcard__nome">Sara Camões</p>
+          <p class="hbs-vcard__cargo">Guest Experience Assistant Manager, Reid's Palace</p>
+        </div>
+      </li>
+    </ul>
+  </div>
+  <div class="hbs-wrap">
+    <figure class="hbs-dest">
+      <div class="hbs-dest__cit">
+        <p class="hbs-dest__frase">“Este programa marcou o início de uma nova etapa de liderança na PSA Sines.”</p>
+        <figcaption class="hbs-pessoa">
+          <img src="https://cdn.jsdelivr.net/gh/happinessbusinessschool/hbs-lp-lideranca-assets@v6/img/testemunho-carla-niza.webp" width="56" height="56" alt="Carla Niza" loading="lazy" decoding="async">
+          <span><span class="hbs-pessoa__nome" style="display:block">Carla Niza</span><span class="hbs-pessoa__cargo" style="display:block">Diretora de Recursos Humanos, PSA Sines</span></span>
+        </figcaption>
+      </div>
+      <blockquote class="hbs-dest__corpo"><p>“Fiquei verdadeiramente surpreendida com a abertura, o envolvimento e a recetividade que surgiram ao longo do programa. Foi criado um espaço seguro e colaborativo, que permitiu conversas honestas e construtivas entre líderes, algo que nem sempre é fácil de conseguir. O mais impressionante foi perceber que, apenas uma semana depois, já se sentiam mudanças reais: não só na forma de pensar, mas também na forma como as perspetivas passaram a ser partilhadas, de modo mais claro, estruturado e orientado para soluções.”</p></blockquote>
+    </figure>
+    <ul class="hbs-tests">
+      <li class="hbs-test">
+        <span class="hbs-test__aspas" aria-hidden="true">“</span>
+        <blockquote><p class="hbs-clamp" id="hbs-test-1">Sempre que penso em formação e mentoria para líderes, a Happiness Business School é a minha primeira escolha. A vossa abordagem é perspicaz e está profundamente ligada aos desafios reais que os líderes enfrentam hoje. O impacto que criam é notável.</p></blockquote>
+        <button class="hbs-link hbs-lermais" type="button" aria-expanded="false" aria-controls="hbs-test-1" hidden>Ler mais<svg class="hbs-ico" aria-hidden="true"><use href="#hbs-i-angle-right"/></svg></button>
+        <footer class="hbs-pessoa"><span class="hbs-pessoa__ini" aria-hidden="true">FM</span><span><span class="hbs-pessoa__nome" style="display:block">Filipa Montalvão</span><span class="hbs-pessoa__cargo" style="display:block">Partner, White Way, Wy Group</span></span></footer>
+      </li>
+      <li class="hbs-test">
+        <span class="hbs-test__aspas" aria-hidden="true">“</span>
+        <blockquote><p class="hbs-clamp" id="hbs-test-2">A forma clara, inspiradora e prática como os conteúdos foram transmitidos tornou cada momento valioso. Estou confiante de que as ferramentas, as ideias e as reflexões partilhadas vão ter um impacto muito positivo na nossa equipa, tanto na colaboração e no alinhamento como na liderança.<br><br>Saio deste programa mais consciente, motivada e com novas perspetivas para aplicar no trabalho do dia a dia.</p></blockquote>
+        <button class="hbs-link hbs-lermais" type="button" aria-expanded="false" aria-controls="hbs-test-2" hidden>Ler mais<svg class="hbs-ico" aria-hidden="true"><use href="#hbs-i-angle-right"/></svg></button>
+        <footer class="hbs-pessoa"><span class="hbs-pessoa__ini" aria-hidden="true">FC</span><span><span class="hbs-pessoa__nome" style="display:block">Fátima Godinho Carvalho</span><span class="hbs-pessoa__cargo" style="display:block">Diretora Executiva, LEF, ANF</span></span></footer>
+      </li>
+      <li class="hbs-test">
+        <span class="hbs-test__aspas" aria-hidden="true">“</span>
+        <blockquote><p class="hbs-clamp" id="hbs-test-3">Agradeço a sua excelente contribuição na nossa reunião de liderança. A forma como apresentou conceitos complexos, de maneira tão clara e envolvente, reflete, de facto, a sua vasta experiência e conhecimento.<br><br>O uso da gamificação foi particularmente impactante. Parabéns!</p></blockquote>
+        <button class="hbs-link hbs-lermais" type="button" aria-expanded="false" aria-controls="hbs-test-3" hidden>Ler mais<svg class="hbs-ico" aria-hidden="true"><use href="#hbs-i-angle-right"/></svg></button>
+        <footer class="hbs-pessoa"><img src="https://cdn.jsdelivr.net/gh/happinessbusinessschool/hbs-lp-lideranca-assets@v6/img/testemunho-jorge-armindo.webp" width="56" height="56" alt="Jorge Armindo" loading="lazy" decoding="async"><span><span class="hbs-pessoa__nome" style="display:block">Jorge Armindo</span><span class="hbs-pessoa__cargo" style="display:block">Board Member, Sodecia</span></span></footer>
+      </li>
+      <li class="hbs-test">
+        <span class="hbs-test__aspas" aria-hidden="true">“</span>
+        <blockquote><p class="hbs-clamp" id="hbs-test-4">A forma como conduziu os temas, a sua autenticidade, a sua compreensão do nosso contexto, o espaço que nos proporcionou para partilhar ideias e a maneira como transformou estas sessões num ambiente de desenvolvimento, ao mesmo tempo valioso e genuinamente confortável.<br><br>Reforçámos aprendizagens essenciais sobre liderança: que liderar é, acima de tudo, servir; que o exemplo tem mais peso do que as palavras; que procuramos construir uma cultura de contribuição, em vez de comando, na qual o <em>feedback</em> tem o seu lugar, mas o <em>feedforward</em> aponta o caminho; e, sobretudo, que equipas fortes são formadas por líderes que sabem equilibrar desafio com empatia, orientação com escuta, e resultados com propósito.<br><br>Obrigado por tudo. A equipa não se vai esquecer de si. Até à próxima missão.</p></blockquote>
+        <button class="hbs-link hbs-lermais" type="button" aria-expanded="false" aria-controls="hbs-test-4" hidden>Ler mais<svg class="hbs-ico" aria-hidden="true"><use href="#hbs-i-angle-right"/></svg></button>
+        <footer class="hbs-pessoa"><img src="https://cdn.jsdelivr.net/gh/happinessbusinessschool/hbs-lp-lideranca-assets@v6/img/testemunho-jupiter.webp" width="56" height="56" alt="Jupiter Hotel Group" loading="lazy" decoding="async"><span><span class="hbs-pessoa__nome" style="display:block">Jupiter Hotel Group</span><span class="hbs-pessoa__cargo" style="display:block">Corporate Board</span></span></footer>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===================== 11 · PERGUNTAS FREQUENTES ===================== -->
+<!-- ⚠ PENDENTE: respostas em rascunho, escritas só com factos que já estão na página. Validar com a HBS. -->
+<section class="hbs-sec hbs-faq-sec" aria-labelledby="hbs-t-faq">
+  <div class="hbs-wrap">
+    <div class="hbs-faq-grid">
+      <div class="hbs-faq-cab">
+        <div class="hbs-cab">
+          <p class="hbs-eyebrow">Perguntas frequentes</p>
+          <h2 class="hbs-h2" id="hbs-t-faq">Antes de decidir.</h2>
+        </div>
+        <p>Não encontra a resposta? Escreva para <a href="mailto:hi@happinessbusinessschool.com">hi@happinessbusinessschool.com</a></p>
+      </div>
+      <div class="hbs-faq" data-hbs-acordeao>
+        <div class="hbs-faq__item">
+          <h3><button class="hbs-faq__btn" type="button" aria-expanded="false" aria-controls="hbs-faq-1" id="hbs-faq-1-btn"><span>Em que é diferente de uma formação de liderança de catálogo?</span><span class="hbs-pm" aria-hidden="true"></span></button></h3>
+          <div class="hbs-faq__painel" id="hbs-faq-1" role="region" aria-labelledby="hbs-faq-1-btn" hidden><p>Não parte de um catálogo genérico. Começa com um diagnóstico, com entrevistas a vários níveis, e as sessões trabalham os desafios reais da sua organização. Cada líder ou equipa sai com um projeto concreto para implementar, com responsáveis e KPIs.</p></div>
+        </div>
+        <div class="hbs-faq__item">
+          <h3><button class="hbs-faq__btn" type="button" aria-expanded="false" aria-controls="hbs-faq-2" id="hbs-faq-2-btn"><span>As chefias têm de sair da operação?</span><span class="hbs-pm" aria-hidden="true"></span></button></h3>
+          <div class="hbs-faq__painel" id="hbs-faq-2" role="region" aria-labelledby="hbs-faq-2-btn" hidden><p>Não. As sessões são de 4 horas, a cada 15 dias, durante cerca de 5 meses. Entre sessões, a prática acontece no próprio trabalho.</p></div>
+        </div>
+        <div class="hbs-faq__item">
+          <h3><button class="hbs-faq__btn" type="button" aria-expanded="false" aria-controls="hbs-faq-3" id="hbs-faq-3-btn"><span>Quantas pessoas participam em cada grupo?</span><span class="hbs-pm" aria-hidden="true"></span></button></h3>
+          <div class="hbs-faq__painel" id="hbs-faq-3" role="region" aria-labelledby="hbs-faq-3-btn" hidden><p>Até 15 pessoas por grupo.</p></div>
+        </div>
+        <div class="hbs-faq__item">
+          <h3><button class="hbs-faq__btn" type="button" aria-expanded="false" aria-controls="hbs-faq-4" id="hbs-faq-4-btn"><span>Podemos fazer só um dos percursos?</span><span class="hbs-pm" aria-hidden="true"></span></button></h3>
+          <div class="hbs-faq__painel" id="hbs-faq-4" role="region" aria-labelledby="hbs-faq-4-btn" hidden><p>Sim. Há dois percursos, um por nível: Liderança Transformacional (liderança de topo) e Liderança Humana e de Crescimento (gestão intermédia). Eles podem ser contratados separadamente.</p></div>
+        </div>
+        <div class="hbs-faq__item">
+          <h3><button class="hbs-faq__btn" type="button" aria-expanded="false" aria-controls="hbs-faq-5" id="hbs-faq-5-btn"><span>Onde decorrem as sessões?</span><span class="hbs-pm" aria-hidden="true"></span></button></h3>
+          <div class="hbs-faq__painel" id="hbs-faq-5" role="region" aria-labelledby="hbs-faq-5-btn" hidden><p>Privilegiamos o formato presencial, por proporcionar uma experiência mais envolvente e potenciar a aprendizagem dos participantes. As sessões podem decorrer nas instalações da sua organização ou noutro espaço à sua escolha, cuja disponibilização é da responsabilidade da entidade contratante.</p><p>Existe também a possibilidade de realizar as sessões em formato online, de acordo com as necessidades da sua organização.</p></div>
+        </div>
+        <div class="hbs-faq__item">
+          <h3><button class="hbs-faq__btn" type="button" aria-expanded="false" aria-controls="hbs-faq-6" id="hbs-faq-6-btn"><span>Como se mede o impacto do programa?</span><span class="hbs-pm" aria-hidden="true"></span></button></h3>
+          <div class="hbs-faq__painel" id="hbs-faq-6" role="region" aria-labelledby="hbs-faq-6-btn" hidden><p>O diagnóstico inicial dá origem a um relatório com indicadores de sucesso. Ao longo do programa há feedback contínuo e, no fim, a organização recebe o relatório final de formação. Cada projeto de implementação tem responsáveis e KPIs; no percurso de topo, o plano de transformação por área também tem KPIs.</p></div>
+        </div>
+        <div class="hbs-faq__item">
+          <h3><button class="hbs-faq__btn" type="button" aria-expanded="false" aria-controls="hbs-faq-7" id="hbs-faq-7-btn"><span>A formação é certificada?</span><span class="hbs-pm" aria-hidden="true"></span></button></h3>
+          <div class="hbs-faq__painel" id="hbs-faq-7" role="region" aria-labelledby="hbs-faq-7-btn" hidden><p>Sim. O programa é certificado pela DGERT e a organização recebe o certificado DGERT.</p></div>
+        </div>
+        <div class="hbs-faq__item">
+          <h3><button class="hbs-faq__btn" type="button" aria-expanded="false" aria-controls="hbs-faq-8" id="hbs-faq-8-btn"><span>A mentoria está incluída?</span><span class="hbs-pm" aria-hidden="true"></span></button></h3>
+          <div class="hbs-faq__painel" id="hbs-faq-8" role="region" aria-labelledby="hbs-faq-8-btn" hidden><p>A mentoria é opcional: um acompanhamento individual para consolidar os novos comportamentos.</p></div>
+        </div>
+        <div class="hbs-faq__item">
+          <h3><button class="hbs-faq__btn" type="button" aria-expanded="false" aria-controls="hbs-faq-9" id="hbs-faq-9-btn"><span>Quanto custa?</span><span class="hbs-pm" aria-hidden="true"></span></button></h3>
+          <div class="hbs-faq__painel" id="hbs-faq-9" role="region" aria-labelledby="hbs-faq-9-btn" hidden><p>Peça uma cotação no formulário no fim desta página ou marque uma conversa de 30 minutos com a equipa HBS.</p></div>
+        </div>
+        <div class="hbs-faq__item">
+          <h3><button class="hbs-faq__btn" type="button" aria-expanded="false" aria-controls="hbs-faq-10" id="hbs-faq-10-btn"><span>E se quisermos ir além da liderança?</span><span class="hbs-pm" aria-hidden="true"></span></button></h3>
+          <div class="hbs-faq__painel" id="hbs-faq-10" role="region" aria-labelledby="hbs-faq-10-btn" hidden><p>Recomendamos o Programa de Transformação Organizacional ALIGN, o nosso percurso mais abrangente. Partimos de um diagnóstico da sua organização, desenvolvemos as competências das lideranças de topo e intermédias e acompanhamos a implementação das mudanças, promovendo o alinhamento entre pessoas, cultura e operação, para que a transformação se torne parte do dia a dia da organização.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+</div>
+<script>
+/* HBS · LP Liderança · testemunhos em cartão: "Ler mais" só aparece se o texto estiver cortado (igual à certificação) */
+(function () {
+  'use strict';
+  var preparar = function () {
+    Array.prototype.forEach.call(document.querySelectorAll('#hbs-lp .hbs-lermais'), function (btn) {
+      var alvo = document.getElementById(btn.getAttribute('aria-controls'));
+      if (!alvo) return;
+      if (!btn.dataset.hbsPronto) {
+        btn.dataset.hbsPronto = '1';
+        btn.addEventListener('click', function () {
+          var aberto = btn.getAttribute('aria-expanded') === 'true';
+          btn.setAttribute('aria-expanded', String(!aberto));
+          alvo.classList.toggle('is-completo', !aberto);
+          btn.firstChild.nodeValue = aberto ? 'Ler mais' : 'Ler menos';
+        });
+      }
+      if (alvo.offsetParent === null || btn.getAttribute('aria-expanded') === 'true') return;
+      btn.hidden = alvo.scrollHeight <= alvo.clientHeight + 2;
+    });
+  };
+  preparar();
+  window.addEventListener('load', preparar);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(preparar);
+  var t = null;
+  window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(preparar, 150); });
+})();
+</script>
+<script>
+/* HBS · LP Liderança · carrossel de testemunhos em vídeo: setas, cartão ativo ao centro e vídeo a tocar dentro do cartão */
+(function () {
+  'use strict';
+  var car = document.querySelector('#hbs-lp [data-hbs-vcar]');
+  if (!car) return;
+  var pista = car.querySelector('.hbs-vcar__pista');
+  var cards = Array.prototype.slice.call(pista.children);
+  var ant = document.querySelector('#hbs-lp [data-hbs-vcar-ant]');
+  var seg = document.querySelector('#hbs-lp [data-hbs-vcar-seg]');
+  var atual = 0;
+  var marcar = function () {
+    var meio = pista.getBoundingClientRect().left + pista.clientWidth / 2, melhor = 0, dist = Infinity;
+    cards.forEach(function (c, i) { var r = c.getBoundingClientRect(); var d = Math.abs(r.left + r.width / 2 - meio); if (d < dist) { dist = d; melhor = i; } });
+    atual = melhor;
+    cards.forEach(function (c, i) { c.classList.toggle('is-ativo', i === atual); });
+    if (ant) ant.disabled = atual === 0;
+    if (seg) seg.disabled = atual === cards.length - 1;
+  };
+  var ir = function (i) {
+    i = Math.max(0, Math.min(cards.length - 1, i));
+    var c = cards[i];
+    pista.scrollTo({ left: c.offsetLeft - (pista.clientWidth - c.offsetWidth) / 2, behavior: 'smooth' });
+  };
+  if (ant) ant.addEventListener('click', function () { ir(atual - 1); });
+  if (seg) seg.addEventListener('click', function () { ir(atual + 1); });
+  var t = null;
+  pista.addEventListener('scroll', function () { cancelAnimationFrame(t); t = requestAnimationFrame(marcar); }, { passive: true });
+  window.addEventListener('resize', marcar);
+  /* clicar num cartão lateral centra-o */
+  cards.forEach(function (c, i) { c.addEventListener('click', function (e) { if (i !== atual && !e.target.closest('video')) { e.preventDefault(); ir(i); } }, true); });
+  /* começa no cartão marcado com data-hbs-vcar-inicio (fica um cartão de cada lado) */
+  var ini = cards.filter(function (c) { return c.hasAttribute('data-hbs-vcar-inicio'); })[0];
+  if (ini) { pista.style.scrollBehavior = 'auto'; pista.scrollLeft = ini.offsetLeft - (pista.clientWidth - ini.offsetWidth) / 2; pista.style.scrollBehavior = ''; }
+  marcar(); car.classList.add('is-pronto');
+  /* vídeo a tocar dentro do cartão (sem sair da página) */
+  Array.prototype.forEach.call(car.querySelectorAll('[data-hbs-vplay]'), function (btn) {
+    btn.addEventListener('click', function () {
+      var media = btn.parentNode, v = document.createElement('video');
+      v.src = btn.getAttribute('data-hbs-vplay'); v.controls = true; v.autoplay = true; v.playsInline = true; v.preload = 'auto';
+      v.setAttribute('aria-label', btn.getAttribute('aria-label') || 'Vídeo');
+      media.appendChild(v); btn.hidden = true;
+      var p = v.play(); if (p && p.catch) p.catch(function () {});
+      v.focus();
+    });
+  });
+})();
+</script>

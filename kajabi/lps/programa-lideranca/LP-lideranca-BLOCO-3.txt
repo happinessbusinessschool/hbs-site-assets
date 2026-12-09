@@ -1,0 +1,96 @@
+<div class="hbs-lp hbs-bloco" id="hbs-cot-form" data-hbs-privacidade="https://www.happinessbusinessschool.com/privacypolicy" hidden></div>
+<script>
+/* HBS · LP Liderança · ajustes ao formulário NATIVO do Kajabi "[B2B] Get a quote" (form id 2149013734).
+   O formulário é do Kajabi (tokens + reCAPTCHA): aqui só se mudam textos visíveis, labels e mensagens.
+   Os "value" das opções ficam em inglês (alimentam o CRM). Os campos UTM não são tocados. */
+(function () {
+  'use strict';
+  var form = document.querySelector('form[action*="/forms/2149013734/"]');
+  if (!form) return;
+  var campos = {
+    'form_submission[name]': { label: 'Nome *', ph: 'O seu nome', auto: 'name', req: 'Indique o seu nome.' },
+    'form_submission[email]': { label: 'Email *', ph: 'nome@empresa.pt', auto: 'email', req: 'Indique o seu email.', tipo: 'Indique um email válido, por exemplo nome@empresa.pt.' },
+    'form_submission[phone_number]': { label: 'Telefone (com indicativo)', ph: '+351 …', auto: 'tel', req: 'Indique o seu número de telefone.', erro: 'Escreva o número com o indicativo, a começar por + (por exemplo +351912345678).' },
+    'form_submission[custom_6]': { label: 'Empresa *', ph: 'Nome da empresa', auto: 'organization', req: 'Indique o nome da empresa.' },
+    'form_submission[custom_26]': { label: 'Número de colaboradores *', vazio: 'Selecione um escalão', req: 'Selecione o número de colaboradores.' },
+    'form_submission[custom_27]': { label: 'Programa de interesse *', vazio: 'Selecione um programa', req: 'Selecione o programa de interesse.', pre: 'Leadership Program', oculto: true },
+    'form_submission[custom_28]': { label: 'Desafio atual', ph: 'Descreva brevemente o desafio da sua organização' }
+  };
+  /* nomes dos programas em pt-PT (os mesmos do campo em português do Kajabi); o "value" fica em inglês para o CRM */
+  var NOMES = {
+    'Leadership Program': 'Programa de Liderança',
+    'Workplace Transformation': 'Transformação do Local de Trabalho',
+    'Keynote Speeches & Workshops': 'Palestras e Workshops',
+    'Team Building': 'Team Building',
+    'Executive Mentorship': 'Mentoria Executiva',
+    'The Second Chapter': 'The Second Chapter',
+    'Implementation of Portuguese Standard 4590': 'Implementação da Norma Portuguesa 4590',
+    "Don't know yet": 'Ainda não sei'
+  };
+  Object.keys(campos).forEach(function (nome) {
+    var c = campos[nome];
+    var el = form.querySelector('[name="' + nome + '"]');
+    if (!el) return;
+    if (!el.id) el.id = 'hbs-kjb-' + nome.replace(/\W+/g, '-');
+    if (!form.querySelector('label[for="' + el.id + '"]')) {
+      var label = document.createElement('label');
+      label.className = 'hbs-kjb-label';
+      label.setAttribute('for', el.id);
+      label.textContent = c.label;
+      var antes = (el.closest && el.closest('.iti')) || el;
+      antes.parentNode.insertBefore(label, antes);
+    }
+    if (c.ph !== undefined) el.setAttribute('placeholder', c.ph);
+    if (c.auto) el.setAttribute('autocomplete', c.auto);
+    if (c.auto === 'tel') el.setAttribute('inputmode', 'tel');
+    if (c.req) el.setAttribute('data-parsley-required-message', c.req);
+    if (c.tipo) el.setAttribute('data-parsley-type-message', c.tipo);
+    if (c.erro) el.setAttribute('data-parsley-error-message', c.erro);
+    if (el.tagName === 'SELECT') {
+      Array.prototype.forEach.call(el.options, function (o) {
+        if (!o.value) o.textContent = c.vazio || o.textContent;
+        else if (NOMES[o.value]) o.textContent = NOMES[o.value];
+      });
+      if (c.pre && !el.value) {
+        for (var i = 0; i < el.options.length; i++) if (el.options[i].value === c.pre) { el.selectedIndex = i; break; }
+      }
+      var marcar = function () { el.classList.toggle('hbs-vazio', !el.value); };
+      el.addEventListener('change', marcar); marcar();
+    }
+    /* campo escondido (o programa já vem pré-selecionado e segue para o CRM) */
+    if (c.oculto) { var g = el.closest('.form-group') || el.parentNode; g.style.display = 'none'; g.setAttribute('aria-hidden', 'true'); }
+  });
+  try { if (window.jQuery && window.jQuery(form).parsley) window.jQuery(form).parsley().refresh(); } catch (e) {}
+
+  /* Erros acessíveis: o Parsley só muda classes; aqui ligam-se aria-invalid e aria-describedby à mensagem */
+  var sincronizar = function () {
+    Object.keys(campos).forEach(function (nome) {
+      var el = form.querySelector('[name="' + nome + '"]');
+      if (!el) return;
+      var erro = el.classList.contains('parsley-error');
+      if (erro) { if (el.getAttribute('aria-invalid') !== 'true') el.setAttribute('aria-invalid', 'true'); }
+      else if (el.hasAttribute('aria-invalid')) el.removeAttribute('aria-invalid');
+      var grupo = el.closest('.form-group') || el.parentNode;
+      var lista = grupo.querySelector('.parsley-errors-list');
+      if (erro && lista && lista.textContent.trim()) {
+        if (!lista.id) lista.id = el.id + '-erro';
+        if (el.getAttribute('aria-describedby') !== lista.id) el.setAttribute('aria-describedby', lista.id);
+      } else if (!erro && el.hasAttribute('aria-describedby')) el.removeAttribute('aria-describedby');
+    });
+  };
+  if ('MutationObserver' in window) new MutationObserver(sincronizar).observe(form, { subtree: true, childList: true, attributes: true, attributeFilter: ['class'] });
+
+  var btn = form.querySelector('button[type="submit"], .form-btn');
+  if (btn) btn.textContent = 'Pedir proposta';
+
+  /* Nota de privacidade por baixo do botão */
+  if (!form.parentNode.querySelector('.hbs-kjb-nota')) {
+    var cfg = document.getElementById('hbs-cot-form');
+    var url = (cfg && cfg.getAttribute('data-hbs-privacidade')) || '#';
+    var nota = document.createElement('p');
+    nota.className = 'hbs-kjb-nota';
+    nota.innerHTML = 'Usamos os seus dados para preparar a proposta e entrar em contacto consigo. Consulte a nossa <a href="' + url + '">Política de privacidade</a>.';
+    form.appendChild(nota);
+  }
+})();
+</script>
