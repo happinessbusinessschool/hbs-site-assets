@@ -1,4 +1,4 @@
-<!-- HBS · carregador do Insights (blog-artigo) · chave LIGADA (?novo) · https://cdn.jsdelivr.net/gh/happinessbusinessschool/hbs-site-assets@v11 -->
+<!-- HBS · carregador do Insights (blog-artigo) · chave LIGADA (?novo) · https://cdn.jsdelivr.net/gh/happinessbusinessschool/hbs-site-assets@v12 -->
 <style>html.hbs-novo [id^="section-"]{visibility:hidden}</style>
 <script>(function(){
 var CHAVE=true,q=location.search;
@@ -6,7 +6,7 @@ try{if(/[?&]novo(=|&|$)/.test(q))sessionStorage.hbsNovo='1';if(/[?&]antigo(=|&|$
 var on=!CHAVE;try{on=on||sessionStorage.hbsNovo==='1';}catch(e){}
 if(!on)return;var H=document.documentElement;H.classList.add('hbs-novo');
 document.write("<div class=\"hbs-kajabi-form\" inert aria-hidden=\"true\" style=\"position:absolute;left:-10000px;top:0;width:1px;height:1px;overflow:hidden\"><script src=\"/forms/2147582883/embed.js\"><\/script></div>");
-fetch('https://cdn.jsdelivr.net/gh/happinessbusinessschool/hbs-site-assets@v11/kajabi/blog-artigo.html').then(function(r){if(!r.ok)throw r.status;return r.text();}).then(function(t){
+fetch('https://cdn.jsdelivr.net/gh/happinessbusinessschool/hbs-site-assets@v12/kajabi/blog-artigo.html').then(function(r){if(!r.ok)throw r.status;return r.text();}).then(function(t){
 var w=document.createElement('div');w.innerHTML=t;
 [].slice.call(w.childNodes).forEach(function(n){if(n.nodeName==='SCRIPT'){var s=document.createElement('script');[].forEach.call(n.attributes,function(a){s.setAttribute(a.name,a.value);});s.textContent=n.textContent;document.body.appendChild(s);}else document.body.appendChild(n);});
 }).catch(function(){H.classList.remove('hbs-novo');});
