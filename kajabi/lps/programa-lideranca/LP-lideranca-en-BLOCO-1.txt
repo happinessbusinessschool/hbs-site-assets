@@ -371,6 +371,8 @@
    12 · CONVERSA COM A HBS (texto; o formulário é o bloco Form nativo do Kajabi)
    ===================================================================== */
 .hbs-lp.hbs-lp.hbs-lp .hbs-fecho{display:flex;flex-direction:column;align-items:flex-start;gap:21px;color:var(--hbs-preto)}
+/* Telemóvel: a coluna do Kajabi não tem margem; o texto alinha com os campos do formulário por baixo (30 px), 9 dez 2026. */
+@media (max-width:767.98px){.hbs-lp.hbs-lp.hbs-lp .hbs-fecho{padding-inline:30px}}
 .hbs-lp.hbs-lp.hbs-lp .hbs-fecho h2{font-size:var(--hbs-t-display);line-height:1.04;letter-spacing:-.03em;max-width:670px;text-wrap:balance}
 .hbs-lp.hbs-lp.hbs-lp .hbs-fecho p:not(.hbs-eyebrow){font-size:var(--hbs-t-corpo-l);line-height:1.5;max-width:570px}
 
@@ -870,7 +872,7 @@
       <div class="hbs-abertura__texto">
         <p class="hbs-eyebrow">Leadership Development Programme</p>
         <h1 class="hbs-h1" id="hbs-t-abertura">Prepare your leaders<br class="hbs-br-d"> and make culture a<br class="hbs-br-d"> competitive advantage.</h1>
-        <p class="hbs-abertura__lead">A practical leadership programme, certified by DGERT and built on a diagnostic of your organisation. Every leader leaves with a project to implement, with named owners and KPIs.</p>
+        <p class="hbs-abertura__lead">A practical leadership programme, certified by DGERT and built on an assessment of your organisation. Every leader leaves with a project to implement, with named owners and KPIs.</p>
         <div class="hbs-abertura__ctas">
           <a class="hbs-btn hbs-btn--primario" href="https://calendly.com/happinessbusinessschool?utm_source=site&amp;utm_medium=lp&amp;utm_campaign=programa_lideranca&amp;utm_content=hero-en" data-hbs-href="calendly" data-hbs-utm-content="hero-en" target="_blank" rel="noopener">Book a 30-minute call<span class="hbs-sr"> (opens in a new window)</span><span class="hbs-btn__seta" aria-hidden="true"><svg class="hbs-ico"><use href="#hbs-i-arrow"/></svg></span></a>
           <a class="hbs-link-prop" href="#cotacao" data-hbs-cotacao>or request a proposal<span aria-hidden="true"> →</span></a>
@@ -968,7 +970,7 @@
         </svg>
       </div>
       <ul class="hbs-desafios">
-        <li class="hbs-desafio"><h3 class="hbs-h3s">Planning always waits until tomorrow</h3><p>The day goes on urgent issues, and the same mistakes keep happening.</p></li>
+        <li class="hbs-desafio"><h3 class="hbs-h3s">Planning always waits until tomorrow</h3><p>Urgent issues swallow up the day, and the same mistakes keep happening.</p></li>
         <li class="hbs-desafio"><h3 class="hbs-h3s">Conflict and pressure handled badly</h3><p>Difficult conversations put off, tensions that escalate and poor performance nobody tackles.</p></li>
         <li class="hbs-desafio"><h3 class="hbs-h3s">Everything goes up to the manager</h3><p>Teams stop making decisions, and responsibility for results sits in one place.</p></li>
         <li class="hbs-desafio"><h3 class="hbs-h3s">Managers promoted without preparation</h3><p>Good specialists who start leading people without the tools to do it.</p></li>
@@ -987,12 +989,12 @@
     </div>
     <div class="hbs-bento">
       <div class="hbs-foto hbs-bento__foto" data-hbs-foto="como-funciona-grupo">
-        <img src="https://cdn.jsdelivr.net/gh/happinessbusinessschool/hbs-lp-lideranca-assets@v6/img/como-funciona-grupo.webp" width="1600" height="1200" alt="Participants in the Human and Growth Leadership track in a training room" loading="lazy" decoding="async" style="object-position:50% 72%">
+        <img src="https://cdn.jsdelivr.net/gh/happinessbusinessschool/hbs-lp-lideranca-assets@v6/img/como-funciona-grupo.webp" width="1600" height="1200" alt="Participants in the People-Centred Leadership for Growth track in a training room" loading="lazy" decoding="async" style="object-position:50% 72%">
       </div>
       <article class="hbs-etapa hbs-etapa--1">
         <p class="hbs-etapa__n" aria-hidden="true">01</p>
-        <h3 class="hbs-h3s"><span class="hbs-sr">01. </span>Diagnostic and alignment</h3>
-        <p>Interviews at several levels map the challenges, blockers and enablers of change. The organisation receives a diagnostic report with success indicators.</p>
+        <h3 class="hbs-h3s"><span class="hbs-sr">01. </span>Assessment and alignment</h3>
+        <p>Interviews at several levels map the challenges, blockers and enablers of change. The organisation receives an assessment report with success indicators.</p>
       </article>
       <article class="hbs-etapa hbs-etapa--2">
         <p class="hbs-etapa__n" aria-hidden="true">02</p>
@@ -1032,7 +1034,7 @@
           <svg aria-hidden="true"><use href="#hbs-i-seta-aba"/></svg>
         </button>
         <button class="hbs-aba" type="button" role="tab" id="hbs-aba-2" aria-selected="false" aria-controls="hbs-painel-2" tabindex="-1">
-          <span class="hbs-aba__txt"><span class="hbs-aba__n">02 / Middle management</span><span class="hbs-aba__titulo">Human and Growth Leadership</span></span>
+          <span class="hbs-aba__txt"><span class="hbs-aba__n">02 / Middle management</span><span class="hbs-aba__titulo">People-Centred Leadership for Growth</span></span>
           <svg aria-hidden="true"><use href="#hbs-i-seta-aba"/></svg>
         </button>
       </div>
@@ -1051,7 +1053,7 @@
         <div class="hbs-painel__mods">
           <p class="hbs-painel__sub">What we will work on</p>
           <ol class="hbs-mods">
-            <li class="hbs-mod"><div><h4>Organisational transformation</h4><p>The diagnostic data, the culture the organisation has and the culture it needs, and the new world of work.</p></div></li>
+            <li class="hbs-mod"><div><h4>Organisational transformation</h4><p>The assessment data, the culture the organisation has and the culture it needs, and the new world of work.</p></div></li>
             <li class="hbs-mod"><div><h4>Leading the transformation</h4><p>Conscious leadership, emotional intelligence, psychological safety, purpose, autonomy and people development.</p></div></li>
             <li class="hbs-mod"><div><h4>Strategic planning and change</h4><p>From a reactive planning culture to a preventive one, with agility and the leadership of diverse, multicultural teams.</p></div></li>
             <li class="hbs-mod"><div><h4>Communication and conflict</h4><p>Clear, empathetic communication between departments, conflict as a source of learning, and poor performance tackled in time.</p></div></li>
@@ -1111,7 +1113,7 @@
         <div class="hbs-foto hbs-metodo__foto" data-hbs-foto="metodo-aprender"><img src="https://cdn.jsdelivr.net/gh/happinessbusinessschool/hbs-lp-lideranca-assets@v6/img/metodo-aprender.webp" width="960" height="774" alt="A leader drawing a solutions map on paper with a yellow marker" loading="lazy" decoding="async"></div>
         <h3 class="hbs-h3">Learn</h3>
         <ul>
-          <li><h4>Co-created solutions</h4><p>Working together in the room, leaders design responses to the challenges identified in the diagnostic.</p></li>
+          <li><h4>Co-created solutions</h4><p>Working together in the room, leaders design responses to the challenges identified in the assessment.</p></li>
           <li><h4>Conversation role-plays</h4><p>Difficult conversations, one-to-one feedback and tense meetings, rehearsed before they happen.</p></li>
           <li><h4>Cases from your own organisation</h4><p>Leaders work on the client’s real situations, not textbook examples.</p></li>
           <li><h4>Gamification</h4><p>Engaging activities that help complex concepts stick.</p></li>
@@ -1137,7 +1139,7 @@
     <div class="hbs-faixa">
       <div>
         <h3 class="hbs-faixa__titulo">The first step is a conversation.</h3>
-        <p>We explain how the diagnostic works and how the two tracks adapt to your organisation.</p>
+        <p>We explain how the assessment works and how the two tracks adapt to your organisation.</p>
       </div>
       <div class="hbs-faixa__acoes">
         <a class="hbs-btn hbs-btn--primario" href="https://calendly.com/happinessbusinessschool?utm_source=site&amp;utm_medium=lp&amp;utm_campaign=programa_lideranca&amp;utm_content=faixa-en" data-hbs-href="calendly" data-hbs-utm-content="faixa-en" target="_blank" rel="noopener">Book a 30-minute call<span class="hbs-sr"> (opens in a new window)</span><span class="hbs-btn__seta" aria-hidden="true"><svg class="hbs-ico"><use href="#hbs-i-arrow"/></svg></span></a>
@@ -1161,7 +1163,7 @@
       </div>
       <div class="hbs-muda__item">
         <h3><button class="hbs-muda__btn" type="button" aria-expanded="false" aria-controls="hbs-muda-2" id="hbs-muda-2-btn"><span class="hbs-muda__para">For HR</span><span class="hbs-muda__titulo">Certified training, with impact you can show</span><span class="hbs-pm" aria-hidden="true"></span></button></h3>
-        <div class="hbs-muda__painel" id="hbs-muda-2" role="region" aria-labelledby="hbs-muda-2-btn" hidden><p>A DGERT-certified programme, with a diagnostic report, continuous feedback and a final training report.</p></div>
+        <div class="hbs-muda__painel" id="hbs-muda-2" role="region" aria-labelledby="hbs-muda-2-btn" hidden><p>A DGERT-certified programme, with an assessment report, continuous feedback and a final training report.</p></div>
       </div>
       <div class="hbs-muda__item">
         <h3><button class="hbs-muda__btn" type="button" aria-expanded="false" aria-controls="hbs-muda-3" id="hbs-muda-3-btn"><span class="hbs-muda__para">For managers</span><span class="hbs-muda__titulo">Tools for difficult conversations</span><span class="hbs-pm" aria-hidden="true"></span></button></h3>
@@ -1182,12 +1184,12 @@
       <p class="hbs-eyebrow">Deliverables</p>
       <h2 class="hbs-h2" id="hbs-t-entreg">What your organisation receives.</h2>
     </div>
-    <p class="hbs-entreg__intro">Five deliverables, from the diagnostic to the certificate</p>
+    <p class="hbs-entreg__intro">Five deliverables, from assessment to certificate</p>
     <ol class="hbs-entreg">
       <li class="hbs-ent">
         <div class="hbs-ent__marca"><span class="hbs-ent__ico"><svg aria-hidden="true"><use href="#hbs-i-doc"/></svg></span><span class="hbs-ent__traj" aria-hidden="true"><i></i><i></i><i></i></span></div>
         <span class="hbs-ent__n" aria-hidden="true"></span>
-        <h3>Diagnostic report</h3>
+        <h3>Assessment report</h3>
         <p>With success indicators</p>
       </li>
       <li class="hbs-ent">
@@ -1310,7 +1312,7 @@
       </li>
       <li class="hbs-test">
         <span class="hbs-test__aspas" aria-hidden="true">“</span>
-        <blockquote><p class="hbs-clamp" id="hbs-test-4">The way you guided the topics, your authenticity, your understanding of our context, the space you gave us to share ideas and the way you turned these sessions into a development environment that was both valuable and genuinely comfortable.<br><br>We reinforced essential lessons about leadership: that leading is, above all, serving; that example carries more weight than words; that we seek to build a culture of contribution rather than command, in which <em>feedback</em> has its place but <em>feedforward</em> shows the way; and, above all, that strong teams are built by leaders who know how to balance challenge with empathy, guidance with listening, and results with purpose.<br><br>Thank you for everything. The team will not forget you. Until the next mission.</p></blockquote>
+        <blockquote><p class="hbs-clamp" id="hbs-test-4">The way you guided the topics, your authenticity, your understanding of our context, the space you gave us to share ideas and the way you turned these sessions into a development environment that was both valuable and genuinely comfortable.<br><br>We reinforced essential lessons about leadership: that leading is, above all, serving; that example carries more weight than words; that we seek to build a culture of contribution rather than command, in which <em>feedback</em> has its place but <em>feedforward</em> shows the way; and, above all, that strong teams are built by leaders who know how to balance challenge with empathy, guidance with listening, and results with purpose.<br><br>Thank you for everything. The team will not forget you. Here’s to the next mission!</p></blockquote>
         <button class="hbs-link hbs-lermais" type="button" aria-expanded="false" aria-controls="hbs-test-4" hidden>Read more<svg class="hbs-ico" aria-hidden="true"><use href="#hbs-i-angle-right"/></svg></button>
         <footer class="hbs-pessoa"><img src="https://cdn.jsdelivr.net/gh/happinessbusinessschool/hbs-lp-lideranca-assets@v6/img/testemunho-jupiter.webp" width="56" height="56" alt="Jupiter Hotel Group" loading="lazy" decoding="async"><span><span class="hbs-pessoa__nome" style="display:block">Jupiter Hotel Group</span><span class="hbs-pessoa__cargo" style="display:block">Corporate Board</span></span></footer>
       </li>
@@ -1332,7 +1334,7 @@
       <div class="hbs-faq" data-hbs-acordeao>
         <div class="hbs-faq__item">
           <h3><button class="hbs-faq__btn" type="button" aria-expanded="false" aria-controls="hbs-faq-1" id="hbs-faq-1-btn"><span>How is this different from off-the-shelf leadership training?</span><span class="hbs-pm" aria-hidden="true"></span></button></h3>
-          <div class="hbs-faq__painel" id="hbs-faq-1" role="region" aria-labelledby="hbs-faq-1-btn" hidden><p>It doesn’t start from a generic catalogue. It begins with a diagnostic, with interviews at several levels, and the sessions work on your organisation’s real challenges. Every leader or team leaves with a concrete project to implement, with named owners and KPIs.</p></div>
+          <div class="hbs-faq__painel" id="hbs-faq-1" role="region" aria-labelledby="hbs-faq-1-btn" hidden><p>It doesn’t start from a generic catalogue. It begins with an assessment, with interviews at several levels, and the sessions work on your organisation’s real challenges. Every leader or team leaves with a concrete project to implement, with named owners and KPIs.</p></div>
         </div>
         <div class="hbs-faq__item">
           <h3><button class="hbs-faq__btn" type="button" aria-expanded="false" aria-controls="hbs-faq-2" id="hbs-faq-2-btn"><span>Do managers have to step away from operations?</span><span class="hbs-pm" aria-hidden="true"></span></button></h3>
@@ -1344,7 +1346,7 @@
         </div>
         <div class="hbs-faq__item">
           <h3><button class="hbs-faq__btn" type="button" aria-expanded="false" aria-controls="hbs-faq-4" id="hbs-faq-4-btn"><span>Can we do just one of the tracks?</span><span class="hbs-pm" aria-hidden="true"></span></button></h3>
-          <div class="hbs-faq__painel" id="hbs-faq-4" role="region" aria-labelledby="hbs-faq-4-btn" hidden><p>Yes. There are two tracks, one per level: Transformational Leadership (senior leadership) and Human and Growth Leadership (middle management). They can be contracted separately.</p></div>
+          <div class="hbs-faq__painel" id="hbs-faq-4" role="region" aria-labelledby="hbs-faq-4-btn" hidden><p>Yes. There are two tracks, one per level: Transformational Leadership (senior leadership) and People-Centred Leadership for Growth (middle management). They can be commissioned separately.</p></div>
         </div>
         <div class="hbs-faq__item">
           <h3><button class="hbs-faq__btn" type="button" aria-expanded="false" aria-controls="hbs-faq-5" id="hbs-faq-5-btn"><span>Where do the sessions take place?</span><span class="hbs-pm" aria-hidden="true"></span></button></h3>
@@ -1352,7 +1354,7 @@
         </div>
         <div class="hbs-faq__item">
           <h3><button class="hbs-faq__btn" type="button" aria-expanded="false" aria-controls="hbs-faq-6" id="hbs-faq-6-btn"><span>How is the programme’s impact measured?</span><span class="hbs-pm" aria-hidden="true"></span></button></h3>
-          <div class="hbs-faq__painel" id="hbs-faq-6" role="region" aria-labelledby="hbs-faq-6-btn" hidden><p>The initial diagnostic produces a report with success indicators. There is continuous feedback throughout the programme and, at the end, the organisation receives the final training report. Each implementation project has named owners and KPIs; on the senior track, the transformation plan for each area also has KPIs.</p></div>
+          <div class="hbs-faq__painel" id="hbs-faq-6" role="region" aria-labelledby="hbs-faq-6-btn" hidden><p>The initial assessment produces a report with success indicators. There is continuous feedback throughout the programme and, at the end, the organisation receives the final training report. Each implementation project has named owners and KPIs; on the senior track, the transformation plan for each area also has KPIs.</p></div>
         </div>
         <div class="hbs-faq__item">
           <h3><button class="hbs-faq__btn" type="button" aria-expanded="false" aria-controls="hbs-faq-7" id="hbs-faq-7-btn"><span>Is the training certified?</span><span class="hbs-pm" aria-hidden="true"></span></button></h3>
@@ -1368,7 +1370,7 @@
         </div>
         <div class="hbs-faq__item">
           <h3><button class="hbs-faq__btn" type="button" aria-expanded="false" aria-controls="hbs-faq-10" id="hbs-faq-10-btn"><span>What if we want to go beyond leadership?</span><span class="hbs-pm" aria-hidden="true"></span></button></h3>
-          <div class="hbs-faq__painel" id="hbs-faq-10" role="region" aria-labelledby="hbs-faq-10-btn" hidden><p>We recommend the ALIGN Organisational Transformation Programme, our most comprehensive programme. We start with a diagnostic of your organisation, develop the skills of senior and middle leaders and support the implementation of the changes, building alignment between people, culture and operations so that the transformation becomes part of the organisation’s day-to-day life.</p></div>
+          <div class="hbs-faq__painel" id="hbs-faq-10" role="region" aria-labelledby="hbs-faq-10-btn" hidden><p>We recommend the ALIGN Organisational Transformation Programme, our most comprehensive programme. We start with an assessment of your organisation, develop the skills of senior and middle leaders and support the implementation of the changes, building alignment between people, culture and operations so that the transformation becomes part of the organisation’s day-to-day life.</p></div>
         </div>
       </div>
     </div>
